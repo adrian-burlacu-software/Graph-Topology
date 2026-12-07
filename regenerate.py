@@ -95,6 +95,12 @@ class Step:
     #: minutes, very roughly, to say what a run is about to cost
     cost: str = ""
     gpu: bool = False
+    #: nothing reads it once what needs it is made -- a reader a later reader
+    #: was taught from, a first epoch: where it is missing it is made again
+    #: only for a step that needs it and is itself to be made (or by name,
+    #: `--only`, `--force`). So such a model may be deleted to save its room
+    #: and a run from here trains nothing for it.
+    on_the_way: bool = False
 
 
 # ---------------------------------------------------------------- fetching
@@ -1322,7 +1328,7 @@ def steps() -> list[Step]:
         Step("reader-first", "a reader taught only by the rules",
              _reader_train(LLM / "reader-first"),
              _reader_check(LLM / "reader-first"),
-             needs=("reader-corpus", "minilm"), cost="an hour", gpu=True),
+             needs=("reader-corpus", "minilm"), cost="an hour", gpu=True, on_the_way=True),
         Step("turns", "conversations played through a working engine",
              lambda: _run("research.v690.conversations",
                           reader=LLM / "reader-first"),
@@ -1415,7 +1421,7 @@ def steps() -> list[Step]:
              _reader_math_check,
              needs=("label-all", "reader-social", "minilm", "math-corpus",
                     "math-speaking", "design-corpus"),
-             cost="an hour and a half", gpu=True),
+             cost="an hour and a half", gpu=True, on_the_way=True),
         Step("decoder-math", "the decoder taught to say mathematics too",
              lambda: _run("research.v690.teach_decoder", "train",
                           "--save", str(LLM / "decoder-maths"),
@@ -1467,7 +1473,7 @@ def steps() -> list[Step]:
                           "--model", "sketcher-e2"),
              _sketcher_check(LLM / "sketcher-e2"),
              needs=("sketches", "smollm2"), cost="fifteen minutes",
-             gpu=True),
+             gpu=True, on_the_way=True),
         Step("projects", "rung 5's projects, assembled from verified "
                          "programs: use, bug and change tasks, frozen",
              lambda: _run("research.v696.projects"), _projects_check,
@@ -1484,7 +1490,7 @@ def steps() -> list[Step]:
                           "--epochs", "2", "--model", "sketcher-functions"),
              _sketcher_check(LLM / "sketcher-functions"),
              needs=("sketches-functions", "smollm2"),
-             cost="twenty-five minutes", gpu=True),
+             cost="twenty-five minutes", gpu=True, on_the_way=True),
         Step("sketches-functions2", "the same, made again once the reader "
                                     "read more of what people write (nearly "
                                     "twice the MBPP functions)",
@@ -1552,7 +1558,7 @@ def steps() -> list[Step]:
                           "--subject", "design", "--subject", "code"),
              _model_check(LLM / "reader-code7", 80),
              needs=("code-talk", "reader-math"), cost="half an hour",
-             gpu=True),
+             gpu=True, on_the_way=True),
         # taught again from reader-code7, not from reader-design4: four
         # epochs from design4 on the corpus with changes of how code is
         # written (`use a switch`, `make it iterative`) lost a v689
@@ -1565,7 +1571,7 @@ def steps() -> list[Step]:
                           "--epochs", "2", "--subject", "math",
                           "--subject", "design", "--subject", "code"),
              _model_check(LLM / "reader-code9", 80),
-             needs=("reader-code",), cost="fifteen minutes", gpu=True),
+             needs=("reader-code",), cost="fifteen minutes", gpu=True, on_the_way=True),
         # which ways of writing a message asks for (research/v698/ways.py):
         # a head over the reader of meaning, as the risk estimators are --
         # the shared reader is not touched (taught it, v689 lost compound
@@ -1725,7 +1731,7 @@ def steps() -> list[Step]:
                           "--subject", "design", "--subject", "code"),
              _model_check(LLM / "reader-code20", 80),
              needs=("reader-code-ways", "code-talk", "reader-claims"),
-             cost="twenty minutes", gpu=True),
+             cost="twenty minutes", gpu=True, on_the_way=True),
         # v700: changes of the project's code, said as people say them --
         # commit messages (`editor-corpus`) in the code-talk corpus
         Step("editor-corpus", "commits as changes: the message, the part of "
@@ -1739,7 +1745,7 @@ def steps() -> list[Step]:
              lambda: _run("research.v700.teach_editor", "train",
                           "--out", "editor"),
              _model_check(LLM / "editor", 600),
-             needs=("editor-corpus",), cost="three hours", gpu=True),
+             needs=("editor-corpus",), cost="three hours", gpu=True, on_the_way=True),
         Step("editor-faults", "the editor taught again: faults found in "
                               "real code, fixed by construction, and "
                               "commits of small changes in a function",
@@ -1751,7 +1757,7 @@ def steps() -> list[Step]:
                            "--epochs", "1", "--rate", "5e-5",
                            "--seed", "702", "--corpus", "edits-mix.jsonl")),
              _model_check(LLM / "editor3", 600),
-             needs=("editor", "smollm3"), cost="two hours", gpu=True),
+             needs=("editor", "smollm3"), cost="two hours", gpu=True, on_the_way=True),
         Step("change-judge", "a judge of changes: does it do what was "
                              "said (research/v700/teach_judge.py)",
              lambda: (_run("research.v700.teach_editor", "train",
@@ -1779,7 +1785,7 @@ def steps() -> list[Step]:
                            "--corpus", "edits-mix-data.jsonl")),
              _model_check(LLM / "editor4", 600),
              needs=("editor-faults", "smollm3"), cost="ninety minutes",
-             gpu=True),
+             gpu=True, on_the_way=True),
         # v701: questions about data, read by the shared reader
         Step("data-talk", "questions about data files, from real files' "
                           "schemas, said again by SmolLM3 (research/v701)",
@@ -1800,7 +1806,7 @@ def steps() -> list[Step]:
                           "--subject", "design", "--subject", "code"),
              _model_check(LLM / "reader-code23", 80),
              needs=("reader-code-python", "code-talk", "editor-corpus"),
-             cost="twenty minutes", gpu=True),
+             cost="twenty minutes", gpu=True, on_the_way=True),
         Step("reader-data-talk", "the shared reader taught questions about data "
                             "(research/v701)",
              # the shipped reader-code26 was taught in three rounds
@@ -1815,7 +1821,7 @@ def steps() -> list[Step]:
                           "--subject", "data"),
              _model_check(LLM / "reader-code26", 80),
              needs=("reader-code-edits", "data-talk"),
-             cost="twenty-five minutes", gpu=True),
+             cost="twenty-five minutes", gpu=True, on_the_way=True),
         Step("editor-data-more", "the editor taught again: a record's field "
                                  "set, said by the teacher and checked by "
                                  "it (research/v701/teach_data_edits.py)",
@@ -1842,7 +1848,7 @@ def steps() -> list[Step]:
                            "--subject", "data")),
              _model_check(LLM / "reader-code27", 80),
              needs=("reader-data-talk", "editor-data-more"),
-             cost="twenty minutes", gpu=True),
+             cost="twenty minutes", gpu=True, on_the_way=True),
         Step("reader-data-more", "the shared reader taught counts whose "
                                  "field goes unsaid and the record with the "
                                  "most of a field (research/v701)",
@@ -1857,7 +1863,7 @@ def steps() -> list[Step]:
                            "--subject", "data")),
              _model_check(LLM / "reader-code28", 80),
              needs=("reader-data-edits", "smollm3"),
-             cost="forty minutes", gpu=True),
+             cost="forty minutes", gpu=True, on_the_way=True),
         # v702: Bash, for basic computer use
         Step("nl2bash", "NL2Bash's descriptions and commands, as published "
                         "(research/v702/teach_shell.py)",
@@ -1891,7 +1897,7 @@ def steps() -> list[Step]:
                           "--subject", "data", "--subject", "shell"),
              _model_check(LLM / "reader-code30", 80),
              needs=("reader-data-more", "shell-writer"),
-             cost="twenty-five minutes", gpu=True),
+             cost="twenty-five minutes", gpu=True, on_the_way=True),
 
         # v703: changes across a project -- planned by choosing
         Step("commit-chronicle", "CommitChronicle's commits whole, one "
@@ -1919,7 +1925,7 @@ def steps() -> list[Step]:
                            "--subject", "data", "--subject", "shell")),
              _model_check(LLM / "reader-code31", 80),
              needs=("reader-shell", "plan-commits"),
-             cost="ten minutes", gpu=True),
+             cost="ten minutes", gpu=True, on_the_way=True),
         Step("reader-goals", "the shared reader taught that a goal is a "
                              "goal: something wanted, said without what to "
                              "change (research/v704/teach_goals.py)",
@@ -1934,7 +1940,7 @@ def steps() -> list[Step]:
                            "--subject", "data", "--subject", "shell")),
              _model_check(LLM / "reader-code32", 80),
              needs=("reader-plans", "smollm3"), cost="forty minutes",
-             gpu=True),
+             gpu=True, on_the_way=True),
         Step("goals-history", "the goals this project reached, each "
                               "commit's kind of step by what it touched "
                               "(research/v704/history.py)",
@@ -1973,7 +1979,7 @@ def steps() -> list[Step]:
                           "--subject", "data", "--subject", "shell",
                           "--subject", "plan"),
              _model_check(LLM / "reader-code33", 80),
-             needs=("plan-sayings",), cost="forty minutes", gpu=True),
+             needs=("plan-sayings",), cost="forty minutes", gpu=True, on_the_way=True),
         Step("reader-plan-talk", "the shared reader taught what is said "
                                  "back to a plan it holds: an option "
                                  "picked, asked about, or what it did "
@@ -1997,7 +2003,7 @@ def steps() -> list[Step]:
              _model_check(LLM / "reader-code40", 80),
              needs=("reader-plans-read", "self-model", "smollm3",
                     "editor-debug"),
-             cost="an hour", gpu=True),
+             cost="an hour", gpu=True, on_the_way=True),
         Step("editor-debug", "the editor taught to fix what a run shows "
                              "wrong, in Python and TypeScript: verified "
                              "programs made wrong by one edit, each "
@@ -2035,7 +2041,7 @@ def steps() -> list[Step]:
                            "--subject", "data", "--subject", "shell",
                            "--subject", "plan")),
              _model_check(LLM / "reader-code41", 80),
-             needs=("reader-plan-talk",), cost="an hour", gpu=True),
+             needs=("reader-plan-talk",), cost="an hour", gpu=True, on_the_way=True),
         Step("reader-code-yours", "the shared reader taught goals ordered "
                                   "of its own abilities (`improve your "
                                   "general knowledge`; v705) -- gently "
@@ -2052,7 +2058,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code43", 80),
-             needs=("reader-code-orders",), cost="an hour", gpu=True),
+             needs=("reader-code-orders",), cost="an hour", gpu=True, on_the_way=True),
         Step("reader-code-change", "the shared reader taught what a change "
                                    "names (v705 `teach_change_talk`): what a "
                                    "function is to take and its default, a "
@@ -2071,7 +2077,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code51", 80),
-             needs=("reader-code-yours",), cost="an hour", gpu=True),
+             needs=("reader-code-yours",), cost="an hour", gpu=True, on_the_way=True),
         Step("reader-names-values", "the shared reader taught someone new "
                                     "named after the verb (`Tom gave the "
                                     "apple to Sue`), a place named, an age "
@@ -2088,7 +2094,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code57", 80),
-             needs=("reader-code-change",), cost="half an hour", gpu=True),
+             needs=("reader-code-change",), cost="half an hour", gpu=True, on_the_way=True),
         Step("reader-index-talk", "the shared reader taught what a "
                                   "project's index answers -- a constant's "
                                   "value, a class's fields, a function's "
@@ -2113,7 +2119,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code58", 80),
-             needs=("reader-names-values",), cost="five hours", gpu=True),
+             needs=("reader-names-values",), cost="five hours", gpu=True, on_the_way=True),
         Step("reader-change-said", "the shared reader taught a change said "
                                    "in the words of what the program does, "
                                    "naming none of its code (`make loans "
@@ -2133,7 +2139,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code59", 80),
-             needs=("reader-index-talk",), cost="two hours", gpu=True),
+             needs=("reader-index-talk",), cost="two hours", gpu=True, on_the_way=True),
         Step("reader-inputs-talk", "the shared reader taught the inverse "
                                    "of what a function gives: which input "
                                    "gives a result (`what input to f gives "
@@ -2151,7 +2157,7 @@ def steps() -> list[Step]:
                            "--subject", "code", "--subject", "data",
                            "--subject", "shell", "--subject", "plan")),
              _model_check(LLM / "reader-code61", 80),
-             needs=("reader-change-said",), cost="an hour", gpu=True),
+             needs=("reader-change-said",), cost="an hour", gpu=True, on_the_way=True),
         Step("reader-values-talk", "the same reader taught with the value "
                                    "a question of what a function gives "
                                    "ends on said in every shape (True, long "
@@ -2253,7 +2259,7 @@ def steps() -> list[Step]:
                            "--base", "editor5", "--out", "editor6")),
              _model_check(LLM / "editor6", 600),
              needs=("uses", "editor-data-more"), cost="five hours",
-             gpu=True),
+             gpu=True, on_the_way=True),
         Step("editor-nothing", "the editor taught again: a step's part of "
                                "a change may be nothing -- functions a "
                                "commit across files left unchanged "
@@ -2264,7 +2270,7 @@ def steps() -> list[Step]:
                            "--base", "editor6", "--out", "editor7",
                            "--corpus", "parts-mix-nothing.jsonl")),
              _model_check(LLM / "editor7", 600),
-             needs=("editor-parts",), cost="three hours", gpu=True),
+             needs=("editor-parts",), cost="three hours", gpu=True, on_the_way=True),
         Step("editor-named", "the editor taught again: changes using what "
                              "their message names by its words, not as "
                              "written (research/v703/teach_parts.py)",
@@ -2344,6 +2350,38 @@ def main(argv=None) -> int:
             queue.extend(known[name].needs)
     wanted = _ordered(known, wanted)
 
+    users: dict[str, list[str]] = {}
+    for step in known.values():
+        for need in step.needs:
+            users.setdefault(need, []).append(step.name)
+    named = set(options.only or []) | set(options.force)
+    there: set[str] = set()
+
+    def present(name: str) -> bool:
+        if name not in there:
+            try:
+                if known[name].check():
+                    there.add(name)
+            except Failed:
+                pass
+        return name in there
+
+    def called_for(name: str, path: tuple[str, ...] = ()) -> bool:
+        """Whether a missing step is to be made: always, but for one only on
+        the way -- made for a step that needs it and is itself to be made."""
+        if not known[name].on_the_way or name in named:
+            return True
+        return any(user in wanted and user not in path and
+                   (user in options.force or not present(user)) and
+                   called_for(user, path + (name,))
+                   for user in users.get(name, ()))
+
+    def passed(name: str) -> str:
+        after = users.get(name, [])
+        return ("only on the way to " + ", ".join(after) +
+                ", none of which is to be made" if after
+                else "kept by nothing: made only by name")
+
     if options.list:
         for name in known:
             step = known[name]
@@ -2353,6 +2391,8 @@ def main(argv=None) -> int:
                 state = f"BROKEN: {bad}"
             mark = "ok  " if state and not str(state).startswith("BROKEN") \
                 else ("BAD " if state else "-   ")
+            if not state and not called_for(name):
+                mark, state = "way ", "not kept: " + passed(name)
             print(f"  {mark}{name:14} {state or 'missing':<44} "
                   f"{step.cost}{' [gpu]' if step.gpu else ''}")
             print(f"       {step.what}")
@@ -2371,6 +2411,9 @@ def main(argv=None) -> int:
             print(f"[bad ] {name}: {bad}")
         if state:
             print(f"[have] {name}: {state}")
+            continue
+        if not called_for(name):
+            print(f"[pass] {name}: {passed(name)}")
             continue
         print(f"[make] {name}: {step.what} ({step.cost})", flush=True)
         if options.dry_run:
