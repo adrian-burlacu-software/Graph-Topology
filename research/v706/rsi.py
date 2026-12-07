@@ -11,6 +11,10 @@ is kept only where measuring says it is better.
 3. **Keep or revert**: `ways.json` committed where all hold, put back as it
    was where one does not. What HELD gains chooses nothing: it is the
    evidence that what was learnt is general.
+4. **Feel** (`feeling`): what happened to each part of it is written to
+   `feelings.jsonl`, kept or not. With `--wants`, what it feels leads the
+   next round: which of its own questions it asks, what it asks of its
+   feelings, what a search tries first. It never decides what is kept.
 """
 from __future__ import annotations
 
@@ -20,7 +24,7 @@ import sys
 import time
 import urllib.request
 
-from research.v706 import learn, ways
+from research.v706 import feeling, learn, ways
 
 PORT = 8697
 URL = f"http://127.0.0.1:{PORT}"
@@ -111,16 +115,30 @@ def main(argv=None) -> int:
                         metavar=("SEEN", "HELD", "CORE"))
     parser.add_argument("--label", default=time.strftime("rsi-%Y%m%d-%H%M"))
     parser.add_argument("--curriculum", action="store_true")
+    parser.add_argument("--wants", action="store_true",
+                        help="what it feels leads what is tried")
     options = parser.parse_args(argv)
     baseline = dict(zip(("seen", "held", "core"), options.baseline))
     before = ways.PATH.read_text(encoding="utf-8") if ways.PATH.exists() \
         else None
-    more = []
+    more, asked = [], []
+    felt = feeling.cells() if options.wants else None
     if options.curriculum:
         from research.v706 import curriculum
-        more = curriculum.failures()
-    report = {"learn": learn.learn(baseline["seen"], more)}
+        found = ways.load()
+        got = curriculum.asked(
+            found, [name for name in curriculum.PROJECTS if name != "own"],
+            feeling.asked_of(felt) if options.wants else None)
+        more = curriculum.failures(found, got)
+        asked = feeling.tallied(got, found)
+    if options.wants:
+        more += feeling.questions(cells_=felt)
+    report = {"learn": learn.learn(
+        baseline["seen"], more,
+        feeling.prefer(felt, ways.load()["library"]) if options.wants
+        else None), "asked": asked, "wants": bool(options.wants)}
     count = len(report["learn"]["learnt"])
+    learnt_with = ways.load()
     if count:
         report["judged"] = judged(options.label, baseline)
         if report["judged"]["better"]:
@@ -128,7 +146,11 @@ def main(argv=None) -> int:
                 f"{which} {report['judged'][which]['right before']}->"
                 f"{report['judged'][which]['right after']}"
                 for which in ("seen", "held", "core"))
-            subprocess.run(["git", "add", str(ways.PATH)], cwd=learn.ROOT)
+            felt_now = feeling.appraise({**report, "kept": True},
+                                        ways.load(), options.label)
+            feeling.feel(felt_now)
+            subprocess.run(["git", "add", str(ways.PATH), str(feeling.PATH)],
+                           cwd=learn.ROOT)
             subprocess.run(
                 ["git", "commit", "-q", "-m",
                  f"v706: {count} ways learnt by search from its own "
@@ -142,6 +164,10 @@ def main(argv=None) -> int:
             else:
                 ways.PATH.write_text(before, encoding="utf-8")
             report["kept"] = False
+    if not report.get("kept"):
+        # felt from the ways as they were learnt, before they were put back
+        feeling.feel(feeling.appraise(report, learnt_with, options.label))
+    report["feels"] = feeling.wants()[:20]
     (learn.OUT / f"{options.label}.rsi.json").write_text(
         json.dumps(report, indent=1, ensure_ascii=False, default=str),
         encoding="utf-8")

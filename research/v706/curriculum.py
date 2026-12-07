@@ -62,14 +62,19 @@ def _form(value: str, word: str, was: str) -> str:
     return value + ("es" if value.endswith(("s", "x", "ch", "sh")) else "s")
 
 
-def questions(found: dict | None = None, projects=PROJECTS) -> list:
+def questions(found: dict | None = None, projects=PROJECTS,
+              times=None) -> list:
     """[{turns, fixture, way, truth, give}]: its ways asked with other
-    values, of each project, and what the project says is right."""
+    values, of each project, and what the project says is right. `times`:
+    way -> how many times ASKED it is asked (`feeling.asked_of`)."""
     found = found or ways.load()
     out = []
     for at, way in enumerate(found["ways"]):
         said = way.get("learnt from")
         if not said or way["from"] == "last" or not way.get("fixture"):
+            continue
+        most = ASKED * (times(way) if times else 1)
+        if not most:
             continue
         home = Q.world(_held(way["fixture"]))
         bound = Q.bind(way, home, said, found["library"])
@@ -90,7 +95,7 @@ def questions(found: dict | None = None, projects=PROJECTS) -> list:
                                        and row.get(field)}))
             count = 0
             for values in itertools.product(*choices):
-                if count >= ASKED:
+                if count >= most:
                     break
                 text = said
                 for word, value, (_, _, was) in zip(words, values, holes):
@@ -136,12 +141,12 @@ def right(one: dict, said: str | None) -> bool:
                for value in truth)
 
 
-def asked(found: dict | None = None, projects=PROJECTS) -> list:
+def asked(found: dict | None = None, projects=PROJECTS, times=None) -> list:
     """Each of its questions asked of its ways, every way competing:
     [(question, what it said or None)]."""
     found = found or ways.load()
     out = []
-    for one in questions(found, projects):
+    for one in questions(found, projects, times):
         world_ = Q.world(_held(one["fixture"]))
         chosen = ways.choose(one["turns"][0], world_, found)
         said = None
@@ -153,13 +158,14 @@ def asked(found: dict | None = None, projects=PROJECTS) -> list:
     return out
 
 
-def failures(found: dict | None = None) -> list:
+def failures(found: dict | None = None, got: list | None = None) -> list:
     """The questions of its own it gets wrong, as cases to learn from --
-    of the projects that are fixtures (a case is said in a copy of one)."""
+    of the projects that are fixtures (a case is said in a copy of one).
+    `got`: what `asked` gave, where it was asked already."""
     from research.v704.suite import Conversation
     out = []
-    for one, said in asked(found, [name for name in PROJECTS
-                                   if name != "own"]):
+    for one, said in got if got is not None else asked(
+            found, [name for name in PROJECTS if name != "own"]):
         if right(one, said):
             continue
         check = (lambda turn, root, one=one: right(

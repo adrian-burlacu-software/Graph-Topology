@@ -1,0 +1,46 @@
+{"round": "r1", "event": "new", "about": "way:list the classes in hires.py", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "learnt", "about": "way:list the classes in hires.py", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "new", "about": "collection:symbols", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "learnt", "about": "collection:symbols", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "new", "about": "step:kind_file", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "learnt", "about": "step:kind_file", "why": "list the classes in hires.py"}
+{"round": "r1", "event": "new", "about": "way:does clean_code raise anything?", "why": "does clean_code raise anything?"}
+{"round": "r1", "event": "learnt", "about": "way:does clean_code raise anything?", "why": "does clean_code raise anything?"}
+{"round": "r1", "event": "learnt", "about": "collection:symbols", "why": "does clean_code raise anything?"}
+{"round": "r1", "event": "new", "about": "collection:raises", "why": "does clean_code raise anything?"}
+{"round": "r1", "event": "learnt", "about": "collection:raises", "why": "does clean_code raise anything?"}
+{"round": "r1", "event": "new", "about": "way:which functions in tools.py have tests?", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "learnt", "about": "way:which functions in tools.py have tests?", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "learnt", "about": "collection:symbols", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "new", "about": "collection:uses", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "learnt", "about": "collection:uses", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "learnt", "about": "step:kind_file", "why": "which functions in tools.py have tests?"}
+{"round": "r1", "event": "new", "about": "way:and what is its value?", "why": "and what is its value?"}
+{"round": "r1", "event": "learnt", "about": "way:and what is its value?", "why": "and what is its value?"}
+{"round": "r1", "event": "new", "about": "collection:last", "why": "and what is its value?"}
+{"round": "r1", "event": "learnt", "about": "collection:last", "why": "and what is its value?"}
+{"round": "r1", "event": "unsolved", "about": "case:what group is it in?", "why": "10 tried"}
+{"round": "r1", "event": "kept", "about": "way:list the classes in hires.py", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "way:list the classes in hires.py", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:symbols", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:symbols", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "step:kind_file", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "step:kind_file", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "way:does clean_code raise anything?", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "way:does clean_code raise anything?", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:symbols", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:symbols", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:raises", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:raises", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "way:which functions in tools.py have tests?", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "way:which functions in tools.py have tests?", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:symbols", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:symbols", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:uses", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:uses", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "step:kind_file", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "step:kind_file", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "way:and what is its value?", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "way:and what is its value?", "why": "HELD gained"}
+{"round": "r1", "event": "kept", "about": "collection:last", "why": "seen +4 -0, held +3 -0, core +0 -0"}
+{"round": "r1", "event": "general", "about": "collection:last", "why": "HELD gained"}

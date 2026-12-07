@@ -85,9 +85,12 @@ def costs(found: dict, right: list) -> list:
     return out
 
 
-def learn(label: str, more: list = ()) -> dict:
+def learn(label: str, more: list = (), prefer=None) -> dict:
     """Ways for the failures of a measure (and `more` cases of its own
-    making), kept where they cost nothing: {learnt, dropped, unsolved}."""
+    making), kept where they cost nothing: {learnt, dropped, unsolved}.
+    `prefer`: what a search chooses by where it has nothing else
+    (`feeling.prefer`)."""
+    from research.v706 import feeling
     found = ways.load()
     cases = _cases(label)
     right = [case for case, verdict in cases if verdict == "right"]
@@ -104,9 +107,13 @@ def learn(label: str, more: list = ()) -> dict:
                     _check(case)(Q.said(chosen[1], rows, value)):
                 continue                    # a way it has answers it already
         way, said, tried = synth.solve(world_, text, _check(case),
-                                       found["library"])
+                                       found["library"], prefer)
         if way is None:
-            report["unsolved"].append({"case": text, "tried": tried})
+            answered = [one.turns[-1] for one in right] + [
+                one.get("learnt from") or "" for one in found["ways"]]
+            report["unsolved"].append({
+                "case": text, "tried": tried,
+                "unsaid": feeling.unsaid(text, world_, answered)})
             continue
         if any(one["steps"] == way["steps"] and one["give"] == way["give"]
                and one["from"] == way["from"] for one in found["ways"]) or \
@@ -127,7 +134,7 @@ def learn(label: str, more: list = ()) -> dict:
         # takes it back): both kept where together they cost nothing
         for one, _ in lost:
             again, _, _ = synth.solve(world_of(one), one.turns[-1],
-                                      _check(one), found["library"])
+                                      _check(one), found["library"], prefer)
             if again is not None:
                 found["ways"].append({**again, "learnt from": one.turns[-1],
                                       "fixture": one.fixture})

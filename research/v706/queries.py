@@ -13,8 +13,8 @@ running, keep as data (`ways.json`), and compress into its own vocabulary
 file, line, user, use, test), `raises` (name, file, line, raise), `calls`
 (name, file, call, of), `params` (name, file, param), `files` (file, lines),
 each collection of its
-data files (`data/tools.csv:`), and `last`, the records the turn before was
-about.
+data files (`data/tools.csv:`), `last`, the records the turn before was
+about, and `feelings`: what it feels about its own parts (`feeling.rows`).
 
 **A way** is {from, steps, give}:
 
@@ -131,6 +131,12 @@ def world(held, last=None) -> dict:
                 out[f"{path}:{place}"] = rows
     if last:
         out["last"] = list(last)
+    # what it feels about its own design, after all a project is: a search
+    # reaches it last
+    from research.v706 import feeling
+    felt = feeling.rows()
+    if felt:
+        out["feelings"] = felt
     return out
 
 

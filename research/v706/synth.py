@@ -77,9 +77,12 @@ def size(way: dict, library: dict | None = None) -> int:
     return count
 
 
-def candidates(world: dict, text: str, library: dict | None = None) -> list:
+def candidates(world: dict, text: str, library: dict | None = None,
+               prefer=None) -> list:
     """Every way a message says whole, as (way, bound): most said first, then
-    shortest."""
+    shortest -- and, of those alike in both, the one `prefer(ways)` is
+    highest for (`feeling.prefer`: what it feels best about, every
+    candidate weighed at once)."""
     out = []
     for source, rows in world.items():
         if not rows or len(out) >= TRIED:
@@ -106,20 +109,22 @@ def candidates(world: dict, text: str, library: dict | None = None) -> list:
                                 "steps": [list(step) for step in chosen],
                                 "give": give})
     library = library or {}
-    scored = []
-    for at, way in enumerate(out[:TRIED]):
-        bound = Q.bind(way, world, text)
-        if bound is not None:
-            scored.append((-bound["said"], size(way, library), at, way, bound))
-    scored.sort(key=lambda one: one[:3])
-    return [(way, bound) for _, _, _, way, bound in scored]
+    fit = [(at, way, bound) for at, way in enumerate(out[:TRIED])
+           for bound in [Q.bind(way, world, text)] if bound is not None]
+    felt = prefer([way for _, way, _ in fit]) if prefer and fit else \
+        [0] * len(fit)
+    scored = [(-bound["said"], size(way, library), -good, at, way, bound)
+              for (at, way, bound), good in zip(fit, felt)]
+    scored.sort(key=lambda one: one[:4])
+    return [(way, bound) for _, _, _, _, way, bound in scored]
 
 
-def solve(world: dict, text: str, check, library: dict | None = None):
+def solve(world: dict, text: str, check, library: dict | None = None,
+          prefer=None):
     """The first candidate whose answer passes `check(said)`: (way, said,
     how many were tried), else (None, None, tried)."""
     tried = 0
-    for way, bound in candidates(world, text, library):
+    for way, bound in candidates(world, text, library, prefer):
         tried += 1
         rows, value = Q.run(bound, world)
         if Q.empty(bound, value):
