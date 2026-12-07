@@ -49,8 +49,12 @@ LEARNER = {"conds": ["eq", "set", "link", "unlink"],
            "most": 3,           # conditions a way has at most
            "left": 0,           # said words of its collection it may not use
            "alike": 0.0,        # how like its own message another must be
-           "empty": "silent"}   # a way that finds nothing: silent, or the
+           "empty": "silent",   # a way that finds nothing: silent, or the
                                 # next way is asked
+           "words": "off",      # ways told apart by the words of the
+                                # messages they were right and wrong for
+           "smooth": 1.0,       # ... how much one message counts
+           "sure": 0.0}         # ... how much the words must say to speak
 
 MOST, ATOMS, LINKS, SHARED, BASE = 3, 14, 10, 0.3, 4096
 BIG = 1 << 62
@@ -287,14 +291,23 @@ class Cache:
                      torch.zeros(0, dtype=torch.long, device=DEVICE)
                      for name, some in parts.items()}
         self.size = len(self.rows["case"])
-        # how alike two cases' messages are, in the words that say nothing
-        # of the project: a way speaks only to messages like its own
-        alike = torch.zeros((len(cases), len(cases)), device=DEVICE)
-        for a, one in enumerate(others):
-            for b, other in enumerate(others):
-                both = len(one | other)
-                alike[a, b] = len(one & other) / both if both else 1.0
-        self.alike = alike
+        # the words of each case's message that say nothing of the
+        # project, a column a word: what ways are told apart by
+        self.words: dict = {}
+        for one in others:
+            for word in sorted(one):
+                self.words.setdefault(word, len(self.words))
+        bag = torch.zeros((len(cases), max(1, len(self.words))),
+                          device=DEVICE)
+        for at, one in enumerate(others):
+            if one:
+                bag[at, [self.words[word] for word in one]] = 1.0
+        self.bag = bag
+        # how alike two cases' messages are, in those words
+        both = bag @ bag.T
+        either = bag.sum(1)[:, None] + bag.sum(1)[None, :] - both
+        self.alike = torch.where(either > 0, both / either.clamp(min=1),
+                                 torch.ones_like(both))
 
     def _token(self, token: str) -> int:
         if token not in self.tokens:
@@ -348,7 +361,6 @@ class Cache:
 
     def _collection(self, at, table, atoms, words, right, parts, place):
         count = len(atoms)
-        rows = len(table.rows)
         # the words a message says of this collection, a bit each
         bits: dict = {}
         for one in atoms:
@@ -527,30 +539,69 @@ class Cache:
         return self.rows["shape"][first[found]], \
             found.nonzero().flatten(), int(tried)
 
-    def answer(self, learner: dict, shapes, origin, cases):
-        """What the ways say to some cases: per case, whether it speaks and
-        whether it is right; and of the query that spoke, which ways it
-        was."""
-        allowed, key = self._allowed(learner), self._key(learner)
+    def _could(self, learner: dict, shapes, cases):
+        """The rows by which a learnt shape could speak to some cases."""
         rows = self.rows
-        speaks = allowed & cases[rows["case"]] & \
+        could = self._allowed(learner) & cases[rows["case"]] & \
             (rows["left"] <= learner["left"]) & torch.isin(rows["shape"],
                                                            shapes)
         if learner.get("empty") == "next":
-            speaks &= rows["there"]
-        at = speaks.nonzero().flatten()
-        same = rows["shape"][at][:, None] == shapes[None, :]
-        near = self.alike[origin][:, rows["case"][at]].T >= learner["alike"]
-        match = same & near
-        speaks = torch.zeros_like(speaks)
-        speaks[at] = match.any(1)
+            could &= rows["there"]
+        return could
+
+    def evidence(self, learner: dict, shapes, train):
+        """What the words of a message say for each way: over the cases it
+        was taught, the words of those a way would have answered right
+        against the words of those it would have answered wrong. (the ways'
+        shapes in order, a score a case and way.)"""
+        rows = self.rows
+        ways = torch.unique(shapes)
+        cases = len(self.cases)
+        could = self._could(learner, ways, train).nonzero().flatten()
+        pair = rows["case"][could] * len(ways) + torch.searchsorted(
+            ways, rows["shape"][could])
+        size = cases * len(ways)
+        right = torch.zeros(size, device=DEVICE).scatter_reduce(
+            0, pair, (rows["right"] & rows["there"])[could].float(), "amax")
+        there = torch.zeros(size, device=DEVICE).scatter_reduce(
+            0, pair, rows["there"][could].float(), "amax")
+        right = right.view(cases, len(ways))
+        wrong = there.view(cases, len(ways)) - right
+        smooth = learner.get("smooth", 1.0)
+        weight = torch.log((right.T @ self.bag + smooth) /
+                           (wrong.T @ self.bag + smooth))
+        before = torch.log((right.sum(0) + smooth) /
+                           (wrong.sum(0) + smooth))
+        return ways, self.bag @ weight.T + before[None, :]
+
+    def answer(self, learner: dict, shapes, origin, cases, train=None):
+        """What the ways say to some cases: per case, whether it speaks,
+        whether it is right, and the row of the query that spoke."""
+        key = self._key(learner)
+        rows = self.rows
+        at = self._could(learner, shapes, cases).nonzero().flatten()
+        speaks = torch.zeros(self.size, dtype=torch.bool, device=DEVICE)
+        if learner.get("words") == "on" and train is not None:
+            # of the ways that could speak, the one the message's words say
+            # most for -- and none where they say too little for any
+            ways, score = self.evidence(learner, shapes, train)
+            mine = score[rows["case"][at],
+                         torch.searchsorted(ways, rows["shape"][at])]
+            best = torch.full((len(self.cases),), -1e9,
+                              device=DEVICE).scatter_reduce(
+                0, rows["case"][at], mine, "amax")
+            speaks[at] = (mine >= best[rows["case"][at]]) & \
+                (mine >= learner.get("sure", 0.0))
+        else:
+            same = rows["shape"][at][:, None] == shapes[None, :]
+            near = self.alike[origin][:, rows["case"][at]].T >= \
+                learner["alike"]
+            speaks[at] = (same & near).any(1)
         first, _ = self._first(key, speaks)
         said = first >= 0
         chosen = first.clamp(min=0)
         said &= rows["there"][chosen]
-        among = torch.full((self.size,), -1, dtype=torch.long, device=DEVICE)
-        among[at] = torch.arange(len(at), device=DEVICE)
-        return said, said & rows["right"][chosen], match, among[chosen]
+        return said, said & rows["right"][chosen], chosen
 
     def taught(self, learner: dict, train):
         """`learn`, and then every way that answers a case it was taught
@@ -559,12 +610,16 @@ class Cache:
         for _ in range(30):
             if not len(shapes):
                 break
-            said, right, match, spoke = self.answer(learner, shapes, origin,
-                                                    train)
-            wrong = said & ~right
-            if not wrong.any():
+            said, right, chosen = self.answer(learner, shapes, origin, train,
+                                              train)
+            wrong = (said & ~right).nonzero().flatten()
+            if not len(wrong):
                 break
-            guilty = match[spoke[wrong]].any(0)
+            guilty = self.rows["shape"][chosen[wrong]][:, None] == \
+                shapes[None, :]
+            if learner.get("words") != "on":
+                guilty &= self.alike[origin][:, wrong].T >= learner["alike"]
+            guilty = guilty.any(0)
             shapes, origin = shapes[~guilty], origin[~guilty]
         return shapes, origin, tried
 
@@ -573,7 +628,7 @@ class Cache:
         shapes, origin, tried = self.taught(learner, train)
         if not len(shapes):
             return {"ways": 0, "right": 0, "wrong": 0, "tried": tried}
-        said, right, _, _ = self.answer(learner, shapes, origin, held)
+        said, right, _ = self.answer(learner, shapes, origin, held, train)
         return {"ways": int(len(torch.unique(shapes))),
                 "right": int(right.sum()),
                 "wrong": int((said & ~right).sum()), "tried": tried}

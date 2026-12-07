@@ -20,7 +20,10 @@
   "most": 3,
   "left": 0,
   "alike": 0.0,
-  "empty": "silent"
+  "empty": "silent",
+  "words": "off",
+  "smooth": 1.0,
+  "sure": 0.0
  },
  "started as": {
   "conds": [
@@ -42,7 +45,10 @@
   "most": 3,
   "left": 0,
   "alike": 0.0,
-  "empty": "silent"
+  "empty": "silent",
+  "words": "off",
+  "smooth": 1.0,
+  "sure": 0.0
  },
  "history": [
   {
@@ -59,8 +65,8 @@
    "right": 8.62,
    "wrong": 1.62,
    "tried": 24718,
-   "judged": 93,
-   "seconds": 28.5
+   "judged": 102,
+   "seconds": 16.3
   },
   {
    "round": 2,
@@ -69,8 +75,8 @@
    "right": 8.0,
    "wrong": 1.23,
    "tried": 24047,
-   "judged": 93,
-   "seconds": 37.9
+   "judged": 102,
+   "seconds": 21.7
   },
   {
    "round": 3,
@@ -79,8 +85,8 @@
    "right": 7.69,
    "wrong": 0.85,
    "tried": 14013,
-   "judged": 93,
-   "seconds": 39.1
+   "judged": 102,
+   "seconds": 22.7
   }
  ],
  "held, as it started": {
