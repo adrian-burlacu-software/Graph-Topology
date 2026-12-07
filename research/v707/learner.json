@@ -1,0 +1,120 @@
+{
+ "learner": {
+  "conds": [
+   "eq",
+   "set",
+   "unlink",
+   "ne"
+  ],
+  "gives": [
+   "list",
+   "count",
+   "any",
+   "pick"
+  ],
+  "order": [
+   "links",
+   "said",
+   "size"
+  ],
+  "most": 3,
+  "left": 0,
+  "alike": 0.0,
+  "empty": "silent"
+ },
+ "started as": {
+  "conds": [
+   "eq",
+   "set",
+   "link",
+   "unlink"
+  ],
+  "gives": [
+   "list",
+   "count",
+   "any",
+   "pick"
+  ],
+  "order": [
+   "said",
+   "size"
+  ],
+  "most": 3,
+  "left": 0,
+  "alike": 0.0,
+  "empty": "silent"
+ },
+ "history": [
+  {
+   "round": 0,
+   "score": 63,
+   "right": 7.77,
+   "wrong": 1.46,
+   "tried": 16802
+  },
+  {
+   "round": 1,
+   "change": "take up cond ne",
+   "score": 70,
+   "right": 8.62,
+   "wrong": 1.62,
+   "tried": 24718,
+   "judged": 93,
+   "seconds": 28.5
+  },
+  {
+   "round": 2,
+   "change": "tries in order of links, said, size",
+   "score": 72,
+   "right": 8.0,
+   "wrong": 1.23,
+   "tried": 24047,
+   "judged": 93,
+   "seconds": 37.9
+  },
+  {
+   "round": 3,
+   "change": "drop cond link",
+   "score": 78,
+   "right": 7.69,
+   "wrong": 0.85,
+   "tried": 14013,
+   "judged": 93,
+   "seconds": 39.1
+  }
+ ],
+ "held, as it started": {
+  "ways": 27,
+  "known right": 33,
+  "known wrong": 0,
+  "held right": 6,
+  "held wrong": 0,
+  "of": 36
+ },
+ "held, as it made itself": {
+  "ways": 16,
+  "known right": 32,
+  "known wrong": 0,
+  "held right": 8,
+  "held wrong": 0,
+  "of": 36
+ },
+ "ways": [
+  "from:symbols where eq:name give:pick:value",
+  "from:symbols where eq:name and eq:kind give:pick:file",
+  "from:symbols where ne:name give:pick:file",
+  "from:symbols where ne:name and set:kind give:list:doc",
+  "from:symbols where eq:kind and eq:file give:pick:name",
+  "from:calls where eq:call and set:call give:list:name",
+  "from:calls where set:call give:list:name",
+  "from:uses where eq:name and set:test give:any",
+  "from:uses where ne:file give:pick:test",
+  "from:raises where eq:name give:pick:raise",
+  "from:files where eq:file give:pick:lines",
+  "from:data where eq:name give:pick:number*",
+  "from:data where set:text and eq:text give:list:name",
+  "from:data where eq:text give:list:name",
+  "from:last give:list:value",
+  "from:last give:pick:value"
+ ]
+}

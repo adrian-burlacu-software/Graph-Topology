@@ -90,12 +90,20 @@ def learn(label: str, more: list = (), prefer=None) -> dict:
     making), kept where they cost nothing: {learnt, dropped, unsolved}.
     `prefer`: what a search chooses by where it has nothing else
     (`feeling.prefer`)."""
-    from research.v706 import feeling
     found = ways.load()
     cases = _cases(label)
     right = [case for case, verdict in cases if verdict == "right"]
     failed = [case for case, verdict in cases if verdict != "right"] + \
         list(more)
+    report = learn_from(found, right, failed, prefer)
+    ways.save(found)
+    return report
+
+
+def learn_from(found: dict, right: list, failed: list, prefer=None) -> dict:
+    """`learn`, of cases in hand and ways in hand: `found` is added to, and
+    nothing is read from disk or written."""
+    from research.v706 import feeling
     report = {"learnt": [], "dropped": [], "unsolved": []}
     for case in failed:
         world_ = world_of(case)
@@ -149,7 +157,6 @@ def learn(label: str, more: list = (), prefer=None) -> dict:
         report["learnt"].append({"case": text, "tried": tried, "said": said,
                                  "way": ways.described(way, found["library"])})
     report["named"] = ways.abstract(found)
-    ways.save(found)
     return report
 
 
