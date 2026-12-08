@@ -189,11 +189,72 @@ GARDEN = [
 ]
 
 
+def R(area, turns, check):
+    return Conversation(area, turns if isinstance(turns, list) else [turns],
+                        check, True, "rental")
+
+
+#: more of the questions asked of a project's data, of each of the three
+#: projects in wordings of its own: sums, means, more and less than, the most
+DATA = [
+    R("data-sum", "what is the sum of the fee of all the tools?", number(99)),
+    R("data-sum", "add up the fee of every tool", number(99)),
+    R("data-sum", "what is the mean value of a tool?", number(288)),
+    R("data-sum", "on average, what value does a tool have?", number(288)),
+    R("data-pick", "which tools have a value over 200?",
+      only(("Hammer Drill", "Cement Mixer", "Pressure Washer"),
+           ("Circular Saw", "Long Ladder"))),
+    R("data-pick", "list the tools with a fee greater than 15",
+      only(("Hammer Drill", "Cement Mixer", "Pressure Washer"),
+           ("Circular Saw", "Long Ladder"))),
+    R("data-pick", "which tools have a fee below 16?",
+      only(("Circular Saw", "Long Ladder"),
+           ("Hammer Drill", "Cement Mixer", "Pressure Washer"))),
+    R("data-pick", "which tools have a value under 200?",
+      only(("Circular Saw", "Long Ladder"),
+           ("Hammer Drill", "Cement Mixer", "Pressure Washer"))),
+    R("data-pick", "which tool has the highest fee?",
+      only(("Cement Mixer",), ("Hammer Drill", "Pressure Washer"))),
+    L("data-sum", "add up the pages of all the books", number(2081)),
+    L("data-sum", "what is the total number of pages of the books?",
+      number(2081)),
+    L("data-sum", "what is the average year of the books?", number(1972.71)),
+    L("data-sum", "how many pages does a book have on average?",
+      number(297.29)),
+    L("data-pick", "which books have more than 350 pages?",
+      only(("Dune", "The Dispossessed"), ("Kindred", "Parable", "Solaris"))),
+    L("data-pick", "which books have a year after 1975?",
+      only(("Kindred", "Parable of the Sower"), ("Dune", "Solaris"))),
+    L("data-pick", "which books have fewer than 210 pages?",
+      only(("A Wizard of Earthsea", "Solaris"), ("Dune", "Kindred"))),
+    L("data-pick", "which books have a year before 1966?",
+      only(("Dune", "Solaris"), ("Kindred", "Earthsea"))),
+    L("data-pick", "which book has the most pages?",
+      only(("Dune",), ("The Dispossessed", "Solaris"))),
+    G("data-sum", "what is the sum of the stock of all the plants?",
+      number(128)),
+    G("data-sum", "add up the price of every plant", number(145)),
+    G("data-sum", "what is the mean stock of the plants?", number(21.33)),
+    G("data-sum", "what is the price of a plant on average?", number(24.17)),
+    G("data-pick", "which plants have a stock above 30?",
+      only(("Lavender", "Sweet Basil"), ("Rose", "Oak", "Fern", "Maple"))),
+    G("data-pick", "list the plants with a price over 15",
+      only(("Climbing Rose", "English Oak", "Japanese Maple"),
+           ("Lavender", "Basil", "Fern"))),
+    G("data-pick", "which plants have a price under 10?",
+      only(("Lavender", "Sweet Basil"), ("Rose", "Oak", "Fern", "Maple"))),
+    G("data-pick", "which plants have a stock below 5?",
+      only(("English Oak", "Japanese Maple"), ("Lavender", "Basil", "Fern"))),
+    G("data-pick", "which plant has the highest stock?",
+      only(("Sweet Basil",), ("Lavender", "Rose"))),
+]
+
+
 def known() -> list:
     """Every case the kernel may look at: the conversation test, rental's
     probes, and these."""
     from research.v704 import probes, suite
-    return list(suite.SUITE) + list(probes.SEEN) + LIBRARY + GARDEN
+    return list(suite.SUITE) + list(probes.SEEN) + LIBRARY + GARDEN + DATA
 
 
 def held() -> list:
