@@ -1,0 +1,7 @@
+plate,name,depot,load,range
+EG1 A,Heron,east,900,210
+EG2 B,Curlew,north,1200,180
+EG3 C,Dunlin,east,700,260
+EG4 D,Gannet,south,1500,150
+EG5 E,Plover,north,650,300
+EG6 F,Avocet,east,1100,190

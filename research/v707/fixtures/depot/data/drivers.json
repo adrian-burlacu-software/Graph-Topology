@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "Halima Yusuf", "shift": "early", "base": "Thornaby"},
+  {"id": 2, "name": "Callum Reid", "shift": "late", "base": "Yarm"},
+  {"id": 3, "name": "Bo-ra Kim", "shift": "early", "base": "Yarm"},
+  {"id": 4, "name": "Tunde Bakare", "shift": "night", "base": "Thornaby"}
+]
