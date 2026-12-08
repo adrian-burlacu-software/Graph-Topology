@@ -1,5 +1,5 @@
 """The pieces of the old system, each as a kind of answer the kernel may
-learn to give (v707, roadmap 2). None uses a language model.
+learn to give (v707, roadmap 2). None but `write` uses a language model.
 
 A piece looks at a message and the project and offers candidates: what it
 would say, and for a change what it would do. A candidate is one more row
@@ -15,6 +15,10 @@ for. A piece decides nothing: it only makes what could be said.
     recall   an earlier turn of the talk, said back
     calc     arithmetic on the numbers of the message
     fact     whether one kind of thing is another (WordNet)
+    write    a change to the project, or a function, written by a code model
+             (roadmap 3: Adrian, 2026-12-08 -- a model may write a candidate;
+             the case's check says whether it is right, the loop whether the
+             piece is kept, likeness to taught messages whether it speaks)
 
 Tried and taken out (roadmap 2, R7 and R8): `shell`, what is in a folder or
 a file -- right for 21 of 27 shell cases, but the loop could not tell from
@@ -457,7 +461,210 @@ def fact(said: Said) -> list:
              None)]
 
 
-PIECES = {"run": run, "none": none, "ask": ask, "edit": edit,
+# ---------------------------------------------------------------- write
+
+MODEL = Path(__file__).resolve().parents[2] / "llm" / \
+    "Qwen2.5-Coder-3B-Instruct"
+#: what the model wrote before, by what it was asked (greedy: the same
+#: again), kept between runs
+_WROTE_AT = Path(__file__).resolve().parents[2] / "state" / \
+    "v707-written.json"
+try:
+    _WROTE: dict = json.loads(_WROTE_AT.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    _WROTE = {}
+
+#: the most the model writes of an answer, in tokens
+LONGEST = 500
+
+CHANGE = (
+    "The files of a small project:\n\n{files}\n{earlier}A message "
+    "about it: \"{text}\"\n\nMake the change the message asks for. "
+    "Answer with only what changes, nothing else:\n- each function, "
+    "class or constant that changes or is new, whole, in a ```python "
+    "block;\n- a data or settings file that changes, whole, as\n\n"
+    "FILE: its/path\n```\nthe whole file\n```\n")
+MAKE = (
+    "{earlier}A message: \"{text}\"\n\nIf the message asks for a function to "
+    "be written, write it in one code block (```python, or ```typescript "
+    "where it asks for that), nothing else. Otherwise answer only NONE.")
+
+
+def _files(root: Path) -> dict:
+    return {path.relative_to(root).as_posix(): path.read_text(
+        encoding="utf-8") for path in sorted(root.rglob("*"))
+        if path.is_file() and "__pycache__" not in path.parts and
+        "tests" not in path.parts and
+        path.suffix in (".py", ".csv", ".json", ".yaml", ".yml")}
+
+
+def _asked(case) -> str:
+    earlier = "".join(f"Said before: \"{turn}\"\n" for turn in
+                      case.turns[:-1])
+    if not case.project:
+        return MAKE.format(earlier=earlier, text=case.turns[-1])
+    files = "".join(f"### {name}\n```\n{text}```\n\n" for name, text in
+                    _files(K.root_of(case.fixture)).items() if text)
+    return CHANGE.format(files=files, earlier=earlier, text=case.turns[-1])
+
+
+def prewrite(cases: list) -> None:
+    """The model asked of every case it was not yet asked of, in batches."""
+    new = sorted({_asked(case) for case in cases} - set(_WROTE),
+                 key=len)
+    if not new:
+        return
+    import torch
+    from research.v696.teach_meaning import Teacher
+    model = Teacher(MODEL)
+    for at in range(0, len(new), 8):
+        batch = new[at:at + 8]
+        for asked, reply in zip(batch, model.write(batch, longest=LONGEST)):
+            _WROTE[asked] = reply[0]
+        _WROTE_AT.write_text(json.dumps(_WROTE), encoding="utf-8")
+    del model
+    torch.cuda.empty_cache()
+
+
+def _unit(lines: list, kind: str, name: str) -> tuple | None:
+    """Where a function, class or constant of a name stands in a file's
+    lines, if it stands there once: (first line, the line past it)."""
+    form = rf"(\s*){name}\s*(:[^=]+)?=" if kind == "set" else \
+        rf"(\s*)(async\s+)?{kind}\s+{name}\b"
+    at = [one for one, line in enumerate(lines) if re.match(form, line)]
+    if len(at) != 1:
+        return None
+    first = at[0]
+    deep = len(lines[first]) - len(lines[first].lstrip())
+    end = first + 1
+    while end < len(lines) and (not lines[end].strip() or len(
+            lines[end]) - len(lines[end].lstrip()) > deep or
+            lines[end].lstrip()[:1] in ")]}"):
+        end += 1
+    while not lines[end - 1].strip():
+        end -= 1
+    while first and lines[first - 1].lstrip().startswith("@"):
+        first -= 1
+    return first, end, deep
+
+
+def _changes(said, reply: str) -> dict | None:
+    """{path: its text as it becomes}: each function, class or constant a
+    reply writes put where the one of its name stands (a new one at the
+    end of the file the message names, or of the one the reply changes
+    besides), each data file it writes whole taken as it is; nothing where
+    what comes of it cannot be read (Python compiles, JSON loads)."""
+    import ast
+    files, out = _files(said.root), {}
+    # a data file written whole: under its name, or a block that is not
+    # Python and shares most of its lines with one file alone
+    data = [one for one in files if not one.endswith(".py")]
+    for name, text in re.findall(
+            r"(?:FILE:\s*(\S+)\s*\n)?```(?!python)\w*\n(.*?)```", reply,
+            re.S):
+        if name:
+            last = name.strip("`*'\"").rpartition("/")[2]
+            own = [one for one in data if one.rpartition("/")[2] == last]
+        else:
+            lines = {line.strip() for line in text.split("\n")
+                     if line.strip()}
+            share = {one: len(lines & {line.strip() for line in
+                                       files[one].split("\n")})
+                     for one in data}
+            most = max(share.values(), default=0)
+            own = [one for one in data if share[one] == most and
+                   2 * most >= len(files[one].strip().split("\n"))]
+        if len(own) == 1 and text.strip() != files[own[0]].strip():
+            out[own[0]] = text if text.endswith("\n") else text + "\n"
+    code = "\n".join(re.findall(r"```python\s*\n(.*?)```", reply, re.S))
+    try:
+        body = ast.parse(code).body
+    except SyntaxError:
+        return None
+    wrote = code.split("\n")
+    new, touched = [], []
+    for node in body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            kind, name = "def", node.name
+        elif isinstance(node, ast.ClassDef):
+            kind, name = "class", node.name
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)) and isinstance(
+                getattr(node, "target", None) or node.targets[0], ast.Name):
+            kind = "set"
+            name = (getattr(node, "target", None) or node.targets[0]).id
+        else:
+            continue
+        first = min([node.lineno] + [one.lineno for one in getattr(
+            node, "decorator_list", [])])
+        unit = wrote[first - 1:node.end_lineno]
+        places = [(path, _unit(out.get(path, text).split("\n"), kind, name))
+                  for path, text in files.items() if path.endswith(".py")]
+        places = [(path, where) for path, where in places if where]
+        if len(places) > 1:
+            return None
+        if not places:
+            new.append(unit)
+            continue
+        path, (start, end, deep) = places[0]
+        lines = out.get(path, files[path]).split("\n")
+        out[path] = "\n".join(lines[:start] + [
+            " " * deep + line if line.strip() else line for line in unit] +
+            lines[end:])
+        touched.append(path)
+    if new:
+        text = said.text.lower()
+        named = [path for path in files if path.endswith(".py") and (
+            path.rpartition("/")[2] in text or re.search(
+                rf"\b{path.rpartition('/')[2][:-3]}\b", text))]
+        into = named[0] if len(named) == 1 else touched[0] if touched \
+            else None
+        if into is None:
+            return None
+        out[into] = out.get(into, files[into]).rstrip("\n") + "".join(
+            "\n\n\n" + "\n".join(unit) for unit in new) + "\n"
+    out = {path: text for path, text in out.items() if text != files[path]}
+    for path, text in out.items():
+        try:
+            if path.endswith(".py"):
+                compile(text, path, "exec")
+            elif path.endswith(".json"):
+                json.loads(text)
+        except (SyntaxError, ValueError):
+            return None
+    return out or None
+
+
+def write(said: Said) -> list:
+    reply = _WROTE.get(_asked(said.case))
+    if not reply or reply.strip().upper().startswith("NONE"):
+        return []
+    size = len(said.words)
+    if said.case.project:
+        changes = _changes(said, reply)
+        if not changes:
+            return []
+
+        def edit(root: Path) -> None:
+            for name, text in changes.items():
+                (root / name).write_text(text, encoding="utf-8")
+        return [("write", "write:change", size, _turn(
+            "Changed: " + ", ".join(sorted(changes)) + "."), edit)]
+    block = re.search(r"```(\w*)\s*\n(.*?)```", reply, re.S)
+    if not block:
+        return []
+    typed = block.group(1).lower() in ("ts", "typescript")
+    name = re.search(r"function\s+(\w+)\s*\(" if typed
+                     else r"^def\s+(\w+)\s*\(", block.group(2), re.M)
+    if not name:
+        return []
+    answer = {"code": block.group(2), "entry": name.group(1),
+              "language": "typescript" if typed else "python"}
+    return [("write", "write:function", size, _turn(
+        f"```{answer['language']}\n{block.group(2)}```",
+        answer={"code": {"answer": answer}}), None)]
+
+
+PIECES = {"write": write, "run": run, "none": none, "ask": ask, "edit": edit,
           "recall": recall, "calc": calc, "fact": fact}
 
 

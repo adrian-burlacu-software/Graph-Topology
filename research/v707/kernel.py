@@ -50,7 +50,7 @@ GIVES = ("list", "count", "any", "pick", "sum", "top", "least", "mean")
 #: pieces of the old system, each put on alone (`pieces`, roadmap 2). A
 #: learner has one only where the cache was built with it and the loop took
 #: it up
-PIECES = ("run", "none", "ask", "edit", "recall", "calc", "fact")
+PIECES = ("run", "none", "ask", "edit", "recall", "calc", "fact", "write")
 GIVES = GIVES + PIECES
 ORDERS = ("said", "size", "left", "links")
 
@@ -334,6 +334,9 @@ class Cache:
         self.blank: dict = {}
         parts = {name: [] for name in self.COLUMNS}
         others = []
+        if "write" in self.pieces:
+            from research.v707 import pieces as P
+            P.prewrite(cases)
         for at, case in enumerate(cases):
             others.append(self._case(at, case, parts))
         self.rows = {name: torch.cat(some) if some else
@@ -368,7 +371,7 @@ class Cache:
         self.alike_rare = torch.where(
             either > 0, both / either.clamp(min=1e-6), torch.ones_like(both))
 
-    def read_alike(self):
+    def read_alike(self, floor: float = READ_FLOOR):
         """How alike two messages are to a small encoder taught to read
         sentences (MiniLM, `llm/MiniLM-L6-v2`), each read with what it says
         of its project left blank: words that mean the same count as the
@@ -391,9 +394,8 @@ class Cache:
                     mask = batch["attention_mask"][:, :, None].float()
                     out.append((hidden * mask).sum(1) / mask.sum(1))
             vectors = torch.nn.functional.normalize(torch.cat(out), dim=1)
-            self._read = ((vectors @ vectors.T - READ_FLOOR) /
-                          (1.0 - READ_FLOOR)).clamp(min=0.0)
-        return self._read
+            self._read = vectors @ vectors.T
+        return ((self._read - floor) / (1.0 - floor)).clamp(min=0.0)
 
     def _token(self, token: str) -> int:
         if token not in self.tokens:
@@ -718,10 +720,15 @@ class Cache:
             # the message most like this one that a way was right for,
             # against the one most like it that it was wrong for
             weigh = learner.get("weigh")
+            # `both`: the greater of shared words and the encoder's
+            # likeness; `close`, `closer`: the same, the encoder counting
+            # only for messages it reads as nearly the same
+            floor = {"both": READ_FLOOR, "close": 0.5, "closer": 0.7}
             like = (self.alike_rare if weigh == "rare"
                     else self.read_alike() if weigh == "read"
-                    else torch.maximum(self.alike_rare, self.read_alike())
-                    if weigh == "both" else self.alike)[:, :, None]
+                    else torch.maximum(self.alike_rare,
+                                       self.read_alike(floor[weigh]))
+                    if weigh in floor else self.alike)[:, :, None]
             score = (like * right[None]).amax(1) -                 (like * wrong[None]).amax(1)
             doubt = learner.get("doubt", 0.0)
             if doubt:

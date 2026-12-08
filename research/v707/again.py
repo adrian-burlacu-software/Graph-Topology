@@ -69,14 +69,51 @@ AGAIN = [
     ("where do I live?", "which city do I live in?"),
 ]
 
+#: every other one of the forty is in the loop's own measure (`rsi`, T3):
+#: taught the cases as they are, it is asked these, and that counts as a
+#: project it has not seen does. The others stay out of it.
+MEASURED, KEPT_BACK = AGAIN[::2], AGAIN[1::2]
 
-def cases(known: list) -> tuple:
+#: twenty more, written 2026-12-08 before the loop was first scored on
+#: rewordings, and asked once after it: what it was never tuned on
+FRESH = [
+    ("is find_by_author called anywhere?", "does anything call "
+                                           "find_by_author?"),
+    ("which module imports Book?", "what module is Book imported by?"),
+    ("which member joined first?", "who was the first member to join?"),
+    ("what's the library called?", "what is the name of the library?"),
+    ("when did Alan Turing join?", "on what date did Alan Turing join?"),
+    ("what is 7 squared?", "what's the square of 7?"),
+    ("what is 1000 minus 357?", "what's 357 taken away from 1000?"),
+    ("is a hammer a tool?", "is a hammer a kind of tool?"),
+    ("write a python function factorial(n)",
+     "python: give me a function factorial(n)"),
+    ("python function that counts the vowels in a string",
+     "write me a python function to count the vowels of a string"),
+    ("parse_isbn should strip dots too",
+     "make parse_isbn take out dots as well"),
+    ("make find_by_author ignore case when comparing authors",
+     "find_by_author should compare authors without regard to case"),
+    ("how many functions are there in tools.py?",
+     "what is the number of functions in tools.py?"),
+    ("is there a function called refund?",
+     "does a function called refund exist?"),
+    ("what does late_charge(3) return?", "what is late_charge(3)?"),
+    ("which exception does hire raise?", "what exception is raised by hire?"),
+    ("which functions use LATE_FEE?", "what functions is LATE_FEE used by?"),
+    ("is late_charge tested?", "does late_charge have a test?"),
+    ("which tool has the lowest value?", "what is the tool of least value?"),
+    ("change MAX_HIRES to 6", "MAX_HIRES should be 6"),
+]
+
+
+def cases(known: list, pairs: list = AGAIN) -> tuple:
     """(the cases said again, the place of each one's own case)."""
     first: dict = {}
     for at, case in enumerate(known):
         first.setdefault(case.turns[-1], at)
     out, own = [], []
-    for was, now in AGAIN:
+    for was, now in pairs:
         case = known[first[was]]
         out.append(Conversation(case.area, case.turns[:-1] + [now],
                                 case.check, case.project, case.fixture))
@@ -93,26 +130,26 @@ def main() -> int:
     from research.v707 import rsi
     kept = json.loads(rsi.PATH.read_text(encoding="utf-8"))
     known, _ = rsi.cases()
-    again, own = cases(known)
-    cache = K.Cache(known + again, tuple(kept.get("composed", ())),
-                    tuple(kept.get("pieces", ())))
-    taught = torch.arange(len(cache.cases), device=K.DEVICE) < len(known)
     learner = kept["learner"]
-    shapes, origin, _ = cache.taught(learner, taught)
-    said, right, _ = cache.answer(learner, shapes, origin, taught, taught)
-    itself = sum(bool(right[at]) for at in own)
-    asked, good = cache.spoken(learner, taught, ~taught)
-    fine = cache.rows["right"] & cache.rows["there"]
-    can = torch.zeros_like(taught)
-    can[cache.rows["case"][fine]] = True
-    print(f"as the cases say them: {itself} right of {len(own)}")
-    print(f"said again in other words: {int(good.sum())} right, "
-          f"{int((asked & ~good).sum())} wrong of {len(again)}; "
-          f"{int((can & ~taught).sum())} have an answer it could give")
-    lost = [again[at - len(known)].turns[-1]
-            for at in range(len(known), len(cache.cases))
-            if bool(right[own[at - len(known)]]) and not bool(good[at])]
-    print("known as taught, not known again:", lost)
+    for name, pairs in (("the twenty in its measure", MEASURED),
+                        ("the twenty kept back", KEPT_BACK),
+                        ("twenty never asked before", FRESH)):
+        again, own = cases(known, pairs)
+        cache = K.Cache(known + again, tuple(kept.get("composed", ())),
+                        tuple(kept.get("pieces", ())))
+        taught = torch.arange(len(cache.cases), device=K.DEVICE) < len(known)
+        shapes, origin, _ = cache.taught(learner, taught)
+        said, right, _ = cache.answer(learner, shapes, origin, taught,
+                                      taught)
+        itself = sum(bool(right[at]) for at in own)
+        asked, good = cache.spoken(learner, taught, ~taught)
+        fine = cache.rows["right"] & cache.rows["there"]
+        can = torch.zeros_like(taught)
+        can[cache.rows["case"][fine]] = True
+        print(f"{name}: as the cases say them {itself} right of "
+              f"{len(own)}; said again {int(good.sum())} right, "
+              f"{int((asked & ~good).sum())} wrong; "
+              f"{int((can & ~taught).sum())} have an answer it could give")
     return 0
 
 

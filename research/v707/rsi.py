@@ -45,12 +45,18 @@ def cases() -> tuple:
     return written.known(), written.held()
 
 
-def halves(known: int, total: int, fixtures: list) -> list:
+def halves(known: int, total: int, fixtures: list, again=None) -> list:
     """What it is taught and what it is then asked, of the cases it may
     look at: each project's cases asked of a learner taught only the other
     projects' (three times over: a project it has not seen is what it is
-    for), and some halvings of them all."""
+    for), and some halvings of them all. With `again` (the places of cases
+    said again in other words): taught every case as it is, it is asked
+    those -- three times over as well: a wording it has not met is as much
+    what it is for."""
     out = []
+    if again is not None and again.any():
+        taught = torch.arange(total) < known
+        out.append((taught.to(K.DEVICE), again.to(K.DEVICE), 3))
     for name in sorted(set(fixtures[:known])):
         asked = torch.tensor([at < known and fixtures[at] == name
                               for at in range(total)])
@@ -151,7 +157,7 @@ BORED = 100
 #: how alike two messages are: by shared words, each the same or the rare
 #: ones more; as a small encoder reads them with the project's names left
 #: blank (`read`); or the greater of that and shared words (`both`)
-WEIGHS = ("even", "rare", "read", "both")
+WEIGHS = ("even", "rare", "read", "both", "close", "closer")
 #: the pieces of the old system the cache was built with (`--pieces`)
 PIECES_ON: tuple = ()
 #: the composed kinds taken into the language (`compose`)
@@ -276,22 +282,27 @@ class Feelings:
                         lacking.items(), key=lambda one: -len(one[1]))}}
 
 
-def held_out(cache, learner: dict, known: int) -> dict:
-    """The learner taught all it may look at, and asked HELD."""
+def held_out(cache, learner: dict, known: int, held: int = 0) -> dict:
+    """The learner taught all it may look at, and asked HELD (the `held`
+    cases after those it may look at; all the rest where not said)."""
     total = len(cache.cases)
     taught = torch.zeros(total, dtype=torch.bool, device=K.DEVICE)
     taught[:known] = True
+    asked = ~taught
+    if held:
+        asked = torch.zeros_like(taught)
+        asked[known:known + held] = True
     shapes, origin, _ = cache.taught(learner, taught)
     if not len(shapes):
         return {"ways": 0, "known right": 0, "held right": 0,
-                "held wrong": 0, "of": total - known, "shapes": []}
+                "held wrong": 0, "of": int(asked.sum()), "shapes": []}
     said, right, _ = cache.answer(learner, shapes, origin, taught, taught)
-    out = cache.judge(learner, taught, ~taught)
+    out = cache.judge(learner, taught, asked)
     return {"ways": out["ways"],
             "known right": int(right.sum()),
             "known wrong": int((said & ~right).sum()),
             "held right": out["right"], "held wrong": out["wrong"],
-            "of": total - known,
+            "of": int(asked.sum()),
             "shapes": [cache.read(one)
                        for one in torch.unique(shapes).tolist()]}
 
@@ -413,18 +424,27 @@ def main(argv=None) -> int:
     parser.add_argument("--numb", action="store_true",
                         help="judged in batches as with --feel, in the "
                              "order they come: what --feel is compared to")
+    parser.add_argument("--again", action="store_true",
+                        help="cases said again in other words are part of "
+                             "what it is scored on (`again.MEASURED`)")
     options = parser.parse_args(argv)
     start = time.time()
     known, held = cases()
+    reworded = []
+    if options.again:
+        from research.v707 import again
+        reworded = again.cases(known, again.MEASURED)[0]
+    everything = known + held + reworded
     global PIECES_ON
     PIECES_ON = pieces = tuple(options.pieces)
-    cache = K.Cache(known + held, (), pieces)
+    cache = K.Cache(everything, (), pieces)
     print(f"{len(known)} cases it may look at, {len(held)} held; "
           f"{cache.size} queries worked out in "
           f"{round(time.time() - start, 1)}s on {K.DEVICE}")
     splits = halves(len(known), len(cache.cases),
-                    [one.fixture for one in cache.cases])
-    before = held_out(cache, K.LEARNER, len(known))
+                    [one.fixture for one in cache.cases],
+                    torch.arange(len(everything)) >= len(known) + len(held))
+    before = held_out(cache, K.LEARNER, len(known), len(held))
     brief = lambda one: {key: value for key, value in one.items()  # noqa
                          if key != "shapes"}
     feelings = Feelings(cache, len(known), splits, options.numb) if \
@@ -436,12 +456,12 @@ def main(argv=None) -> int:
         # what frustrates it, it composes new kinds for; and goes on, with
         # those in its language
         print("held, before composing:",
-              brief(held_out(cache, learner, len(known))))
+              brief(held_out(cache, learner, len(known), len(held))))
         composed = compose(cache, feelings, len(known))
         if composed:
             global ADMITTED
             ADMITTED = composed
-            cache = K.Cache(known + held, composed, pieces)
+            cache = K.Cache(everything, composed, pieces)
             print(f"{cache.size} queries with {composed}")
             feelings = Feelings(cache, len(known), splits)
         learner, more = improve(cache, learner, splits, feelings=feelings)
@@ -452,7 +472,7 @@ def main(argv=None) -> int:
             **felt, "wants and cannot make": {
                 area: one["cases"] for area, one in
                 felt["wants and cannot make"].items()}}))
-    after = held_out(cache, learner, len(known))
+    after = held_out(cache, learner, len(known), len(held))
     print("the learner it started as:", json.dumps(K.LEARNER))
     print("  taught all it may look at, asked HELD:", brief(before))
     print("the learner it made of itself:", json.dumps(learner))
@@ -461,7 +481,7 @@ def main(argv=None) -> int:
     if not options.dry:
         PATH.write_text(json.dumps({
             "learner": learner, "composed": list(composed),
-            "pieces": list(pieces),
+            "pieces": list(pieces), "again": bool(options.again),
             "started as": K.LEARNER, "history": history,
             "held, as it started": brief(before),
             "held, as it made itself": brief(after),
