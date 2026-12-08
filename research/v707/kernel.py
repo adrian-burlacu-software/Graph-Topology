@@ -75,6 +75,9 @@ LEARNER = {"conds": ["eq", "set", "link", "unlink"],
                                 # taught, had it not been taught it
 
 MOST, ATOMS, LINKS, SHARED, BASE = 3, 14, 10, 0.3, 4096
+#: how alike the encoder finds two messages that have nothing to do with
+#: each other
+READ_FLOOR = 0.3
 BIG = 1 << 62
 
 
@@ -328,6 +331,7 @@ class Cache:
         self.texts: dict | None = {} if texts else None
         self.pieces = tuple(pieces)
         self.tokens: dict = {"": 0}
+        self.blank: dict = {}
         parts = {name: [] for name in self.COLUMNS}
         others = []
         for at, case in enumerate(cases):
@@ -363,6 +367,33 @@ class Cache:
         either = heavy[:, None] + heavy[None, :] - both
         self.alike_rare = torch.where(
             either > 0, both / either.clamp(min=1e-6), torch.ones_like(both))
+
+    def read_alike(self):
+        """How alike two messages are to a small encoder taught to read
+        sentences (MiniLM, `llm/MiniLM-L6-v2`), each read with what it says
+        of its project left blank: words that mean the same count as the
+        same (`plus`, `added to`). Its likeness is stretched so that two
+        unrelated messages are at nought. A setting the loop may choose
+        (`weigh`: read, or both -- the greater of it and shared words)."""
+        if getattr(self, "_read", None) is None:
+            from transformers import AutoModel, AutoTokenizer
+            path = Path(__file__).resolve().parents[2] / "llm" /                 "MiniLM-L6-v2"
+            reader = AutoTokenizer.from_pretrained(path)
+            model = AutoModel.from_pretrained(path).to(DEVICE).eval()
+            texts = [self.blank[at] for at in range(len(self.cases))]
+            out = []
+            with torch.no_grad():
+                for at in range(0, len(texts), 64):
+                    batch = reader(texts[at:at + 64], padding=True,
+                                   truncation=True, max_length=128,
+                                   return_tensors="pt").to(DEVICE)
+                    hidden = model(**batch).last_hidden_state
+                    mask = batch["attention_mask"][:, :, None].float()
+                    out.append((hidden * mask).sum(1) / mask.sum(1))
+            vectors = torch.nn.functional.normalize(torch.cat(out), dim=1)
+            self._read = ((vectors @ vectors.T - READ_FLOOR) /
+                          (1.0 - READ_FLOOR)).clamp(min=0.0)
+        return self._read
 
     def _token(self, token: str) -> int:
         if token not in self.tokens:
@@ -455,6 +486,12 @@ class Cache:
                 place += size
         for table in tables.values():
             said_words |= {said_as(words, field) for field in table.fields}
+        # the message with what it says of its project left blank: what an
+        # encoder reads it as (`read_alike`)
+        self.blank[at] = " ".join(
+            "it" if word.lower() in said_words or
+            re.fullmatch(r"-?\d+(\.\d+)?", word) else word
+            for word in words if word)
         return {word.lower() for word in words
                 if word and word.lower() not in said_words and
                 not re.fullmatch(r"-?\d+(\.\d+)?", word)}
@@ -680,8 +717,11 @@ class Cache:
         if learner.get("words") == "near":
             # the message most like this one that a way was right for,
             # against the one most like it that it was wrong for
-            like = (self.alike_rare if learner.get("weigh") == "rare"
-                    else self.alike)[:, :, None]
+            weigh = learner.get("weigh")
+            like = (self.alike_rare if weigh == "rare"
+                    else self.read_alike() if weigh == "read"
+                    else torch.maximum(self.alike_rare, self.read_alike())
+                    if weigh == "both" else self.alike)[:, :, None]
             score = (like * right[None]).amax(1) -                 (like * wrong[None]).amax(1)
             doubt = learner.get("doubt", 0.0)
             if doubt:

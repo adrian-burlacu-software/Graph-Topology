@@ -148,10 +148,10 @@ DOUBTS = (0.0, 0.3, 0.5, 0.7)
 #: boredom: how many pairs, or leaps, in a row that are no better before it
 #: stops trying them (None: never bored)
 BORED = 100
-#: how the words of two messages may be weighed alike: each the same, or
-#: the rare ones more. (As a small encoder reads them was tried -- roadmap
-#: 2, R2: score 121 against 257 -- and taken out.)
-WEIGHS = ("even", "rare")
+#: how alike two messages are: by shared words, each the same or the rare
+#: ones more; as a small encoder reads them with the project's names left
+#: blank (`read`); or the greater of that and shared words (`both`)
+WEIGHS = ("even", "rare", "read", "both")
 #: the pieces of the old system the cache was built with (`--pieces`)
 PIECES_ON: tuple = ()
 #: the composed kinds taken into the language (`compose`)
