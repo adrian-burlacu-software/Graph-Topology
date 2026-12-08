@@ -63,7 +63,10 @@ LEARNER = {"conds": ["eq", "set", "link", "unlink"],
                                 # against; near, by the message most like it
            "smooth": 1.0,       # ... how much one message counts
            "sure": 0.0,         # ... how much the words must say to speak
-           "weigh": "even"}     # ... every word alike, or the rare ones more
+           "weigh": "even",     # ... every word alike, or the rare ones more
+           "doubt": 0.0}        # ... how much surer a way must be that
+                                # would have been wrong of a case it was
+                                # taught, had it not been taught it
 
 MOST, ATOMS, LINKS, SHARED, BASE = 3, 14, 10, 0.3, 4096
 BIG = 1 << 62
@@ -620,7 +623,21 @@ class Cache:
             # against the one most like it that it was wrong for
             like = (self.alike_rare if learner.get("weigh") == "rare"
                     else self.alike)[:, :, None]
-            return ways, (like * right[None]).amax(1) -                 (like * wrong[None]).amax(1)
+            score = (like * right[None]).amax(1) -                 (like * wrong[None]).amax(1)
+            doubt = learner.get("doubt", 0.0)
+            if doubt:
+                # doubt: each case it was taught, asked as if it had not
+                # been (the most like it among the others) -- a way that
+                # would then have spoken wrongly is doubted, by how often,
+                # and must be that much surer to speak
+                others = like * (1.0 - torch.eye(
+                    cases, device=DEVICE))[:, :, None]
+                alone = (others * right[None]).amax(1) -                     (others * wrong[None]).amax(1)
+                spoke = alone >= learner.get("sure", 0.0)
+                bad = (spoke & (wrong > 0)).float().sum(0)
+                good = (spoke & (right > 0)).float().sum(0)
+                score = score - doubt * (bad / (bad + good + 1.0))[None, :]
+            return ways, score
         weight = torch.log((right.T @ self.bag + smooth) /
                            (wrong.T @ self.bag + smooth))
         before = torch.log((right.sum(0) + smooth) /

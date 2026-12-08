@@ -107,15 +107,19 @@ def moves(learner: dict) -> list:
     # how much it must say
     out.append(("ways told apart by words: off", {**learner, "words": "off"}))
     for words, sures in (("on", (-2.0, -1.0, 0.0, 0.5, 1.0, 2.0)),
-                         ("near", (0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5))):
+                         ("near", (0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4,
+                                   0.5))):
         for sure in sures:
             for extra in ((0.25, 0.5, 1.0, 2.0) if words == "on"
                           else ("even", "rare")):
                 name = "smooth" if words == "on" else "weigh"
-                out.append((f"ways told apart by words: {words}, {name} "
-                            f"{extra}, speaking at {sure}",
-                            {**learner, "words": words, "sure": sure,
-                             name: extra}))
+                for doubt in (DOUBTS if words == "near" else (0.0,)):
+                    out.append((
+                        f"ways told apart by words: {words}, {name} "
+                        f"{extra}, speaking at {sure}" +
+                        (f", a doubted way {doubt} surer" if doubt else ""),
+                        {**learner, "words": words, "sure": sure,
+                         name: extra, "doubt": doubt}))
     for empty in ("silent", "next"):
         out.append((f"a way that finds nothing: {empty}",
                     {**learner, "empty": empty}))
@@ -135,6 +139,8 @@ FEELINGS = {"satisfaction": (1, -1, 0), "curiosity": (1, 0, -1),
             "boredom": (-1, 0, 1), "trust": (0, -1, 1)}
 #: how many changes are judged before it looks whether one is better
 BATCH = 24
+#: how much surer a doubted way may have to be (0.0 alone: doubt does nothing)
+DOUBTS = (0.0, 0.3, 0.5, 0.7)
 
 
 def parts(before: dict, after: dict) -> list:
@@ -148,7 +154,7 @@ def parts(before: dict, after: dict) -> list:
                     set(before[key]) ^ set(after[key])]
         else:
             out.append("told apart" if key in ("words", "sure", "weigh",
-                                               "smooth") else key)
+                                               "smooth", "doubt") else key)
     return sorted(set(out))
 
 
