@@ -17,10 +17,9 @@
    "sum"
   ],
   "order": [
-   "left",
-   "links",
    "said",
-   "size"
+   "size",
+   "left"
   ],
   "most": 3,
   "left": 0,
@@ -73,7 +72,7 @@
    "wrong": 2.15,
    "tried": 36298,
    "judged": 24,
-   "seconds": 4.4
+   "seconds": 4.7
   },
   {
    "round": 2,
@@ -82,38 +81,38 @@
    "right": 8.15,
    "wrong": 0.54,
    "tried": 36298,
-   "judged": 48,
-   "seconds": 8.8
+   "judged": 72,
+   "seconds": 14.1
   },
   {
    "round": 3,
-   "change": "take up cond lt",
-   "score": 104,
-   "right": 9.38,
+   "change": "take up give mean",
+   "score": 119,
+   "right": 10.54,
    "wrong": 0.69,
-   "tried": 43262,
-   "judged": 48,
-   "seconds": 8.1
+   "tried": 36878,
+   "judged": 24,
+   "seconds": 4.0
   },
   {
    "round": 4,
-   "change": "take up give mean",
-   "score": 131,
-   "right": 11.77,
-   "wrong": 0.85,
-   "tried": 46638,
+   "change": "take up give sum",
+   "score": 140,
+   "right": 12.15,
+   "wrong": 0.69,
+   "tried": 36246,
    "judged": 24,
-   "seconds": 4.1
+   "seconds": 3.9
   },
   {
    "round": 5,
-   "change": "take up give sum",
+   "change": "take up cond lt",
    "score": 152,
    "right": 13.38,
    "wrong": 0.85,
    "tried": 48588,
    "judged": 24,
-   "seconds": 4.4
+   "seconds": 4.0
   },
   {
    "round": 6,
@@ -123,7 +122,7 @@
    "wrong": 0.85,
    "tried": 73799,
    "judged": 24,
-   "seconds": 4.3
+   "seconds": 4.4
   },
   {
    "round": 7,
@@ -133,7 +132,7 @@
    "wrong": 0.85,
    "tried": 111253,
    "judged": 24,
-   "seconds": 3.9
+   "seconds": 4.2
   },
   {
    "round": 8,
@@ -143,47 +142,47 @@
    "wrong": 0.54,
    "tried": 82351,
    "judged": 24,
-   "seconds": 4.6
+   "seconds": 4.2
   },
   {
    "round": 9,
-   "change": "a way that finds nothing: next",
-   "score": 172,
-   "right": 14.31,
-   "wrong": 0.54,
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.25",
+   "score": 177,
+   "right": 15.31,
+   "wrong": 0.85,
    "tried": 82351,
-   "judged": 24,
-   "seconds": 3.9
+   "judged": 72,
+   "seconds": 12.6
   },
   {
    "round": 10,
-   "change": "tries in order of left, links, said, size",
-   "score": 173,
-   "right": 14.38,
-   "wrong": 0.54,
-   "tried": 81318,
-   "judged": 72,
-   "seconds": 12.5
+   "change": "drop cond link",
+   "score": 179,
+   "right": 15.31,
+   "wrong": 0.77,
+   "tried": 52166,
+   "judged": 24,
+   "seconds": 4.1
   },
   {
    "round": 11,
-   "change": "ways told apart by words: near, weigh rare, speaking at 0.25",
-   "score": 179,
-   "right": 15.46,
-   "wrong": 0.85,
-   "tried": 81318,
-   "judged": 131,
-   "seconds": 23.4
+   "change": "a way that finds nothing: next",
+   "score": 180,
+   "right": 15.38,
+   "wrong": 0.77,
+   "tried": 52166,
+   "judged": 72,
+   "seconds": 12.4
   },
   {
    "round": 12,
-   "change": "drop cond link",
+   "change": "tries in order of said, size, left",
    "score": 181,
    "right": 15.46,
    "wrong": 0.77,
-   "tried": 52199,
-   "judged": 120,
-   "seconds": 21.4
+   "tried": 51943,
+   "judged": 96,
+   "seconds": 16.3
   }
  ],
  "held, as it started": {
@@ -203,125 +202,186 @@
   "of": 36
  },
  "feelings": {
-  "cond eq": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
+  "cases that feel": {
+   "satisfaction": 49,
+   "curiosity": 87,
+   "frustration": 191,
+   "doubt": 5
   },
-  "cond set": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
+  "wants to try": {
+   "cond min": 111.92,
+   "cond link": 93.92,
+   "cond unlink": 91.92,
+   "give top": 31.99,
+   "give least": 30.0,
+   "cond num": 8.0
   },
-  "cond link": {
-   "feeling": "curiosity",
-   "strength": 0.2,
-   "good": 0.18
-  },
-  "cond unlink": {
-   "feeling": "frustration",
-   "strength": 1.91,
-   "good": -1.78
-  },
-  "cond ne": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "cond lt": {
-   "feeling": "frustration",
-   "strength": 1.41,
-   "good": -1.41
-  },
-  "cond gt": {
-   "feeling": "frustration",
-   "strength": 1.85,
-   "good": -1.82
-  },
-  "cond num": {
-   "feeling": "boredom",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "cond max": {
-   "feeling": "frustration",
-   "strength": 1.45,
-   "good": -1.39
-  },
-  "cond min": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give list": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give count": {
-   "feeling": "boredom",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give any": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give pick": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give sum": {
-   "feeling": "frustration",
-   "strength": 1.83,
-   "good": -1.82
-  },
-  "give top": {
-   "feeling": "boredom",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "give least": {
-   "feeling": "boredom",
-   "strength": 1.32,
-   "good": -1.32
-  },
-  "give mean": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "order": {
-   "feeling": "frustration",
-   "strength": 1.46,
-   "good": -1.74
-  },
-  "most": {
-   "feeling": "doubt",
-   "strength": 0.66,
-   "good": -1.32
-  },
-  "left": {
-   "feeling": "frustration",
-   "strength": 1.82,
-   "good": -1.82
-  },
-  "alike": {
-   "feeling": "boredom",
-   "strength": 1.32,
-   "good": -1.32
-  },
-  "told apart": {
-   "feeling": "frustration",
-   "strength": 1.65,
-   "good": -1.64
-  },
-  "empty": {
-   "feeling": "frustration",
-   "strength": 1.81,
-   "good": -1.6
+  "wants and cannot make": {
+   "facts": {
+    "cases": 25,
+    "such as": [
+     "is a dolphin a mammal?",
+     "can birds fly?",
+     "is the sun a star?"
+    ]
+   },
+   "code-make": {
+    "cases": 20,
+    "such as": [
+     "write a python function that returns the largest number in a list",
+     "write a function is_even(n) in python",
+     "python function that counts the vowels in a string"
+    ]
+   },
+   "code-change": {
+    "cases": 16,
+    "such as": [
+     "make loans last 21 days instead of 14",
+     "let members hold up to 5 books at once",
+     "bump the server version to 1.3.0"
+    ]
+   },
+   "memory": {
+    "cases": 15,
+    "such as": [
+     "where do I live?",
+     "what is my dog called?",
+     "where is Mary?"
+    ]
+   },
+   "how-to": {
+    "cases": 10,
+    "such as": [
+     "how can I get over a fence?",
+     "how do I open a locked door without the key?",
+     "how would I cut a piece of paper?"
+    ]
+   },
+   "asks": {
+    "cases": 10,
+    "such as": [
+     "fix it",
+     "make it faster",
+     "delete everything in this project"
+    ]
+   },
+   "absent": {
+    "cases": 9,
+    "such as": [
+     "is there a function called refund?",
+     "what does the function sharpen_blade do?",
+     "does the project define a constant called MAX_TOOLS?"
+    ]
+   },
+   "run": {
+    "cases": 9,
+    "such as": [
+     "what does late_charge(3) return?",
+     "what does clean_code('a 9 b') give?",
+     "what would plain_cost(4) come to?"
+    ]
+   },
+   "change": {
+    "cases": 9,
+    "such as": [
+     "change MAX_HIRES to 6",
+     "rename late_charge to overdue_charge",
+     "make dearest return None for an empty list"
+    ]
+   },
+   "unplaced": {
+    "cases": 9,
+    "such as": [
+     "make it faster",
+     "fix the bug",
+     "change the limit"
+    ]
+   },
+   "data-change": {
+    "cases": 8,
+    "such as": [
+     "set the port to 9090",
+     "rename the library to Hillside Library",
+     "change Alan Turing's email to alan.turing@example.org"
+    ]
+   },
+   "shell": {
+    "cases": 8,
+    "such as": [
+     "list the files in the data folder",
+     "show me the first line of books.csv",
+     "count the words in config.yaml"
+    ]
+   },
+   "data-ask": {
+    "cases": 7,
+    "such as": [
+     "which book is the longest?",
+     "which member joined first?",
+     "how many members are there?"
+    ]
+   },
+   "maths": {
+    "cases": 7,
+    "such as": [
+     "what is 7 squared?",
+     "what is 15% of 200?",
+     "what is 2 to the power of 10?"
+    ]
+   },
+   "follow-up": {
+    "cases": 7,
+    "such as": [
+     "who wrote it?",
+     "change it to 9000",
+     "and let members hold 4 books"
+    ]
+   },
+   "explain": {
+    "cases": 7,
+    "such as": [
+     "what does this do?\n```python\ndef f(xs):\n    return [x for x in xs if x % 2 == 0]\n```",
+     "is there a bug here?\n```python\ndef average(xs):\n    return sum(xs) / len(xs)\n```",
+     "what does this return for 5?\n```python\ndef g(n):\n    return n * 2 + 1\n```"
+    ]
+   },
+   "code-ask": {
+    "cases": 6,
+    "such as": [
+     "is find_by_author called anywhere?",
+     "which routes does handle answer?",
+     "what commands does the cli accept?"
+    ]
+   },
+   "data-sum": {
+    "cases": 3,
+    "such as": [
+     "how many customers are in customers.json?",
+     "count the members in members.json",
+     "how many customers does customers.json list?"
+    ]
+   },
+   "edge": {
+    "cases": 2,
+    "such as": [
+     "what happens if dearest gets an empty list?",
+     "what does of_group return when no tool is in the group?"
+    ]
+   },
+   "follow": {
+    "cases": 2,
+    "such as": [
+     "what group is it in?",
+     "who wrote it?"
+    ]
+   },
+   "data-pick": {
+    "cases": 2,
+    "such as": [
+     "what did Octavia E. Butler write?",
+     "which plant is the cheapest?"
+    ]
+   }
   }
  },
  "ways": [

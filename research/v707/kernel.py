@@ -649,6 +649,16 @@ class Cache:
                 "right": int(right.sum()),
                 "wrong": int((said & ~right).sum()), "tried": tried}
 
+    def spoken(self, learner: dict, train, held):
+        """`judge`, case by case: (which it answered, which rightly)."""
+        shapes, origin, _ = self.taught(learner, train)
+        if not len(shapes):
+            none = torch.zeros(len(self.cases), dtype=torch.bool,
+                               device=DEVICE)
+            return none, none
+        said, right, _ = self.answer(learner, shapes, origin, held, train)
+        return said, right
+
     def read(self, shape: int) -> str:
         """A way's shape in words."""
         named = {at: token for token, at in self.tokens.items()}
