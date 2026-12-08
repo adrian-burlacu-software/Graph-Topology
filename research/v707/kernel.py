@@ -38,7 +38,13 @@ FIXTURES = Path(__file__).resolve().parents[1] / "v704" / "fixtures"
 
 #: every kind of condition a learner may have, and of giving
 CONDS = ("eq", "set", "link", "unlink", "ne", "lt", "gt", "num", "max",
-         "min")
+         "min", "whole", "missing")
+#: kinds of condition it has only once it has composed them (`Cache`'s
+#: `composed`): what a word of a message may stand for, put with what is
+#: done with it, in ways the kinds it starts with do not --
+#:   whole     the message names a collection itself (`how many members`)
+#:   missing   the message writes a name that nothing in the project has
+COMPOSED = ("whole", "missing")
 GIVES = ("list", "count", "any", "pick", "sum", "top", "least", "mean")
 ORDERS = ("said", "size", "left", "links")
 
@@ -172,10 +178,28 @@ class Atom:
         self.said = bool(self.words)
 
 
-def _atoms(table: Table, words: list, numbers: list) -> list:
+def _called(table: Table) -> list:
+    """What a collection itself may be called by."""
+    if table.kind != "data":
+        return [table.name]
+    path, _, place = table.name.rpartition(":")
+    base = path.rpartition("/")[2]
+    stem = base.rpartition(".")[0]
+    return [base, stem, stem.rstrip("s"), place, place.rstrip("s")]
+
+
+def _atoms(table: Table, words: list, numbers: list,
+           composed: tuple = ()) -> list:
     """The conditions on a collection that a message could mean."""
     out = []
     rows = len(table.rows)
+    if "whole" in composed:
+        word = next((said for said in (said_as(words, one)
+                                       for one in _called(table)) if said),
+                    None)
+        if word:
+            out.append(Atom("whole", "whole", torch.ones(
+                rows, dtype=torch.bool, device=DEVICE), word, None))
     for field in table.textual:
         said = [(said_as(words, value), value)
                 for value in table.values[field]]
@@ -283,8 +307,8 @@ class Cache:
     COLUMNS = ("case", "shape", "conds", "give", "count", "said", "left",
                "links", "there", "right", "place")
 
-    def __init__(self, cases: list):
-        self.cases = cases
+    def __init__(self, cases: list, composed: tuple = ()):
+        self.cases, self.composed = cases, tuple(composed)
         self.tokens: dict = {"": 0}
         parts = {name: [] for name in self.COLUMNS}
         others = []
@@ -336,8 +360,20 @@ class Cache:
                     if row["name"] in before]
             if last:
                 tables["last"] = Table("last", last)
-        atoms = {name: _atoms(table, words, numbers)
+        atoms = {name: _atoms(table, words, numbers, self.composed)
                  for name, table in tables.items()}
+        if "missing" in self.composed and "symbols" in tables:
+            said = {word for own in atoms.values() for one in own
+                    for word in one.words}
+            none = torch.zeros(len(tables["symbols"].rows), dtype=torch.bool,
+                               device=DEVICE)
+            for place_, word in enumerate(words):
+                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", word) and (
+                        "_" in word or (place_ and word != word.lower())) \
+                        and word.lower() not in said:
+                    atoms["symbols"].append(Atom(
+                        "missing", "missing:name", none, word.lower(),
+                        "name"))
         said_words = set()
         place = 0
         check: dict = {}
@@ -459,7 +495,8 @@ class Cache:
             more.append(len({word for one in picked
                              if one.kind in ("link", "unlink")
                              for word in one.words if word not in bits}))
-            used.append(sum({at_field[one.field] for one in picked}))
+            used.append(sum({at_field.get(one.field, 0)
+                             for one in picked}))
         long = lambda some: torch.tensor(some, device=DEVICE)  # noqa: E731
         tokens, conds, counts, own, links, more, used = map(
             long, (tokens, conds, counts, own, links, more, used))

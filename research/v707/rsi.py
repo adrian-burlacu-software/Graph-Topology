@@ -275,8 +275,31 @@ def held_out(cache, learner: dict, known: int) -> dict:
                        for one in torch.unique(shapes).tolist()]}
 
 
+def compose(cache, feelings, known: int, say=print) -> tuple:
+    """The kinds it composes out of frustration: the cases no query of its
+    language answers are worked out again with every kind it could compose
+    (`K.COMPOSED`), and a kind is taken into the language where it answers
+    one of them."""
+    frustrated = [at for at in (feelings._felt("frustration") > 0.5)
+                  .nonzero().flatten().tolist() if at < known]
+    if not frustrated:
+        return ()
+    probe = K.Cache([cache.cases[at] for at in frustrated], K.COMPOSED)
+    good = probe.rows["right"] & probe.rows["there"]
+    out = []
+    for kind in K.COMPOSED:
+        has = good & (((probe.rows["conds"] >> K.CONDS.index(kind)) & 1) == 1)
+        answered = torch.unique(probe.rows["case"][has]).tolist()
+        say(f"composed `{kind}`: answers {len(answered)} of "
+            f"{len(frustrated)} cases it could not, such as "
+            f"{[probe.cases[at].turns[-1] for at in answered[:3]]}")
+        if answered:
+            out.append(kind)
+    return tuple(out)
+
+
 def improve(cache, learner: dict, splits: list, say=print,
-            feelings=None) -> tuple:
+            feelings=None, deep: bool = True) -> tuple:
     chance = random.Random(707)
     best, shown = score(cache, learner, splits)
     history = [{"round": 0, "score": best, **shown}]
@@ -301,6 +324,9 @@ def improve(cache, learner: dict, splits: list, say=print,
                 break
         tried.sort(key=lambda one: one[0], reverse=True)
         judged = len(tried)
+        if tried[0][0] <= best and not deep:
+            say(f"no one change is better among {judged}")
+            return learner, history
         if tried[0][0] <= best:
             # no single change is better: the likeliest, two at a time
             pairs = []
@@ -360,10 +386,25 @@ def main(argv=None) -> int:
     splits = halves(len(known), len(cache.cases),
                     [one.fixture for one in cache.cases])
     before = held_out(cache, K.LEARNER, len(known))
+    brief = lambda one: {key: value for key, value in one.items()  # noqa
+                         if key != "shapes"}
     feelings = Feelings(cache, len(known), splits, options.numb) if \
         options.feel or options.numb else None
     learner, history = improve(cache, dict(K.LEARNER), splits,
-                               feelings=feelings)
+                               feelings=feelings, deep=not options.feel)
+    composed = ()
+    if options.feel:
+        # what frustrates it, it composes new kinds for; and goes on, with
+        # those in its language
+        print("held, before composing:",
+              brief(held_out(cache, learner, len(known))))
+        composed = compose(cache, feelings, len(known))
+        if composed:
+            cache = K.Cache(known + held, composed)
+            print(f"{cache.size} queries with {composed}")
+            feelings = Feelings(cache, len(known), splits)
+        learner, more = improve(cache, learner, splits, feelings=feelings)
+        history += more[1:]
     if feelings is not None:
         felt = feelings.read(learner)
         print("what it feels of its cases:", json.dumps({
@@ -371,8 +412,6 @@ def main(argv=None) -> int:
                 area: one["cases"] for area, one in
                 felt["wants and cannot make"].items()}}))
     after = held_out(cache, learner, len(known))
-    brief = lambda one: {key: value for key, value in one.items()  # noqa
-                         if key != "shapes"}
     print("the learner it started as:", json.dumps(K.LEARNER))
     print("  taught all it may look at, asked HELD:", brief(before))
     print("the learner it made of itself:", json.dumps(learner))
@@ -380,7 +419,8 @@ def main(argv=None) -> int:
     print(f"{round(time.time() - start)}s in all")
     if not options.dry:
         PATH.write_text(json.dumps({
-            "learner": learner, "started as": K.LEARNER, "history": history,
+            "learner": learner, "composed": list(composed),
+            "started as": K.LEARNER, "history": history,
             "held, as it started": brief(before),
             "held, as it made itself": brief(after),
             "feelings": feelings.read(learner) if feelings is not None

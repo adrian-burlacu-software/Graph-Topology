@@ -6,7 +6,9 @@
    "ne",
    "lt",
    "gt",
-   "max"
+   "max",
+   "whole",
+   "missing"
   ],
   "gives": [
    "list",
@@ -30,6 +32,10 @@
   "sure": 0.25,
   "weigh": "rare"
  },
+ "composed": [
+  "whole",
+  "missing"
+ ],
  "started as": {
   "conds": [
    "eq",
@@ -72,7 +78,7 @@
    "wrong": 2.15,
    "tried": 36298,
    "judged": 24,
-   "seconds": 4.7
+   "seconds": 4.6
   },
   {
    "round": 2,
@@ -82,7 +88,7 @@
    "wrong": 0.54,
    "tried": 36298,
    "judged": 72,
-   "seconds": 14.1
+   "seconds": 13.9
   },
   {
    "round": 3,
@@ -92,7 +98,7 @@
    "wrong": 0.69,
    "tried": 36878,
    "judged": 24,
-   "seconds": 4.0
+   "seconds": 3.9
   },
   {
    "round": 4,
@@ -112,7 +118,7 @@
    "wrong": 0.85,
    "tried": 48588,
    "judged": 24,
-   "seconds": 4.0
+   "seconds": 3.9
   },
   {
    "round": 6,
@@ -132,7 +138,7 @@
    "wrong": 0.85,
    "tried": 111253,
    "judged": 24,
-   "seconds": 4.2
+   "seconds": 4.1
   },
   {
    "round": 8,
@@ -142,7 +148,7 @@
    "wrong": 0.54,
    "tried": 82351,
    "judged": 24,
-   "seconds": 4.2
+   "seconds": 4.1
   },
   {
    "round": 9,
@@ -152,7 +158,7 @@
    "wrong": 0.85,
    "tried": 82351,
    "judged": 72,
-   "seconds": 12.6
+   "seconds": 12.5
   },
   {
    "round": 10,
@@ -172,7 +178,7 @@
    "wrong": 0.77,
    "tried": 52166,
    "judged": 72,
-   "seconds": 12.4
+   "seconds": 12.2
   },
   {
    "round": 12,
@@ -182,7 +188,27 @@
    "wrong": 0.77,
    "tried": 51943,
    "judged": 96,
-   "seconds": 16.3
+   "seconds": 16.1
+  },
+  {
+   "round": 1,
+   "change": "take up cond whole",
+   "score": 182,
+   "right": 15.69,
+   "wrong": 0.85,
+   "tried": 51460,
+   "judged": 24,
+   "seconds": 4.3
+  },
+  {
+   "round": 2,
+   "change": "take up cond missing",
+   "score": 183,
+   "right": 15.77,
+   "wrong": 0.85,
+   "tried": 53463,
+   "judged": 24,
+   "seconds": 4.9
   }
  ],
  "held, as it started": {
@@ -194,27 +220,27 @@
   "of": 36
  },
  "held, as it made itself": {
-  "ways": 60,
-  "known right": 126,
+  "ways": 64,
+  "known right": 135,
   "known wrong": 0,
-  "held right": 12,
+  "held right": 14,
   "held wrong": 1,
   "of": 36
  },
  "feelings": {
   "cases that feel": {
-   "satisfaction": 49,
-   "curiosity": 87,
-   "frustration": 191,
+   "satisfaction": 51,
+   "curiosity": 98,
+   "frustration": 178,
    "doubt": 5
   },
   "wants to try": {
-   "cond min": 111.92,
-   "cond link": 93.92,
-   "cond unlink": 91.92,
-   "give top": 31.99,
-   "give least": 30.0,
-   "cond num": 8.0
+   "cond min": 105.0,
+   "cond link": 85.75,
+   "cond unlink": 82.25,
+   "give top": 29.75,
+   "give least": 29.75,
+   "cond num": 7.0
   },
   "wants and cannot make": {
    "facts": {
@@ -265,14 +291,6 @@
      "delete everything in this project"
     ]
    },
-   "absent": {
-    "cases": 9,
-    "such as": [
-     "is there a function called refund?",
-     "what does the function sharpen_blade do?",
-     "does the project define a constant called MAX_TOOLS?"
-    ]
-   },
    "run": {
     "cases": 9,
     "such as": [
@@ -306,19 +324,11 @@
     ]
    },
    "shell": {
-    "cases": 8,
-    "such as": [
-     "list the files in the data folder",
-     "show me the first line of books.csv",
-     "count the words in config.yaml"
-    ]
-   },
-   "data-ask": {
     "cases": 7,
     "such as": [
-     "which book is the longest?",
-     "which member joined first?",
-     "how many members are there?"
+     "show me the first line of books.csv",
+     "count the words in config.yaml",
+     "show the last line of members.json"
     ]
    },
    "maths": {
@@ -327,14 +337,6 @@
      "what is 7 squared?",
      "what is 15% of 200?",
      "what is 2 to the power of 10?"
-    ]
-   },
-   "follow-up": {
-    "cases": 7,
-    "such as": [
-     "who wrote it?",
-     "change it to 9000",
-     "and let members hold 4 books"
     ]
    },
    "explain": {
@@ -353,12 +355,28 @@
      "what commands does the cli accept?"
     ]
    },
-   "data-sum": {
+   "follow-up": {
+    "cases": 6,
+    "such as": [
+     "who wrote it?",
+     "change it to 9000",
+     "and let members hold 4 books"
+    ]
+   },
+   "absent": {
+    "cases": 6,
+    "such as": [
+     "is there a function called refund?",
+     "what does the function sharpen_blade do?",
+     "does the library have a function named renew?"
+    ]
+   },
+   "data-ask": {
     "cases": 3,
     "such as": [
-     "how many customers are in customers.json?",
-     "count the members in members.json",
-     "how many customers does customers.json list?"
+     "which member joined first?",
+     "what's the library called?",
+     "what host does the server listen on?"
     ]
    },
    "edge": {
@@ -376,10 +394,9 @@
     ]
    },
    "data-pick": {
-    "cases": 2,
+    "cases": 1,
     "such as": [
-     "what did Octavia E. Butler write?",
-     "which plant is the cheapest?"
+     "what did Octavia E. Butler write?"
     ]
    }
   }
@@ -404,20 +421,21 @@
   "from:symbols where eq:kind and eq:file give:count",
   "from:symbols where eq:kind and eq:file give:list:name",
   "from:symbols where eq:kind and eq:file give:pick:name",
+  "from:symbols where eq:kind and missing:name give:any",
   "from:symbols where set:file give:list:lines",
   "from:symbols where lt:line give:count",
   "from:symbols where lt:line give:any",
   "from:symbols where lt:line and gt:line give:count",
   "from:symbols where lt:line and gt:line give:any",
-  "from:symbols where gt:line and gt:line give:list:lines",
   "from:symbols where lt:lines give:list:line",
   "from:symbols where gt:lines give:list:line",
   "from:calls where eq:name give:pick:call",
-  "from:calls where eq:call give:list:name",
-  "from:calls where eq:call and set:call give:list:name",
-  "from:calls where set:call give:list:name",
+  "from:calls where eq:call give:count",
+  "from:calls where eq:call and whole give:list:name",
+  "from:calls where whole give:list:name",
   "from:uses where eq:name give:list:user",
   "from:uses where eq:name give:pick:test",
+  "from:uses where eq:name and whole give:list:user",
   "from:uses where eq:name and set:test give:any",
   "from:uses where ne:name give:list:user",
   "from:uses where ne:name and ne:user give:count",
@@ -428,19 +446,22 @@
   "from:params where eq:param give:list:file",
   "from:raises where eq:name give:list:raise",
   "from:raises where eq:name give:pick:raise",
+  "from:files where whole give:list:file",
   "from:files where eq:file give:pick:lines",
+  "from:files where gt:lines and gt:lines give:count",
   "from:files where gt:lines and gt:lines give:mean:lines",
   "from:data where eq:name give:pick:text",
   "from:data where eq:name give:pick:number*",
-  "from:data where lt:number give:list:name",
-  "from:data where gt:number give:list:name",
+  "from:data where whole give:count",
+  "from:data where whole give:sum:number*",
+  "from:data where whole give:mean:number*",
+  "from:data where whole and gt:number give:list:name",
+  "from:data where whole and max:number* give:list:name",
+  "from:data where whole and lt:number* give:list:name",
+  "from:data where whole and gt:number* give:list:name",
+  "from:data where whole and eq:text give:list:name",
   "from:data where set:text and eq:text give:list:name",
   "from:data where set:number give:list:text",
-  "from:data where set:number give:sum:number*",
-  "from:data where set:number give:mean:number*",
-  "from:data where max:number* give:list:name",
-  "from:data where lt:number* give:list:name",
-  "from:data where gt:number* give:list:name",
   "from:data where eq:text give:list:name",
   "from:last give:list:name",
   "from:last give:list:value",
