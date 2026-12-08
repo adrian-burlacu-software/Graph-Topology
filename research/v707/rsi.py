@@ -126,6 +126,87 @@ def moves(learner: dict) -> list:
     return [(what, changed) for what, changed in out if changed != learner]
 
 
+# ------------------------------------------------------------- what it feels
+
+#: six feelings round a hexagon (cube coordinates, q + r + s = 0): how good
+#: one is, is q - r; how stirred, -s
+FEELINGS = {"satisfaction": (1, -1, 0), "curiosity": (1, 0, -1),
+            "frustration": (0, 1, -1), "doubt": (-1, 1, 0),
+            "boredom": (-1, 0, 1), "trust": (0, -1, 1)}
+#: how many changes are judged before it looks whether one is better
+BATCH = 24
+
+
+def parts(before: dict, after: dict) -> list:
+    """The parts of the learner a change touches."""
+    out = []
+    for key in before:
+        if before[key] == after[key]:
+            continue
+        if key in ("conds", "gives"):
+            out += [f"{key[:-1]} {kind}" for kind in
+                    set(before[key]) ^ set(after[key])]
+        else:
+            out.append("told apart" if key in ("words", "sure", "weigh",
+                                               "smooth") else key)
+    return sorted(set(out))
+
+
+class Feelings:
+    """A cell of the hexagonal grid a part of the learner, on the card:
+    what happened to the changes that touched it moves the cell a step
+    towards a feeling, and every round all of it fades by half. They choose
+    what is judged first -- never what is kept."""
+
+    def __init__(self, numb: bool = False):
+        #: numb: it feels, and what it feels chooses nothing (to compare)
+        self.numb = numb
+        names = [f"cond {kind}" for kind in K.CONDS] +             [f"give {kind}" for kind in K.GIVES] +             ["order", "most", "left", "alike", "told apart", "empty"]
+        self.at = {name: place for place, name in enumerate(names)}
+        self.towards = torch.tensor(list(FEELINGS.values()),
+                                    dtype=torch.float, device=K.DEVICE)
+        self.kinds = list(FEELINGS)
+        # nothing has been tried: it is curious about all of it
+        self.cells = self.towards[self.kinds.index("curiosity")].repeat(
+            len(names), 1)
+
+    def feel(self, events: list) -> None:
+        """[(part, feeling)], folded in at once: steps on the grid commute."""
+        if events:
+            where = torch.tensor([self.at[part] for part, _ in events],
+                                 device=K.DEVICE)
+            what = self.towards[torch.tensor(
+                [self.kinds.index(feeling) for _, feeling in events],
+                device=K.DEVICE)]
+            # a part many changes touch feels no more for that: the mean
+            # of its steps, not their sum
+            steps = torch.zeros_like(self.cells).index_add_(0, where, what)
+            count = torch.zeros(len(self.cells), device=K.DEVICE).index_add_(
+                0, where, torch.ones(len(where), device=K.DEVICE))
+            self.cells += steps / count.clamp(min=1)[:, None]
+
+    def fade(self) -> None:
+        self.cells *= 0.5
+
+    def wanted(self, changes: list) -> list:
+        """How much each change is wanted: how good it feels about the
+        parts it touches (q - r), the best of them."""
+        if self.numb:
+            return [0.0] * len(changes)
+        good = (self.cells[:, 0] - self.cells[:, 1]).tolist()
+        return [max(good[self.at[part]] for part in some) for some in changes]
+
+    def read(self) -> dict:
+        strength = self.cells.abs().amax(1)
+        nearest = (self.cells @ self.towards.T).argmax(1)
+        return {name: {"feeling": self.kinds[int(nearest[place])],
+                       "strength": round(float(strength[place]), 2),
+                       "good": round(float(self.cells[place, 0] -
+                                           self.cells[place, 1]), 2)}
+                for name, place in self.at.items()
+                if float(strength[place]) >= 0.05}
+
+
 def held_out(cache, learner: dict, known: int) -> dict:
     """The learner taught all it may look at, and asked HELD."""
     total = len(cache.cases)
@@ -146,7 +227,8 @@ def held_out(cache, learner: dict, known: int) -> dict:
                        for one in torch.unique(shapes).tolist()]}
 
 
-def improve(cache, learner: dict, splits: list, say=print) -> tuple:
+def improve(cache, learner: dict, splits: list, say=print,
+            feelings=None) -> tuple:
     chance = random.Random(707)
     best, shown = score(cache, learner, splits)
     history = [{"round": 0, "score": best, **shown}]
@@ -154,9 +236,25 @@ def improve(cache, learner: dict, splits: list, say=print) -> tuple:
     while True:
         start = time.time()
         tried = []
-        for what, changed in moves(learner):
+        some = moves(learner)
+        if feelings is not None:
+            # what it wants most is judged first, and where a batch holds
+            # something better the rest is left unjudged
+            want = feelings.wanted([parts(learner, changed)
+                                    for _, changed in some])
+            some = [some[at] for at in sorted(
+                range(len(some)), key=lambda at: -want[at])]
+        for at, (what, changed) in enumerate(some):
             found, shown = score(cache, changed, splits)
             tried.append((found, what, changed, shown))
+            if feelings is not None and (at + 1) % BATCH == 0 and                     max(one[0] for one in tried) > best:
+                break
+        if feelings is not None:
+            feelings.feel([
+                (part, "satisfaction" if found > best else
+                 "boredom" if found == best else "frustration")
+                for found, _, changed, _ in tried
+                for part in parts(learner, changed)])
         tried.sort(key=lambda one: one[0], reverse=True)
         judged = len(tried)
         if tried[0][0] <= best:
@@ -188,6 +286,10 @@ def improve(cache, learner: dict, splits: list, say=print) -> tuple:
                     return learner, history
                 pairs = leaps
             tried = pairs
+        if feelings is not None:
+            feelings.feel([(part, "trust")
+                           for part in parts(learner, tried[0][2])])
+            feelings.fade()
         best, what, learner, shown = tried[0]
         history.append({"round": len(history), "change": what,
                         "score": best, **shown, "judged": judged,
@@ -200,6 +302,12 @@ def main(argv=None) -> int:
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry", action="store_true")
+    parser.add_argument("--feel", action="store_true",
+                        help="what it feels of its parts chooses what is "
+                             "judged first")
+    parser.add_argument("--numb", action="store_true",
+                        help="judged in batches as with --feel, in the "
+                             "order they come: what --feel is compared to")
     options = parser.parse_args(argv)
     start = time.time()
     known, held = cases()
@@ -210,7 +318,11 @@ def main(argv=None) -> int:
     splits = halves(len(known), len(cache.cases),
                     [one.fixture for one in cache.cases])
     before = held_out(cache, K.LEARNER, len(known))
-    learner, history = improve(cache, dict(K.LEARNER), splits)
+    feelings = Feelings(options.numb) if options.feel or options.numb         else None
+    learner, history = improve(cache, dict(K.LEARNER), splits,
+                               feelings=feelings)
+    if feelings is not None:
+        print("what it feels of its parts:", json.dumps(feelings.read()))
     after = held_out(cache, learner, len(known))
     brief = lambda one: {key: value for key, value in one.items()  # noqa
                          if key != "shapes"}
@@ -224,6 +336,7 @@ def main(argv=None) -> int:
             "learner": learner, "started as": K.LEARNER, "history": history,
             "held, as it started": brief(before),
             "held, as it made itself": brief(after),
+            "feelings": feelings.read() if feelings is not None else None,
             "ways": after["shapes"]}, indent=1) + "\n", encoding="utf-8")
     return 0
 

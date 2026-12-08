@@ -3,9 +3,9 @@
   "conds": [
    "eq",
    "set",
+   "ne",
    "lt",
    "gt",
-   "ne",
    "max"
   ],
   "gives": [
@@ -17,9 +17,10 @@
    "sum"
   ],
   "order": [
+   "left",
+   "links",
    "said",
-   "size",
-   "left"
+   "size"
   ],
   "most": 3,
   "left": 0,
@@ -66,63 +67,63 @@
   },
   {
    "round": 1,
-   "change": "ways told apart by words: near, weigh rare, speaking at 0.3",
-   "score": 84,
-   "right": 7.54,
-   "wrong": 0.54,
-   "tried": 24647,
-   "judged": 131,
-   "seconds": 24.6
+   "change": "take up cond ne",
+   "score": 65,
+   "right": 9.31,
+   "wrong": 2.15,
+   "tried": 36298,
+   "judged": 24,
+   "seconds": 4.4
   },
   {
    "round": 2,
-   "change": "take up give mean",
-   "score": 111,
-   "right": 9.92,
-   "wrong": 0.69,
-   "tried": 25006,
-   "judged": 131,
-   "seconds": 21.7
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.3",
+   "score": 92,
+   "right": 8.15,
+   "wrong": 0.54,
+   "tried": 36298,
+   "judged": 48,
+   "seconds": 8.8
   },
   {
    "round": 3,
-   "change": "take up give sum",
-   "score": 132,
-   "right": 11.54,
+   "change": "take up cond lt",
+   "score": 104,
+   "right": 9.38,
    "wrong": 0.69,
-   "tried": 24552,
-   "judged": 131,
-   "seconds": 21.2
+   "tried": 43262,
+   "judged": 48,
+   "seconds": 8.1
   },
   {
    "round": 4,
-   "change": "take up cond lt",
-   "score": 144,
-   "right": 12.77,
+   "change": "take up give mean",
+   "score": 131,
+   "right": 11.77,
    "wrong": 0.85,
-   "tried": 35116,
-   "judged": 131,
-   "seconds": 21.4
+   "tried": 46638,
+   "judged": 24,
+   "seconds": 4.1
   },
   {
    "round": 5,
-   "change": "take up cond gt",
-   "score": 156,
-   "right": 13.69,
+   "change": "take up give sum",
+   "score": 152,
+   "right": 13.38,
    "wrong": 0.85,
-   "tried": 60288,
-   "judged": 131,
-   "seconds": 24.0
+   "tried": 48588,
+   "judged": 24,
+   "seconds": 4.4
   },
   {
    "round": 6,
-   "change": "take up cond ne",
+   "change": "take up cond gt",
    "score": 164,
    "right": 14.31,
    "wrong": 0.85,
    "tried": 73799,
-   "judged": 131,
-   "seconds": 22.6
+   "judged": 24,
+   "seconds": 4.3
   },
   {
    "round": 7,
@@ -131,8 +132,8 @@
    "right": 14.77,
    "wrong": 0.85,
    "tried": 111253,
-   "judged": 131,
-   "seconds": 22.5
+   "judged": 24,
+   "seconds": 3.9
   },
   {
    "round": 8,
@@ -141,48 +142,48 @@
    "right": 14.23,
    "wrong": 0.54,
    "tried": 82351,
-   "judged": 131,
-   "seconds": 22.6
+   "judged": 24,
+   "seconds": 4.6
   },
   {
    "round": 9,
-   "change": "ways told apart by words: near, weigh rare, speaking at 0.25",
-   "score": 177,
-   "right": 15.31,
-   "wrong": 0.85,
+   "change": "a way that finds nothing: next",
+   "score": 172,
+   "right": 14.31,
+   "wrong": 0.54,
    "tried": 82351,
-   "judged": 131,
-   "seconds": 22.4
+   "judged": 24,
+   "seconds": 3.9
   },
   {
    "round": 10,
-   "change": "drop cond link",
-   "score": 179,
-   "right": 15.31,
-   "wrong": 0.77,
-   "tried": 52166,
-   "judged": 131,
-   "seconds": 22.4
+   "change": "tries in order of left, links, said, size",
+   "score": 173,
+   "right": 14.38,
+   "wrong": 0.54,
+   "tried": 81318,
+   "judged": 72,
+   "seconds": 12.5
   },
   {
    "round": 11,
-   "change": "a way that finds nothing: next",
-   "score": 180,
-   "right": 15.38,
-   "wrong": 0.77,
-   "tried": 52166,
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.25",
+   "score": 179,
+   "right": 15.46,
+   "wrong": 0.85,
+   "tried": 81318,
    "judged": 131,
-   "seconds": 22.0
+   "seconds": 23.4
   },
   {
    "round": 12,
-   "change": "tries in order of said, size, left",
+   "change": "drop cond link",
    "score": 181,
    "right": 15.46,
    "wrong": 0.77,
-   "tried": 51943,
-   "judged": 131,
-   "seconds": 21.9
+   "tried": 52199,
+   "judged": 120,
+   "seconds": 21.4
   }
  ],
  "held, as it started": {
@@ -200,6 +201,128 @@
   "held right": 12,
   "held wrong": 1,
   "of": 36
+ },
+ "feelings": {
+  "cond eq": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "cond set": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "cond link": {
+   "feeling": "curiosity",
+   "strength": 0.2,
+   "good": 0.18
+  },
+  "cond unlink": {
+   "feeling": "frustration",
+   "strength": 1.91,
+   "good": -1.78
+  },
+  "cond ne": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "cond lt": {
+   "feeling": "frustration",
+   "strength": 1.41,
+   "good": -1.41
+  },
+  "cond gt": {
+   "feeling": "frustration",
+   "strength": 1.85,
+   "good": -1.82
+  },
+  "cond num": {
+   "feeling": "boredom",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "cond max": {
+   "feeling": "frustration",
+   "strength": 1.45,
+   "good": -1.39
+  },
+  "cond min": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give list": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give count": {
+   "feeling": "boredom",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give any": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give pick": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give sum": {
+   "feeling": "frustration",
+   "strength": 1.83,
+   "good": -1.82
+  },
+  "give top": {
+   "feeling": "boredom",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "give least": {
+   "feeling": "boredom",
+   "strength": 1.32,
+   "good": -1.32
+  },
+  "give mean": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "order": {
+   "feeling": "frustration",
+   "strength": 1.46,
+   "good": -1.74
+  },
+  "most": {
+   "feeling": "doubt",
+   "strength": 0.66,
+   "good": -1.32
+  },
+  "left": {
+   "feeling": "frustration",
+   "strength": 1.82,
+   "good": -1.82
+  },
+  "alike": {
+   "feeling": "boredom",
+   "strength": 1.32,
+   "good": -1.32
+  },
+  "told apart": {
+   "feeling": "frustration",
+   "strength": 1.65,
+   "good": -1.64
+  },
+  "empty": {
+   "feeling": "frustration",
+   "strength": 1.81,
+   "good": -1.6
+  }
  },
  "ways": [
   "from:symbols where eq:name give:any",
