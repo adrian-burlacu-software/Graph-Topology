@@ -250,11 +250,36 @@ DATA = [
 ]
 
 
+#: the shell, asked of the other two projects (roadmap 2, R7): the
+#: conversation test asks it of library alone, one case a kind of command,
+#: and a kind met once on one project cannot be learnt
+SHELL = [
+    R("shell", "what files does the data folder hold?",
+      says_all("customers.json", "tools.csv")),
+    R("shell", "count the lines of tools.csv", number(6)),
+    R("shell", "print the first line of tools.csv", says("code,name,group")),
+    R("shell", "which python files does the rental folder contain?",
+      says_all("hires.py", "shop.py", "tools.py")),
+    R("shell", "find LATE_FEE in the code", says("hires.py")),
+    R("shell", "how many words are in shop.yaml?", number(11)),
+    G("shell", "show what is in the data folder",
+      says_all("customers.json", "plants.csv")),
+    G("shell", "how many lines are in plants.csv?", number(7)),
+    G("shell", "what is the first line of plants.csv?",
+      says("code,name,kind")),
+    G("shell", "list the python files of the garden folder",
+      says_all("orders.py", "plants.py", "web.py", "commands.py")),
+    G("shell", "grep the code for SHIP_DAYS", says("orders.py")),
+    G("shell", "what is the last line of settings.yaml?",
+      says("order_limit: 12")),
+]
+
+
 def known() -> list:
     """Every case the kernel may look at: the conversation test, rental's
     probes, and these."""
     from research.v704 import probes, suite
-    return list(suite.SUITE) + list(probes.SEEN) + LIBRARY + GARDEN + DATA
+    return list(suite.SUITE) + list(probes.SEEN) + LIBRARY + GARDEN + DATA + SHELL
 
 
 def held() -> list:

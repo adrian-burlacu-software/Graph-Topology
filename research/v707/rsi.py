@@ -407,13 +407,18 @@ def main(argv=None) -> int:
     parser.add_argument("--feel", action="store_true",
                         help="what it feels of its cases chooses what is "
                              "judged first")
+    parser.add_argument("--pieces", nargs="*", default=[],
+                        choices=list(K.PIECES),
+                        help="the pieces of the old system it may take up")
     parser.add_argument("--numb", action="store_true",
                         help="judged in batches as with --feel, in the "
                              "order they come: what --feel is compared to")
     options = parser.parse_args(argv)
     start = time.time()
     known, held = cases()
-    cache = K.Cache(known + held)
+    global PIECES_ON
+    PIECES_ON = pieces = tuple(options.pieces)
+    cache = K.Cache(known + held, (), pieces)
     print(f"{len(known)} cases it may look at, {len(held)} held; "
           f"{cache.size} queries worked out in "
           f"{round(time.time() - start, 1)}s on {K.DEVICE}")
@@ -436,7 +441,7 @@ def main(argv=None) -> int:
         if composed:
             global ADMITTED
             ADMITTED = composed
-            cache = K.Cache(known + held, composed)
+            cache = K.Cache(known + held, composed, pieces)
             print(f"{cache.size} queries with {composed}")
             feelings = Feelings(cache, len(known), splits)
         learner, more = improve(cache, learner, splits, feelings=feelings)
@@ -456,6 +461,7 @@ def main(argv=None) -> int:
     if not options.dry:
         PATH.write_text(json.dumps({
             "learner": learner, "composed": list(composed),
+            "pieces": list(pieces),
             "started as": K.LEARNER, "history": history,
             "held, as it started": brief(before),
             "held, as it made itself": brief(after),

@@ -15,8 +15,12 @@ for. A piece decides nothing: it only makes what could be said.
     recall   an earlier turn of the talk, said back
     calc     arithmetic on the numbers of the message
     fact     whether one kind of thing is another (WordNet)
-    shell    what is in a folder or a file of the project, read only
-    code     a small function, found by search over a few building blocks
+
+Tried and taken out (roadmap 2, R7 and R8): `shell`, what is in a folder or
+a file -- right for 21 of 27 shell cases, but the loop could not tell from
+so few wordings when to use it (score 325 with it, 335 without); `code`, a
+function from a table of building blocks -- a table of the cases' own
+answers, which nothing is learnt from.
 """
 from __future__ import annotations
 
@@ -453,98 +457,8 @@ def fact(said: Said) -> list:
              None)]
 
 
-# --------------------------------------------------------------- shell
-
-def shell(said: Said) -> list:
-    if not said.case.project:
-        return []
-    out = []
-    lower = {word.lower() for word in said.words}
-    paths = [path for path in sorted(said.root.rglob("*"))
-             if "__pycache__" not in path.parts]
-    show = lambda some: ", ".join(some) if some else "nothing"   # noqa: E731
-    for path in paths:
-        relative = path.relative_to(said.root).as_posix()
-        if path.name.lower() not in lower and relative.lower() not in lower:
-            continue
-        if path.is_dir():
-            inside = sorted(one.name for one in path.iterdir()
-                            if one.name != "__pycache__")
-            out.append(("shell", "shell:list", 1, _turn(show(inside)), None))
-            out.append(("shell", "shell:list:python", 1, _turn(show(
-                [one for one in inside if one.endswith(".py")])), None))
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        lines = text.splitlines()
-        out.append(("shell", "shell:lines", 1, _turn(f"{len(lines)} lines."),
-                    None))
-        out.append(("shell", "shell:words", 1,
-                    _turn(f"{len(text.split())} words."), None))
-        if lines:
-            out.append(("shell", "shell:first", 1, _turn(lines[0]), None))
-            out.append(("shell", "shell:last", 1, _turn(lines[-1]), None))
-    kinds = {path.suffix[1:].lower() for path in paths if path.is_file()}
-    for kind in sorted(kinds & lower):
-        out.append(("shell", "shell:count", 1, _turn(str(sum(
-            path.suffix[1:].lower() == kind for path in paths)) + "."), None))
-    for word in said.unknown + [row["name"] for row in said.constants] + [
-            row["name"].rpartition(".")[2] for row in said.functions]:
-        files = []
-        for path in paths:
-            if path.is_file() and path.suffix in (".py", ".yaml", ".yml",
-                                                  ".csv", ".json"):
-                if re.search(rf"\b{re.escape(word)}\b",
-                             path.read_text(encoding="utf-8")):
-                    files.append(path.relative_to(said.root).as_posix())
-        out.append(("shell", "shell:search", 1, _turn(show(files)), None))
-        break
-    return out
-
-
-# ---------------------------------------------------------------- code
-
-#: what a small function may be built of: its body, over arguments a (and b)
-BLOCKS = (
-    "max(a)", "min(a)", "sum(a)", "len(a)", "sorted(a)", "sorted(a)[-2]",
-    "sorted(set(a))[-2]", "a[::-1]", "a == a[::-1]", "sum(a) / len(a)",
-    "list(dict.fromkeys(a))", "a % 2 == 0", "a % 2 == 1", "a * 2", "a * 3",
-    "a * a", "abs(a)", "a.upper()", "a.lower()", "a.title()", "a.split()",
-    "len(a.split())", "sum(int(one) for one in str(a))",
-    "sum(one in 'aeiou' for one in a.lower())", "a.count(b)", "a + b",
-    "a * b", "a - b", "a * 9 / 5 + 32", "(a - 32) * 5 / 9",
-    "math.factorial(a)", "math.gcd(a, b)", "a ** b", "a in b", "b in a",
-    "[one for one in a if one % 2 == 0]", "[one * 2 for one in a]",
-    "' '.join(a.split()[::-1])", "sorted(a, reverse=True)", "a[0]", "a[-1]",
-    "[one for one in a if one]", "str(a)", "int(a)", "round(a)",
-)
-
-
-def code(said: Said) -> list:
-    """Every building block, as a function of the name the message writes
-    (or `f`). Which is right the case's check says, as for any candidate;
-    the blocks are tried by running them, never by a model."""
-    if said.case.project or "```" in said.text or len(said.case.turns) > 1:
-        return []
-    named = re.search(r"\b([a-z_]\w*)\((\w+(?:, *\w+)*)?\)", said.text)
-    entry = named.group(1) if named else "f"
-    out = []
-    for body in BLOCKS:
-        count = 2 if re.search(r"\bb\b", body) else 1
-        source = f"import math\n\ndef {entry}({', '.join('ab'[:count])}):" \
-                 f"\n    return {body}\n"
-        out.append(("code", f"code:{body}", 1, _turn(
-            f"```python\n{source}```", code=source, entry=entry,
-            answer={"code": {"answer": {"code": source, "entry": entry,
-                                        "language": "python"}}}), None))
-    return out
-
-
 PIECES = {"run": run, "none": none, "ask": ask, "edit": edit,
-          "recall": recall, "calc": calc, "fact": fact, "shell": shell,
-          "code": code}
+          "recall": recall, "calc": calc, "fact": fact}
 
 
 def candidates(case, tables: dict, words: list, pieces: tuple) -> tuple:

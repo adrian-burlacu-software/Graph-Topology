@@ -50,8 +50,7 @@ GIVES = ("list", "count", "any", "pick", "sum", "top", "least", "mean")
 #: pieces of the old system, each put on alone (`pieces`, roadmap 2). A
 #: learner has one only where the cache was built with it and the loop took
 #: it up
-PIECES = ("run", "none", "ask", "edit", "recall", "calc", "fact", "shell",
-          "code")
+PIECES = ("run", "none", "ask", "edit", "recall", "calc", "fact")
 GIVES = GIVES + PIECES
 ORDERS = ("said", "size", "left", "links")
 
@@ -323,8 +322,10 @@ class Cache:
                "links", "there", "right", "place")
 
     def __init__(self, cases: list, composed: tuple = (),
-                 pieces: tuple = ()):
+                 pieces: tuple = (), texts: bool = False):
         self.cases, self.composed = cases, tuple(composed)
+        #: with `texts`: what each right row says, by (case, place)
+        self.texts: dict | None = {} if texts else None
         self.pieces = tuple(pieces)
         self.tokens: dict = {"": 0}
         parts = {name: [] for name in self.COLUMNS}
@@ -447,6 +448,10 @@ class Cache:
                     "place": place + torch.arange(size, device=DEVICE)}
                 for name, some in columns.items():
                     parts[name].append(some)
+                if self.texts is not None:
+                    for more, (one, fine) in enumerate(zip(found, good)):
+                        if fine:
+                            self.texts[(at, place + more)] =                                 one[3]["reply"]["text"]
                 place += size
         for table in tables.values():
             said_words |= {said_as(words, field) for field in table.fields}
@@ -518,12 +523,15 @@ class Cache:
                 gives.append((kind, field, named[field]))
         there = torch.zeros((len(kept), len(gives)), dtype=torch.bool)
         good = torch.zeros((len(kept), len(gives)), dtype=torch.bool)
+        spoken: dict = {}
         for mask in set(which):
             records = [table.rows[one] for one in kept[mask]]
             for give, (kind, field, _) in enumerate(gives):
                 said, any_ = _answer(kind, field, records)
                 there[mask, give] = any_
                 good[mask, give] = any_ and right(said)
+                if self.texts is not None and good[mask, give]:
+                    spoken[(mask, give)] = said
         # of each chosen set of conditions, and of each giving, what counts
         at_field = {field: 1 << place
                     for place, field in enumerate(table.fields)}
@@ -583,6 +591,11 @@ class Cache:
             "links": wide(links),
             "there": there.to(DEVICE)[which_], "right": good.to(DEVICE)[which_]}
         size = int(valid.sum())
+        if spoken:
+            for more, (row, give) in enumerate(valid.nonzero().tolist()):
+                said = spoken.get((which[row], give))
+                if said is not None:
+                    self.texts[(at, place + more)] = said
         for name, some in columns.items():
             parts[name].append(some[valid])
         parts["place"].append(place + torch.arange(size, device=DEVICE))

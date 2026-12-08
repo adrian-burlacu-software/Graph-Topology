@@ -87,3 +87,81 @@ The risk worth naming now: R4 and R8 are where the old system leaned on
 its models most. If search alone cannot reach its numbers there, the
 verdict will be that those models are needed, and the roadmap will say by
 how many cases.
+
+---
+
+# How it fell (2026-12-08)
+
+Run: `python -m research.v707.rsi --feel --pieces run none ask edit recall
+calc fact` (429 s). The pieces are in `pieces.py`; none uses a model.
+
+## The numbers at the end
+
+| | Kernel before roadmap 2 | Kernel now | Old system, all models |
+|---|---|---|---|
+| Own score | 206 | 339 | |
+| Cases it may look at, answered right (0 wrong) | 136 of 332 | 221 of 344 | |
+| Clinic, held out (36) | 15 right, 2 wrong | 23 right, 2 wrong | 27 right |
+| Ferry (36), asked a second time | 13 right, 2 wrong | 23 right, 1 wrong | |
+| Depot, sealed, asked once (48) | 7 right as it started | **34 right, 0 wrong** | |
+| Core conversations (132), each asked of a learner taught the other half | | 8.5 right, 1.5 wrong | 105 right |
+
+Depot by family (right of 3; facts, memory, shell of 4): run 3, change 3,
+unplaced 3, depends 3, facts 4, memory 3, shell 3, absent 2, tested 2,
+data-sum 2, data-pick 2, follow 2, edge 1, raises 1, inventory 0.
+
+Two cautions on those numbers. Depot's wordings were written by me, close
+to the wordings of the cases the kernel learns from, so it flatters; clinic
+(23 against the old system's 27) is the fairer comparison. And the core
+conversations show where the kernel is still far behind: they are 132
+one-off questions about one project, and a learner that needs to meet a
+kind of question a few times gets 8.5 of them where the old system got 105.
+
+## Step by step
+
+| Step | Result | Kept? |
+|---|---|---|
+| R0 the seal | 48 cases on `fixtures/depot`, committed before any piece | |
+| R1 running code | Score 206 to 257; run 0 to 9 of 9, edge 1 to 4 of 9; clinic 15 to 18 | Kept |
+| R2 encoder as likeness of messages | Best 121 against 257 with shared words | Taken out |
+| R3 absent, asking back | Asking: unplaced 0 to 4 of 9, clinic 18 to 20. Absent: taken up only in the final run | Kept |
+| R4 changes | change 0 to 6 of 9, code-change 1 to 2 of 16, data-change 0 of 8; clinic 20 to 22 | Kept |
+| R5 memory of the talk | memory 0 to 6 of 15 (an earlier turn said back) | Kept |
+| R6 facts, maths | facts 0 to 8 of 25 (WordNet is-a only), maths 0 to 3 of 15; nothing for how-to | Kept |
+| R7 shell | Right candidate for 21 of 27 cases, but score 325 with it against 335 | Taken out |
+| R8 writing code | 0 of 20; my table of building blocks was the cases' own answers | Taken out |
+| R9 the decoder | 26 of 190 right answers lost when it rephrases them | Left off |
+| R10 | The table above | |
+
+Not done as written: the second attempts of R4 and R8 with the old model
+as a ranker. Search makes a handful of candidates a case, so there is
+nothing for a ranker to choose among; what is missing is candidates the
+search cannot make, which is the model's job.
+
+## Verdict for each old piece
+
+| Old piece | Verdict | On what |
+|---|---|---|
+| Traces, running code | Needed, and needs no model | 9 of 9 run cases with a subprocess |
+| Asking back, the executive's refusals | Needed, and needs no model | unplaced and asks, by likeness to messages it asked about before |
+| Editor models (editor5, editor8, editor-debug) | Needed for anything past a set value, a rename or a guard | 2 of 16 code changes without them, 7 of 16 with |
+| Events memory | Partly replaced | saying an earlier turn back gets 6 of 15; no inference (taller than, how many) |
+| Graph store, maths acts, common-sense actions | Not shown either way | only WordNet is-a and plain arithmetic were tried: 8 of 25, 3 of 15, 0 of 10 how-to |
+| Shell reader and writer | Not shown redundant | old system 12 of 15; the kernel could not learn when to use its shell piece |
+| Sketcher models | Needed | 0 of 20 written functions without them, 16 of 20 with |
+| The reader (encoder) | Not needed to tell messages apart | tested only in that role, not as the reader of acts |
+| The decoder | Not needed to be right; it costs right answers | 164 of 190 survive it. It may still be wanted for how a reply reads |
+| Planning, goal stack | Not shown either way | no case needs it |
+
+No model is shown redundant in the job it does in the old system, so
+this gives no new list of models to delete.
+
+## What it says about the design
+
+- Pieces as kinds of answer work: seven were put on, the loop took all
+  seven up by its own rule, and wrong answers did not rise.
+- The limit is the same every time: a kind of question met once is not
+  learnt. Shell failed on it, data changes failed on it, and it is why the
+  core conversations stay at 8.5 of 132.
+- Open-ended making (code changes, new functions) is where the old models
+  earn their place.

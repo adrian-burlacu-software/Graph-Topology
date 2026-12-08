@@ -90,7 +90,8 @@ def main() -> int:
     from research.v707 import rsi
     kept = json.loads(rsi.PATH.read_text(encoding="utf-8"))
     known, _ = rsi.cases()
-    cache = K.Cache(known + FERRY, tuple(kept.get("composed", ())))
+    cache = K.Cache(known + FERRY, tuple(kept.get("composed", ())),
+                    tuple(kept.get("pieces", ())))
     taught = torch.arange(len(cache.cases), device=K.DEVICE) < len(known)
     for name, learner in (("as it started", kept["started as"]),
                           ("as it made itself", kept["learner"])):
