@@ -422,7 +422,8 @@ class Cache:
         if self.pieces:
             # what the pieces could answer: a row each, of no conditions
             from research.v707 import pieces as P
-            found = P.candidates(case, tables, words, self.pieces)
+            found, used = P.candidates(case, tables, words, self.pieces)
+            said_words |= used
             if found:
                 long = lambda some: torch.tensor(  # noqa: E731
                     some, device=DEVICE)

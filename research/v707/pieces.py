@@ -98,6 +98,8 @@ class Said:
                                          word != word.capitalize()))
                         and word not in names]
         self.numbers = re.findall(NUMBER, self.text.replace(",", ""))
+        #: words a piece took as the message's own
+        self.used: set = set()
 
 
 def _module(file: str) -> str:
@@ -435,6 +437,18 @@ def fact(said: Said) -> list:
     is_one = any(kinds & set(sense.closure(lambda one: one.hypernyms() +
                                            one.instance_hypernyms()))
                  for sense in named[0][1])
+    if not is_one:
+        # no is said only of two kinds near enough to be told apart (a
+        # whale and a fish); of things far apart nothing is said
+        near = max((common.min_depth() for one in named[0][1]
+                    for other in named[-1][1]
+                    for common in one.lowest_common_hypernyms(other)),
+                   default=0)
+        if near < 6:
+            return []
+    # the two things asked about are the message's own, as a project's
+    # names are: not words a kind of message is known by
+    said.used |= {named[0][0].lower(), named[-1][0].lower()}
     return [("fact", "fact:is-a", 2, _turn("Yes." if is_one else "No."),
              None)]
 
@@ -533,9 +547,10 @@ PIECES = {"run": run, "none": none, "ask": ask, "edit": edit,
           "code": code}
 
 
-def candidates(case, tables: dict, words: list, pieces: tuple) -> list:
+def candidates(case, tables: dict, words: list, pieces: tuple) -> tuple:
     """[(kind, token, how much of the message it uses, the turn it would
-    answer with, the change it would make or None)]."""
+    answer with, the change it would make or None)], and the words of the
+    message the pieces took as its own."""
     said = Said(case, tables, words)
     out = []
     for name in pieces:
@@ -543,4 +558,4 @@ def candidates(case, tables: dict, words: list, pieces: tuple) -> list:
             out += PIECES[name](said)
         except Exception:                           # noqa: BLE001
             continue
-    return out
+    return out, said.used
