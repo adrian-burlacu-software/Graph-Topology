@@ -1,0 +1,7 @@
+site:
+  host: 0.0.0.0
+  port: 7070
+line:
+  name: Northshore Ferries
+  hold_hours: 24
+  fare_cap: 8

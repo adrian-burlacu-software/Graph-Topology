@@ -40,24 +40,34 @@ Known weakness of F2: the kinds it can compose are a list of two that I
 wrote. It chooses among them; it does not invent them. F6 is the one
 attempt at that.
 
-## The five steps left
+## The five steps, as they fell (2026-12-08)
 
-| Step | What is built | Test (against the control) | Effort |
+| Step | What was built | Against its control | Verdict |
 |---|---|---|---|
-| **F3. Doubt acts** | A case answered wrong makes the way that answered it doubted; a doubted way must be surer than the others before it speaks. | Wrong answers per split fall below 0.85 with right answers not lower than 15.77. | 1 build, 2 runs |
-| **F4. Curiosity pays or goes** | Curiosity builds the leaps of several changes at once (today 300 by chance, about 100 s of every run) out of the kinds it wants. | Same final score with at most half the changes judged in that stage. Otherwise curiosity's ordering is deleted; so far it has bought nothing (205 s against 200 s). | 1 build, 2 runs |
-| **F5. Boredom saves work** | A case answered right round after round is asked less often. | Run time down by 30% or more, same final learner. | 1 build, 2 runs |
-| **F6. Composing what was not written** | Kinds composed from pairs of the language's own parts (what a word may stand for, and what is done with it), not from a list. | At least one kind I did not name is composed, taken up and raises the score. If none: recorded as the limit of this design, and feelings stop here. | 1 build, 3 runs |
-| **F7. The check at the end** | Nothing built. A fourth project, written fresh after everything above is frozen, is asked once. Clinic has been used as the yardstick for weeks and I have seen six of its wordings; a project nothing was tuned near is the honest measure. | Reported as it falls: right, wrong, and how many of its cases frustrate. No threshold; this is the number the confidence rests on. | 36 cases written by hand, 1 run |
+| **F3. Doubt acts** | Each taught case is asked as if it had not been taught; a way that would then have spoken wrongly must be surer, by how often. | Own score 198 against 191; wrong per split 1.15 against 2.0, right 17.54 against 18.69. | Kept by the loop's own rule (score). It did not meet the test as I wrote it: right answers fell too. |
+| **F4. Curiosity pays or goes** | The first change of a leap is a kind the curious cases are made of. | At the settled learner: 1 better leap of 150 against 0 by chance. At the start: 76 against 60, best 99 against 81. | Kept for leaps. Its ordering of single changes bought nothing (205 s against 200 s) and is taken out. |
+| **F5. Boredom saves work** | After 100 pairs or leaps in a row that are no better, it stops trying them. Not the per-case form first planned: a case's rows are needed to teach from, so asking it less saves nothing. | 341 s against 393 s (13%), same final learner. | Kept. The bar was first 30%; Adrian set it at 5%. |
+| **F6. Composing what was not written** | Kinds as pairs: what a word may be (plain word, written name, value, number) with what is asked of a field (has, starts). | It composed `word-has` and `word-starts` (3 and 2 frustrated cases, by luck: "is the sun a star?"). The loop took up neither; score unchanged at 206. | Failed, taken out. The limit of this design: it chooses among kinds it is given, and does not invent ones that pay. |
+| **F7. The check at the end** | `fixtures/ferry`, 36 cases, written before the last runs and asked once (`python -m research.v707.fresh`). | 6 right, 0 wrong as it started; **13 right, 2 wrong** as it made itself. 12 of the 36 no query of its language answers. | Reported as it fell. |
 
-Total: four builds, one set of cases, about ten runs of five minutes.
+## The three numbers
 
-## What "confident at the end" means
+| | Starting learner | The learner it made of itself |
+|---|---|---|
+| Own score | 61 | 206 |
+| Cases it may look at, answered right (0 wrong) | 33 | 136 |
+| Clinic, held out (36) | 6 right, 0 wrong | 15 right, 2 wrong |
+| Ferry, never seen (36) | 6 right, 0 wrong | 13 right, 2 wrong |
 
-After F7 there are three numbers for the whole design: own score, clinic
-totals, and the fresh project. Each feeling has either moved a number in
-its own test or been removed, so nothing is left in that has not paid for
-itself.
+The whole run is 344 s. Clinic and ferry agree: the gain is general, about
+a third of a new project's questions answered where a sixth were, and wrong
+answers have appeared with it (none to 2 of 36). A third of a project's
+questions (changes, running a function, what cannot be placed) are outside
+what queries can say at all.
+
+What the feelings ended as: curiosity builds leaps; frustration composes
+kinds from a short list; doubt makes a way surer; boredom stops a stage
+that yields nothing. Satisfaction and trust do nothing but report.
 
 ## Not in this roadmap
 

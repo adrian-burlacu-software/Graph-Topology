@@ -3,6 +3,7 @@
   "conds": [
    "eq",
    "set",
+   "unlink",
    "ne",
    "lt",
    "gt",
@@ -15,13 +16,13 @@
    "count",
    "any",
    "pick",
-   "mean",
-   "sum"
+   "sum",
+   "mean"
   ],
   "order": [
    "said",
    "size",
-   "left"
+   "links"
   ],
   "most": 3,
   "left": 0,
@@ -29,8 +30,9 @@
   "empty": "next",
   "words": "near",
   "smooth": 1.0,
-  "sure": 0.25,
-  "weigh": "rare"
+  "sure": 0.15,
+  "weigh": "rare",
+  "doubt": 0.7
  },
  "composed": [
   "whole",
@@ -60,7 +62,8 @@
   "words": "off",
   "smooth": 1.0,
   "sure": 0.0,
-  "weigh": "even"
+  "weigh": "even",
+  "doubt": 0.0
  },
  "history": [
   {
@@ -78,54 +81,54 @@
    "wrong": 2.15,
    "tried": 36298,
    "judged": 24,
-   "seconds": 4.6
+   "seconds": 4.7
   },
   {
    "round": 2,
-   "change": "ways told apart by words: near, weigh rare, speaking at 0.3",
-   "score": 92,
-   "right": 8.15,
-   "wrong": 0.54,
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.15, a doubted way 0.7 surer",
+   "score": 96,
+   "right": 9.08,
+   "wrong": 0.85,
    "tried": 36298,
    "judged": 72,
    "seconds": 13.9
   },
   {
    "round": 3,
-   "change": "take up give mean",
-   "score": 119,
-   "right": 10.54,
-   "wrong": 0.69,
-   "tried": 36878,
+   "change": "take up give sum",
+   "score": 118,
+   "right": 10.77,
+   "wrong": 0.85,
+   "tried": 36418,
    "judged": 24,
-   "seconds": 3.9
+   "seconds": 4.1
   },
   {
    "round": 4,
-   "change": "take up give sum",
-   "score": 140,
-   "right": 12.15,
-   "wrong": 0.69,
+   "change": "take up give mean",
+   "score": 139,
+   "right": 13.31,
+   "wrong": 1.31,
    "tried": 36246,
    "judged": 24,
-   "seconds": 3.9
+   "seconds": 4.0
   },
   {
    "round": 5,
    "change": "take up cond lt",
-   "score": 152,
-   "right": 13.38,
-   "wrong": 0.85,
+   "score": 151,
+   "right": 14.54,
+   "wrong": 1.46,
    "tried": 48588,
    "judged": 24,
-   "seconds": 3.9
+   "seconds": 4.1
   },
   {
    "round": 6,
    "change": "take up cond gt",
-   "score": 164,
-   "right": 14.31,
-   "wrong": 0.85,
+   "score": 157,
+   "right": 15.46,
+   "wrong": 1.69,
    "tried": 73799,
    "judged": 24,
    "seconds": 4.4
@@ -133,82 +136,112 @@
   {
    "round": 7,
    "change": "take up cond max",
-   "score": 170,
-   "right": 14.77,
-   "wrong": 0.85,
+   "score": 163,
+   "right": 15.92,
+   "wrong": 1.69,
    "tried": 111253,
-   "judged": 24,
-   "seconds": 4.1
-  },
-  {
-   "round": 8,
-   "change": "drop cond unlink",
-   "score": 171,
-   "right": 14.23,
-   "wrong": 0.54,
-   "tried": 82351,
-   "judged": 24,
-   "seconds": 4.1
-  },
-  {
-   "round": 9,
-   "change": "ways told apart by words: near, weigh rare, speaking at 0.25",
-   "score": 177,
-   "right": 15.31,
-   "wrong": 0.85,
-   "tried": 82351,
-   "judged": 72,
-   "seconds": 12.5
-  },
-  {
-   "round": 10,
-   "change": "drop cond link",
-   "score": 179,
-   "right": 15.31,
-   "wrong": 0.77,
-   "tried": 52166,
-   "judged": 24,
-   "seconds": 4.1
-  },
-  {
-   "round": 11,
-   "change": "a way that finds nothing: next",
-   "score": 180,
-   "right": 15.38,
-   "wrong": 0.77,
-   "tried": 52166,
-   "judged": 72,
-   "seconds": 12.2
-  },
-  {
-   "round": 12,
-   "change": "tries in order of said, size, left",
-   "score": 181,
-   "right": 15.46,
-   "wrong": 0.77,
-   "tried": 51943,
-   "judged": 96,
-   "seconds": 16.1
-  },
-  {
-   "round": 1,
-   "change": "take up cond whole",
-   "score": 182,
-   "right": 15.69,
-   "wrong": 0.85,
-   "tried": 51460,
    "judged": 24,
    "seconds": 4.3
   },
   {
-   "round": 2,
-   "change": "take up cond missing",
+   "round": 8,
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.25, a doubted way 0.5 surer",
+   "score": 180,
+   "right": 15.38,
+   "wrong": 0.77,
+   "tried": 111253,
+   "judged": 96,
+   "seconds": 17.2
+  },
+  {
+   "round": 9,
+   "change": "a way that finds nothing: next",
+   "score": 181,
+   "right": 15.46,
+   "wrong": 0.77,
+   "tried": 111253,
+   "judged": 120,
+   "seconds": 21.4
+  },
+  {
+   "round": 10,
+   "change": "tries in order of left, links, said, size",
+   "score": 182,
+   "right": 15.54,
+   "wrong": 0.77,
+   "tried": 108674,
+   "judged": 181,
+   "seconds": 32.4
+  },
+  {
+   "round": 11,
+   "change": "drop cond link",
    "score": 183,
-   "right": 15.77,
-   "wrong": 0.85,
-   "tried": 53463,
+   "right": 15.62,
+   "wrong": 0.77,
+   "tried": 81004,
    "judged": 24,
-   "seconds": 4.9
+   "seconds": 4.6
+  },
+  {
+   "round": 1,
+   "change": "take up cond whole",
+   "score": 186,
+   "right": 15.85,
+   "wrong": 0.77,
+   "tried": 78737,
+   "judged": 24,
+   "seconds": 4.8
+  },
+  {
+   "round": 2,
+   "change": "may leave 2 said words unused",
+   "score": 188,
+   "right": 16.31,
+   "wrong": 0.92,
+   "tried": 78737,
+   "judged": 24,
+   "seconds": 5.4
+  },
+  {
+   "round": 3,
+   "change": "take up cond missing",
+   "score": 189,
+   "right": 16.38,
+   "wrong": 0.92,
+   "tried": 81666,
+   "judged": 24,
+   "seconds": 5.3
+  },
+  {
+   "round": 4,
+   "change": "ways told apart by words: near, weigh rare, speaking at 0.15, a doubted way 0.7 surer",
+   "score": 197,
+   "right": 18.23,
+   "wrong": 1.54,
+   "tried": 81666,
+   "judged": 72,
+   "seconds": 15.6
+  },
+  {
+   "round": 5,
+   "change": "may leave 0 said words unused",
+   "score": 201,
+   "right": 18.08,
+   "wrong": 1.31,
+   "tried": 81666,
+   "judged": 24,
+   "seconds": 5.3
+  },
+  {
+   "round": 6,
+   "change": "tries in order of said, size, links",
+   "score": 206,
+   "right": 18.15,
+   "wrong": 1.15,
+   "tried": 83026,
+   "judged": 144,
+   "seconds": 31.8
   }
  ],
  "held, as it started": {
@@ -220,27 +253,26 @@
   "of": 36
  },
  "held, as it made itself": {
-  "ways": 64,
-  "known right": 135,
+  "ways": 69,
+  "known right": 136,
   "known wrong": 0,
-  "held right": 14,
-  "held wrong": 1,
+  "held right": 15,
+  "held wrong": 2,
   "of": 36
  },
  "feelings": {
   "cases that feel": {
-   "satisfaction": 51,
-   "curiosity": 98,
-   "frustration": 178,
-   "doubt": 5
+   "satisfaction": 61,
+   "curiosity": 85,
+   "frustration": 175,
+   "doubt": 11
   },
   "wants to try": {
-   "cond min": 105.0,
-   "cond link": 85.75,
-   "cond unlink": 82.25,
-   "give top": 29.75,
-   "give least": 29.75,
-   "cond num": 7.0
+   "cond min": 106.42,
+   "cond link": 88.56,
+   "give top": 35.23,
+   "give least": 35.23,
+   "cond num": 7.94
   },
   "wants and cannot make": {
    "facts": {
@@ -260,11 +292,11 @@
     ]
    },
    "code-change": {
-    "cases": 16,
+    "cases": 15,
     "such as": [
      "make loans last 21 days instead of 14",
      "let members hold up to 5 books at once",
-     "bump the server version to 1.3.0"
+     "make find_by_author ignore case when comparing authors"
     ]
    },
    "memory": {
@@ -331,14 +363,6 @@
      "show the last line of members.json"
     ]
    },
-   "maths": {
-    "cases": 7,
-    "such as": [
-     "what is 7 squared?",
-     "what is 15% of 200?",
-     "what is 2 to the power of 10?"
-    ]
-   },
    "explain": {
     "cases": 7,
     "such as": [
@@ -369,6 +393,14 @@
      "is there a function called refund?",
      "what does the function sharpen_blade do?",
      "does the library have a function named renew?"
+    ]
+   },
+   "maths": {
+    "cases": 5,
+    "such as": [
+     "what is 7 squared?",
+     "what is 15% of 200?",
+     "what is 1000 minus 357?"
     ]
    },
    "data-ask": {
@@ -404,19 +436,22 @@
  "ways": [
   "from:symbols where eq:name give:any",
   "from:symbols where eq:name give:list:file",
-  "from:symbols where eq:name give:list:line",
   "from:symbols where eq:name give:list:doc",
   "from:symbols where eq:name give:list:value",
   "from:symbols where eq:name give:pick:value",
   "from:symbols where eq:name and eq:kind give:list:file",
   "from:symbols where eq:name and eq:kind give:pick:file",
+  "from:symbols where eq:name and unlink:calls:name:name:eq:call give:list:doc",
+  "from:symbols where eq:name and unlink:params:file:file:eq:name give:any",
   "from:symbols where ne:name give:list:file",
   "from:symbols where ne:name give:list:lines",
   "from:symbols where ne:name give:list:doc",
   "from:symbols where ne:name give:list:value",
   "from:symbols where ne:name give:pick:file",
+  "from:symbols where ne:name and unlink:calls:name:name:eq:call and set:kind give:list:doc",
+  "from:symbols where ne:name and unlink:params:name:name:eq:param give:list:line",
+  "from:symbols where ne:name and unlink:params:name:name:eq:param give:list:doc",
   "from:symbols where ne:name and gt:line give:list:doc",
-  "from:symbols where ne:name and set:kind give:list:doc",
   "from:symbols where eq:kind give:list:name",
   "from:symbols where eq:kind and eq:file give:count",
   "from:symbols where eq:kind and eq:file give:list:name",
@@ -427,19 +462,22 @@
   "from:symbols where lt:line give:any",
   "from:symbols where lt:line and gt:line give:count",
   "from:symbols where lt:line and gt:line give:any",
+  "from:symbols where gt:line and gt:line give:list:lines",
   "from:symbols where lt:lines give:list:line",
   "from:symbols where gt:lines give:list:line",
   "from:calls where eq:name give:pick:call",
-  "from:calls where eq:call give:count",
+  "from:calls where ne:name and unlink:symbols:name:name:eq:kind give:pick:call",
   "from:calls where eq:call and whole give:list:name",
+  "from:calls where unlink:symbols:name:name:eq:kind and ne:file give:list:call",
   "from:calls where whole give:list:name",
   "from:uses where eq:name give:list:user",
   "from:uses where eq:name give:pick:test",
+  "from:uses where eq:name and unlink:symbols:name:name:eq:kind give:list:user",
   "from:uses where eq:name and whole give:list:user",
   "from:uses where eq:name and set:test give:any",
-  "from:uses where ne:name give:list:user",
+  "from:uses where ne:name and unlink:symbols:name:name:eq:kind give:list:user",
   "from:uses where ne:name and ne:user give:count",
-  "from:uses where ne:file give:pick:test",
+  "from:uses where ne:file and unlink:symbols:name:owner:eq:kind give:pick:test",
   "from:uses where set:test give:list:name",
   "from:params where eq:name give:list:param",
   "from:params where eq:name and ne:param give:count",
@@ -448,7 +486,6 @@
   "from:raises where eq:name give:pick:raise",
   "from:files where whole give:list:file",
   "from:files where eq:file give:pick:lines",
-  "from:files where gt:lines and gt:lines give:count",
   "from:files where gt:lines and gt:lines give:mean:lines",
   "from:data where eq:name give:pick:text",
   "from:data where eq:name give:pick:number*",

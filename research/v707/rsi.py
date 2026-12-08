@@ -91,6 +91,8 @@ def moves(learner: dict) -> list:
             has = kind in learner[name]
             if has and len(learner[name]) == 1:
                 continue
+            if not has and kind in K.COMPOSED and kind not in ADMITTED:
+                continue        # a kind it has not composed is not there
             out.append((f"{'drop' if has else 'take up'} {name[:-1]} {kind}",
                         {**learner, name: [one for one in learner[name]
                                            if one != kind] if has
@@ -141,6 +143,11 @@ FEELINGS = {"satisfaction": (1, -1, 0), "curiosity": (1, 0, -1),
 BATCH = 24
 #: how much surer a doubted way may have to be (0.0 alone: doubt does nothing)
 DOUBTS = (0.0, 0.3, 0.5, 0.7)
+#: boredom: how many pairs, or leaps, in a row that are no better before it
+#: stops trying them (None: never bored)
+BORED = 100
+#: the composed kinds taken into the language (`compose`)
+ADMITTED: tuple = ()
 
 
 def parts(before: dict, after: dict) -> list:
@@ -296,10 +303,11 @@ def compose(cache, feelings, known: int, say=print) -> tuple:
     for kind in K.COMPOSED:
         has = good & (((probe.rows["conds"] >> K.CONDS.index(kind)) & 1) == 1)
         answered = torch.unique(probe.rows["case"][has]).tolist()
-        say(f"composed `{kind}`: answers {len(answered)} of "
-            f"{len(frustrated)} cases it could not, such as "
-            f"{[probe.cases[at].turns[-1] for at in answered[:3]]}")
         if answered:
+            say(f"composed `{kind}`: answers {len(answered)} of "
+                f"{len(frustrated)} cases it could not, such as "
+                f"{[probe.cases[at].turns[-1] for at in answered[:3]]}")
+        if len(answered) >= 2:
             out.append(kind)
     return tuple(out)
 
@@ -316,17 +324,11 @@ def improve(cache, learner: dict, splits: list, say=print,
         start = time.time()
         tried = []
         some = moves(learner)
-        if feelings is not None:
-            # what it wants most is judged first, and where a batch holds
-            # something better the rest is left unjudged
-            want = feelings.wanted(learner, [parts(learner, changed)
-                                             for _, changed in some])
-            some = [some[at] for at in sorted(
-                range(len(some)), key=lambda at: -want[at])]
         for at, (what, changed) in enumerate(some):
             found, shown = score(cache, changed, splits)
             tried.append((found, what, changed, shown))
-            if feelings is not None and (at + 1) % BATCH == 0 and                     max(one[0] for one in tried) > best:
+            if feelings is not None and (at + 1) % BATCH == 0 and \
+                    max(one[0] for one in tried) > best:
                 break
         tried.sort(key=lambda one: one[0], reverse=True)
         judged = len(tried)
@@ -335,25 +337,43 @@ def improve(cache, learner: dict, splits: list, say=print,
             return learner, history
         if tried[0][0] <= best:
             # no single change is better: the likeliest, two at a time
-            pairs = []
+            pairs, since = [], 0
             for (_, a, first, _), (_, b, _, _) in itertools.combinations(
                     tried[:PAIRED], 2):
                 second = dict(moves(first)).get(b)
                 if second is not None:
                     found, shown = score(cache, second, splits)
                     pairs.append((found, f"{a}; {b}", second, shown))
+                    since = 0 if found > best else since + 1
+                    if BORED and since >= BORED:
+                        break
             judged += len(pairs)
             pairs.sort(key=lambda one: one[0], reverse=True)
             if not pairs or pairs[0][0] <= best:
-                # nor any pair: leaps of several changes at once, by chance
+                # nor any pair: leaps of several changes at once. The first
+                # change of a leap is one it is curious about (a kind the
+                # cases it could answer and does not are made of), the rest
+                # by chance; the first leap that is better is taken, and
+                # after enough of them in a row that are not it is bored of
+                # leaping and stops
+                curious = feelings is not None and not feelings.numb
                 leaps = []
                 for _ in range(LEAPS):
                     there, said = learner, []
-                    for _ in range(chance.randint(2, FAR)):
-                        what, there = chance.choice(moves(there))
+                    for step in range(chance.randint(2, FAR)):
+                        some = moves(there)
+                        if curious and not step:
+                            want = feelings.wanted(there, [
+                                parts(there, changed) for _, changed in some])
+                            what, there = chance.choices(
+                                some, weights=[one + 0.01 for one in want])[0]
+                        else:
+                            what, there = chance.choice(some)
                         said.append(what)
                     found, shown = score(cache, there, splits)
                     leaps.append((found, "; ".join(said), there, shown))
+                    if found > best or (BORED and len(leaps) >= BORED):
+                        break
                 judged += len(leaps)
                 leaps.sort(key=lambda one: one[0], reverse=True)
                 if leaps[0][0] <= best:
@@ -406,6 +426,8 @@ def main(argv=None) -> int:
               brief(held_out(cache, learner, len(known))))
         composed = compose(cache, feelings, len(known))
         if composed:
+            global ADMITTED
+            ADMITTED = composed
             cache = K.Cache(known + held, composed)
             print(f"{cache.size} queries with {composed}")
             feelings = Feelings(cache, len(known), splits)

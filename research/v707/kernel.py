@@ -162,9 +162,11 @@ _PROJECTS: dict = {}
 
 def project(fixture: str) -> dict:
     if fixture not in _PROJECTS:
+        own = Path(__file__).with_name("fixtures") / fixture
         _PROJECTS[fixture] = {
             name: Table(name, rows) for name, rows in
-            world.read(FIXTURES / fixture).items() if rows}
+            world.read(own if own.exists() else FIXTURES / fixture).items()
+            if rows}
     return _PROJECTS[fixture]
 
 
