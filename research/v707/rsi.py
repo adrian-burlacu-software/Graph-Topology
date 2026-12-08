@@ -93,6 +93,8 @@ def moves(learner: dict) -> list:
                 continue
             if not has and kind in K.COMPOSED and kind not in ADMITTED:
                 continue        # a kind it has not composed is not there
+            if not has and kind in K.PIECES and kind not in PIECES_ON:
+                continue        # nor a piece the cache was not built with
             out.append((f"{'drop' if has else 'take up'} {name[:-1]} {kind}",
                         {**learner, name: [one for one in learner[name]
                                            if one != kind] if has
@@ -110,10 +112,10 @@ def moves(learner: dict) -> list:
     out.append(("ways told apart by words: off", {**learner, "words": "off"}))
     for words, sures in (("on", (-2.0, -1.0, 0.0, 0.5, 1.0, 2.0)),
                          ("near", (0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4,
-                                   0.5))):
+                                   0.5, 0.6, 0.7))):
         for sure in sures:
             for extra in ((0.25, 0.5, 1.0, 2.0) if words == "on"
-                          else ("even", "rare")):
+                          else WEIGHS):
                 name = "smooth" if words == "on" else "weigh"
                 for doubt in (DOUBTS if words == "near" else (0.0,)):
                     out.append((
@@ -146,6 +148,12 @@ DOUBTS = (0.0, 0.3, 0.5, 0.7)
 #: boredom: how many pairs, or leaps, in a row that are no better before it
 #: stops trying them (None: never bored)
 BORED = 100
+#: how the words of two messages may be weighed alike: each the same, or
+#: the rare ones more. (As a small encoder reads them was tried -- roadmap
+#: 2, R2: score 121 against 257 -- and taken out.)
+WEIGHS = ("even", "rare")
+#: the pieces of the old system the cache was built with (`--pieces`)
+PIECES_ON: tuple = ()
 #: the composed kinds taken into the language (`compose`)
 ADMITTED: tuple = ()
 

@@ -46,6 +46,13 @@ CONDS = ("eq", "set", "link", "unlink", "ne", "lt", "gt", "num", "max",
 #:   missing   the message writes a name that nothing in the project has
 COMPOSED = ("whole", "missing")
 GIVES = ("list", "count", "any", "pick", "sum", "top", "least", "mean")
+#: kinds of answer that are not a query of the project's records: the
+#: pieces of the old system, each put on alone (`pieces`, roadmap 2). A
+#: learner has one only where the cache was built with it and the loop took
+#: it up
+PIECES = ("run", "none", "ask", "edit", "recall", "calc", "fact", "shell",
+          "code")
+GIVES = GIVES + PIECES
 ORDERS = ("said", "size", "left", "links")
 
 #: the learner it starts as: what v706's search was
@@ -160,13 +167,16 @@ class Table:
 _PROJECTS: dict = {}
 
 
+def root_of(fixture: str) -> Path:
+    own = Path(__file__).with_name("fixtures") / fixture
+    return own if own.exists() else FIXTURES / fixture
+
+
 def project(fixture: str) -> dict:
     if fixture not in _PROJECTS:
-        own = Path(__file__).with_name("fixtures") / fixture
         _PROJECTS[fixture] = {
             name: Table(name, rows) for name, rows in
-            world.read(own if own.exists() else FIXTURES / fixture).items()
-            if rows}
+            world.read(root_of(fixture)).items() if rows}
     return _PROJECTS[fixture]
 
 
@@ -312,8 +322,10 @@ class Cache:
     COLUMNS = ("case", "shape", "conds", "give", "count", "said", "left",
                "links", "there", "right", "place")
 
-    def __init__(self, cases: list, composed: tuple = ()):
+    def __init__(self, cases: list, composed: tuple = (),
+                 pieces: tuple = ()):
         self.cases, self.composed = cases, tuple(composed)
+        self.pieces = tuple(pieces)
         self.tokens: dict = {"": 0}
         parts = {name: [] for name in self.COLUMNS}
         others = []
@@ -323,6 +335,9 @@ class Cache:
                      torch.zeros(0, dtype=torch.long, device=DEVICE)
                      for name, some in parts.items()}
         self.size = len(self.rows["case"])
+        if self.pieces:
+            from research.v707 import pieces as P
+            P.keep_runs()
         # the words of each case's message that say nothing of the
         # project, a column a word: what ways are told apart by
         self.words: dict = {}
@@ -404,6 +419,34 @@ class Cache:
                 _links(table, tables, atoms)
             place = self._collection(at, table, some, words, right, parts,
                                      place)
+        if self.pieces:
+            # what the pieces could answer: a row each, of no conditions
+            from research.v707 import pieces as P
+            found = P.candidates(case, tables, words, self.pieces)
+            if found:
+                long = lambda some: torch.tensor(  # noqa: E731
+                    some, device=DEVICE)
+                size = len(found)
+                good = [P.judged(case, turn, edit)
+                        for _, _, _, turn, edit in found]
+                zero = torch.zeros(size, dtype=torch.long, device=DEVICE)
+                columns = {
+                    "case": zero + at,
+                    "shape": long([self._token(f"piece:{token}")
+                                   for _, token, _, _, _ in found]),
+                    "conds": zero, "count": zero, "left": zero,
+                    "links": zero,
+                    "give": long([GIVES.index(kind)
+                                  for kind, _, _, _, _ in found]),
+                    "said": long([min(31, said)
+                                  for _, _, said, _, _ in found]),
+                    "there": torch.ones(size, dtype=torch.bool,
+                                        device=DEVICE),
+                    "right": long(good).bool(),
+                    "place": place + torch.arange(size, device=DEVICE)}
+                for name, some in columns.items():
+                    parts[name].append(some)
+                place += size
         for table in tables.values():
             said_words |= {said_as(words, field) for field in table.fields}
         return {word.lower() for word in words
@@ -720,6 +763,8 @@ class Cache:
         named = {at: token for token, at in self.tokens.items()}
         parts = []
         shape = int(shape)
+        if shape < BASE:
+            return named[shape]
         for _ in range(MOST + 2):
             parts.append(named[shape % BASE])
             shape //= BASE
