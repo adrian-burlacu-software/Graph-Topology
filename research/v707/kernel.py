@@ -52,9 +52,12 @@ LEARNER = {"conds": ["eq", "set", "link", "unlink"],
            "empty": "silent",   # a way that finds nothing: silent, or the
                                 # next way is asked
            "words": "off",      # ways told apart by the words of the
-                                # messages they were right and wrong for
+                                # messages they were right and wrong for:
+                                # off; on, each word counted for and
+                                # against; near, by the message most like it
            "smooth": 1.0,       # ... how much one message counts
-           "sure": 0.0}         # ... how much the words must say to speak
+           "sure": 0.0,         # ... how much the words must say to speak
+           "weigh": "even"}     # ... every word alike, or the rare ones more
 
 MOST, ATOMS, LINKS, SHARED, BASE = 3, 14, 10, 0.3, 4096
 BIG = 1 << 62
@@ -308,6 +311,13 @@ class Cache:
         either = bag.sum(1)[:, None] + bag.sum(1)[None, :] - both
         self.alike = torch.where(either > 0, both / either.clamp(min=1),
                                  torch.ones_like(both))
+        # ... and with a word counting the more, the fewer messages say it
+        rare = torch.log((len(cases) + 1.0) / (bag.sum(0) + 1.0))
+        both = (bag * rare) @ bag.T
+        heavy = (bag * rare).sum(1)
+        either = heavy[:, None] + heavy[None, :] - both
+        self.alike_rare = torch.where(
+            either > 0, both / either.clamp(min=1e-6), torch.ones_like(both))
 
     def _token(self, token: str) -> int:
         if token not in self.tokens:
@@ -568,6 +578,12 @@ class Cache:
         right = right.view(cases, len(ways))
         wrong = there.view(cases, len(ways)) - right
         smooth = learner.get("smooth", 1.0)
+        if learner.get("words") == "near":
+            # the message most like this one that a way was right for,
+            # against the one most like it that it was wrong for
+            like = (self.alike_rare if learner.get("weigh") == "rare"
+                    else self.alike)[:, :, None]
+            return ways, (like * right[None]).amax(1) -                 (like * wrong[None]).amax(1)
         weight = torch.log((right.T @ self.bag + smooth) /
                            (wrong.T @ self.bag + smooth))
         before = torch.log((right.sum(0) + smooth) /
@@ -581,7 +597,7 @@ class Cache:
         rows = self.rows
         at = self._could(learner, shapes, cases).nonzero().flatten()
         speaks = torch.zeros(self.size, dtype=torch.bool, device=DEVICE)
-        if learner.get("words") == "on" and train is not None:
+        if learner.get("words", "off") != "off" and train is not None:
             # of the ways that could speak, the one the message's words say
             # most for -- and none where they say too little for any
             ways, score = self.evidence(learner, shapes, train)
@@ -617,7 +633,7 @@ class Cache:
                 break
             guilty = self.rows["shape"][chosen[wrong]][:, None] == \
                 shapes[None, :]
-            if learner.get("words") != "on":
+            if learner.get("words", "off") == "off":
                 guilty &= self.alike[origin][:, wrong].T >= learner["alike"]
             guilty = guilty.any(0)
             shapes, origin = shapes[~guilty], origin[~guilty]

@@ -103,15 +103,19 @@ def moves(learner: dict) -> list:
     for alike in (0.0, 0.2, 0.34, 0.5, 0.67, 0.8, 1.0):
         out.append((f"speaks to messages {alike} like its own",
                     {**learner, "alike": alike}))
-    for words in ("off", "on"):
-        out.append((f"ways told apart by a message's words: {words}",
-                    {**learner, "words": words}))
-    for smooth in (0.25, 0.5, 1.0, 2.0):
-        out.append((f"one message counts {smooth}",
-                    {**learner, "smooth": smooth}))
-    for sure in (-2.0, -1.0, 0.0, 0.5, 1.0, 2.0):
-        out.append((f"speaks where the words say {sure} for it",
-                    {**learner, "sure": sure}))
+    # how ways are told apart is one choice: by what, weighed how, and
+    # how much it must say
+    out.append(("ways told apart by words: off", {**learner, "words": "off"}))
+    for words, sures in (("on", (-2.0, -1.0, 0.0, 0.5, 1.0, 2.0)),
+                         ("near", (0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5))):
+        for sure in sures:
+            for extra in ((0.25, 0.5, 1.0, 2.0) if words == "on"
+                          else ("even", "rare")):
+                name = "smooth" if words == "on" else "weigh"
+                out.append((f"ways told apart by words: {words}, {name} "
+                            f"{extra}, speaking at {sure}",
+                            {**learner, "words": words, "sure": sure,
+                             name: extra}))
     for empty in ("silent", "next"):
         out.append((f"a way that finds nothing: {empty}",
                     {**learner, "empty": empty}))
