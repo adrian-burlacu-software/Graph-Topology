@@ -35,3 +35,23 @@ python report.py pilot
 python train.py --root confirm --models norm gru --seeds 101 102 103 104 105 106 107 108 109 110
 ```
 
+
+## 3. Development results
+
+| Update | New pair % | Additional distractors % | Parameters |
+|---|---:|---:|---:|
+| Original transition | 70.52 ± 25.76 | 70.00 ± 26.12 | 9,112 |
+| Sharpen | 81.93 ± 31.29 | 81.93 ± 31.29 | 9,112 |
+| Signed with tanh | 100.00 ± 0.00 | 99.82 ± 0.19 | 9,796 |
+| Signed with normalization | 99.99 ± 0.01 | 99.48 ± 0.90 | 9,796 |
+
+Means and sample SD over the three development seeds. A second nonlinearity works at least as well here. This argues against attributing the gain uniquely to layer normalization. The shared changes include signed weights, residual carry, an input-dependent bias and nonlinear state recovery. Sharpening alone left one seed near 46%.
+
+Confirmation uses an evaluation seed offset of 200,000 and the same 4,096 cases per condition across models. The stress check enumerates every noiseless stream of two distinct writes and four operations (3 queries × 4 stale values × 3 corrections × 256 sequences = 9,216). It also samples 4,096 sequences per depth with four distractors and one novel pair at 8, 16 and 32 operations.
+
+```powershell
+python evaluate.py --root confirm --offset 200000
+python stress.py --root confirm
+python report.py confirm
+```
+

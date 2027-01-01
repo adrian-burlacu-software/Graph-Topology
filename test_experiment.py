@@ -40,6 +40,14 @@ class Tests(unittest.TestCase):
             for inputs,labels in [(x,y),(c,t),(s,y),(r,y),(l,y)]:
                 self.assertEqual(list(map(replay,inputs)),labels.tolist())
 
+    def test_exhaustive(self):
+        from stress import exhaustive
+        x,y,count = exhaustive()
+        self.assertEqual(len(x),9216)
+        self.assertEqual(len(torch.unique(x,dim=0)),9216)
+        self.assertEqual(torch.bincount(count).tolist(),[972*4,972*4,324*4,36*4])
+        self.assertEqual(list(map(replay,x)),y.tolist())
+
     def test_gradients(self):
         x,y,_ = batch(np.random.default_rng(42),32,3)
         for name in ['norm','signed','sharpen','transformer','transition','overwrite','gated','gru']:
@@ -52,6 +60,7 @@ class Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 
 

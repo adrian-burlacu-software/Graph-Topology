@@ -8,8 +8,8 @@ from models import build
 from task import batch, TABLE
 
 
-def cases(depth, novel, n):
-    rng = np.random.default_rng(81400 + depth + 100*novel)
+def cases(depth, novel, n, offset=0):
+    rng = np.random.default_rng(81400 + offset + depth + 100*novel)
     x, y, pos = batch(rng, n, depth, novel=novel)
     rows = torch.arange(n)
     diff = x[rows,pos[:,0],2] ^ x[rows,pos[:,1],2]
@@ -34,7 +34,7 @@ def cases(depth, novel, n):
 
 
 @torch.no_grad()
-def evaluate(path, n, device):
+def evaluate(path, n, device, offset=0):
     cfg = json.loads((path/'config.json').read_text())
     model = build(cfg['name'])
     model.load_state_dict(torch.load(path/'model.pt', map_location='cpu', weights_only=True))
@@ -49,7 +49,7 @@ def evaluate(path, n, device):
     results = {}
     for novel in (False,True):
         for d in range(2 if novel else 1, 5):
-            x,y,c,t,s,r,l = cases(d,novel,n)
+            x,y,c,t,s,r,l = cases(d,novel,n,offset)
             a,b,u,v = predict(torch.cat([x,c,s,r])).chunk(4)
             assert (t!=y).all()
             key = ('new' if novel else 'seen')+str(d)
@@ -69,6 +69,7 @@ def evaluate(path, n, device):
     sync()
     results['batch_ms'] = (time.perf_counter()-start)*10
     results['n'] = n
+    results['offset'] = offset
     results['device'] = device
     (path/'eval.json').write_text(json.dumps(results,indent=2))
     print(path, [round(v['acc'],3) for v in results.values() if isinstance(v,dict)])
@@ -78,8 +79,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--root',default='runs')
     parser.add_argument('--n',type=int,default=4096)
+    parser.add_argument('--offset',type=int,default=0)
     args = parser.parse_args()
     for file in sorted(Path(args.root).glob('*/model.pt')):
-        evaluate(file.parent,args.n,'cuda' if torch.cuda.is_available() else 'cpu')
+        evaluate(file.parent,args.n,'cuda' if torch.cuda.is_available() else 'cpu',args.offset)
+
 
 
