@@ -58,3 +58,17 @@ Run `python discover_cycle.py`. Eight atomic states have a hidden random cyclic 
 ## Selective transfer
 
 Run `python discover_local.py`. Restrict symmetry checks to symbols actually present in the matched commands. Any prediction requiring an unsupported symbol is excluded. On new seeds 19001–19030 with just 1,152 training rows, the original global method returned no maps on the partially structured cycles. The restricted method recovered all 180 held structured maps and declined all 60 independent maps. It got 8,640/15,360 held histories right counting abstentions as failures, exactly the histories containing two structured commands. It preserved all 240/240 held maps on fully structured cycles and abstained on all 240 independent controls. This does not guarantee safe rejection when exceptions are hidden exclusively in the test set.
+
+## Removing factorial enumeration
+
+Run `python discover_scale.py`. Group prefixes as before. Try each possible identity for one representative. Propagate its forced assignments across every second command, rejecting conflicts. This implementation requires reachability from the anchor. To discover symmetries, match ordered pairs of command graphs by joint incoming degrees, then iteratively distinguish vertices by their colored successors and predecessors. Keep only uniquely labeled pairs and validate the resulting permutations on all familiar commands. This stage uses no exhaustive state permutation list. The data generator applies a hidden permutation of order eight, with several disjoint cycles for larger sizes. Only the observations and cue vectors enter fitting.
+
+| States | Familiar rows | Median assignment ms | Median symmetry ms | Shared maps exact |
+|---:|---:|---:|---:|---:|
+|8|4608|0.33|17.84|80/80|
+|16|9216|0.63|29.41|80/80|
+|32|18432|1.24|52.99|80/80|
+|64|36864|3.04|107.32|80/80|
+|128|73728|6.80|241.52|80/80|
+
+Ten worlds per size and condition (20001–20010). Timings are CPU fits on the fully shared condition, excluding generation. With three shared families the solver recovered 60/60 predictable maps and abstained on all 20 unrelated maps per size. Fully unrelated controls had no transfers. The full 128-state structured trials included 81,920 held histories. These settings use complete tables and random functions with distinctive graph structure. Replaying the original and mixed scrambled worlds revealed an important failure under greater symmetry, investigated next.
