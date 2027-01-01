@@ -1,0 +1,17 @@
+{
+  "mode": "aligned",
+  "task": "__main__",
+  "name": "gru",
+  "seed": 303,
+  "steps": 4000,
+  "lr": 0.006,
+  "batch": 256,
+  "device": "cuda",
+  "params": 9412,
+  "seconds": 14.662106700008735,
+  "last100": 0.9967578053474426,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.2",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_bytes": 40376320
+}
