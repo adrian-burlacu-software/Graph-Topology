@@ -1,0 +1,16 @@
+{
+  "task": "linked",
+  "name": "signed",
+  "seed": 301,
+  "steps": 4000,
+  "lr": 0.006,
+  "batch": 256,
+  "device": "cuda",
+  "params": 9796,
+  "seconds": 23.98703459999524,
+  "last100": 0.9414452910423279,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.2",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_bytes": 25682432
+}
