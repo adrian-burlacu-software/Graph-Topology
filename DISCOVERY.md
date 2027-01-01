@@ -85,3 +85,21 @@ Run `python discover_mark.py`. Hold the familiar-map solver fixed to complete-gr
 | Independent |0|0|2.03 / 30.40|
 
 All failures abstained. Marking is a targeted fallback and can be costly. The large random-function results use unmarked matching.
+
+## Neural control from final answers only
+
+Run `python discover_neural.py --train`. Seeds 21001–21005 per scrambled world. Train a full 8×8 categorical transition for each command. For each of 800 full-batch AdamW updates (0.04), optimize the log probability of observed two-command answers under matrix composition. Compare 768 independent logits, a 952-parameter shared cue network and an 888-parameter soft mixture of twelve logit matrices. All see only the 1,152 familiar answers. Direct transfer hardens the inferred map of each novel cue. Lookup has no direct route for novel cues. Graph transfer runs marked matching only on hardened familiar predictions.
+
+| World | Arm | Familiar one-step entries / 480 | Direct held histories / 1440 | Graph held / 1440 |
+|---|---|---:|---:|---:|
+|Original|Lookup|339|–|864|
+|Original|Shared|154|468|310|
+|Original|Experts|127|480|322|
+|Mixed|Lookup|347|–|864|
+|Mixed|Shared|188|288|720|
+|Mixed|Experts|192|303|576|
+|Generated|Lookup|480|–|1440|
+|Generated|Shared|474|337|1280|
+|Generated|Experts|478|391|1280|
+
+Training averaged 0.30–0.48 seconds per checkpoint on one CPU thread. The symbolic solver is used as a scoring reference after predictions are complete. Direct generalization remains poor even when the familiar command maps are nearly perfect. Some wrong maps yield incorrect graph transfers, so abstention on independent random controls does not imply reliable rejection of fitting errors.
