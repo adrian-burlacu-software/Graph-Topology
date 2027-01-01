@@ -33,7 +33,7 @@ def anchors(obs):
 
 
 def recover(x,y):
-    cues,idx = np.unique(x[:,1:,3:].reshape(-1,9),axis=0,return_inverse=True)
+    cues,idx = np.unique(x[:,1:,3:].reshape(-1,x.shape[-1]-3),axis=0,return_inverse=True)
     first,second = idx.reshape(-1,2).T
     start = x[:,0,:3].astype(int)@CODE
     end = y.astype(int)@CODE
@@ -59,4 +59,5 @@ def recover(x,y):
     if len(solutions)!=1:
         raise ValueError('Ambiguous or inconsistent labeling')
     return cues,solutions[0]
+
 

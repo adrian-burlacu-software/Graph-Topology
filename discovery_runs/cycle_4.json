@@ -1,0 +1,1796 @@
+[
+  {
+    "seed": 18001,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      20,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18001,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      20,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18001,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      20,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18002,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      16,
+      19,
+      17,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18002,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      16,
+      19,
+      17,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18002,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      16,
+      19,
+      17,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18003,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      19,
+      16,
+      17,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18003,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      19,
+      16,
+      17,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18003,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      19,
+      16,
+      17,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18004,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      18,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18004,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      18,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18004,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      18,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18005,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18005,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18005,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18006,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      18,
+      16,
+      17,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18006,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      18,
+      16,
+      17,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18006,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      18,
+      16,
+      17,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18007,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      18,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18007,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      18,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18007,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      18,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18008,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      18,
+      16,
+      18,
+      16,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18008,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      18,
+      16,
+      18,
+      16,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18008,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      18,
+      16,
+      18,
+      16,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18009,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      19,
+      16,
+      16,
+      16,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18009,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      19,
+      16,
+      16,
+      16,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18009,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      19,
+      16,
+      16,
+      16,
+      19
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18010,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18010,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18010,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18011,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18011,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18011,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      18,
+      18,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18012,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18012,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18012,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      20,
+      16,
+      16,
+      16,
+      20,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18013,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18013,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18013,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18014,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18014,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18014,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18015,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      16,
+      17,
+      19,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18015,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      16,
+      17,
+      19,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18015,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      16,
+      17,
+      19,
+      19,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18016,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      16,
+      18,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18016,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      16,
+      18,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18016,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      16,
+      18,
+      18,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18017,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18017,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18017,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18018,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      16,
+      18,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18018,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      16,
+      18,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18018,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      16,
+      18,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18019,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18019,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18019,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      18,
+      17,
+      16,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18020,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      17,
+      18,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18020,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      17,
+      18,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18020,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      16,
+      16,
+      17,
+      18,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18021,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      18,
+      17,
+      17,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18021,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      18,
+      17,
+      17,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18021,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      18,
+      17,
+      17,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18022,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18022,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18022,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18023,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      18,
+      16,
+      17,
+      18,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18023,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      18,
+      16,
+      17,
+      18,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18023,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      18,
+      16,
+      17,
+      18,
+      17,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18024,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18024,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18024,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      18,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18025,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18025,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18025,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18026,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      18,
+      17,
+      17,
+      16,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18026,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      18,
+      17,
+      17,
+      16,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18026,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      18,
+      17,
+      18,
+      17,
+      17,
+      16,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18027,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      19,
+      19,
+      16,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18027,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      19,
+      19,
+      16,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18027,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      19,
+      19,
+      16,
+      17,
+      16,
+      16
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18028,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18028,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18028,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      18,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18029,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      17,
+      18,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18029,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      17,
+      18,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18029,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      17,
+      18,
+      17,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18030,
+    "n": 1152,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      18,
+      18,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18030,
+    "n": 2304,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      18,
+      18,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  },
+  {
+    "seed": 18030,
+    "n": 4608,
+    "shared": 4,
+    "support": [
+      17,
+      16,
+      16,
+      18,
+      18,
+      17,
+      18
+    ],
+    "coverage": 8,
+    "exact": 8,
+    "changed": 8,
+    "influence": 8,
+    "transitions": 64,
+    "pairs": 512
+  }
+]

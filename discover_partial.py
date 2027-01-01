@@ -4,7 +4,7 @@ from discover import CODE,LABELS
 
 
 def complete(x,y):
-    cues,idx = np.unique(x[:,1:,3:].reshape(-1,9),axis=0,return_inverse=True)
+    cues,idx = np.unique(x[:,1:,3:].reshape(-1,x.shape[-1]-3),axis=0,return_inverse=True)
     first,second = idx.reshape(-1,2).T
     start = x[:,0,:3].astype(int)@CODE
     end = y.astype(int)@CODE
@@ -42,4 +42,5 @@ def complete(x,y):
             if np.array_equal(maps[second,maps[first,start]],end):
                 answers[maps.tobytes()] = maps
     return cues,list(answers.values()),size
+
 
