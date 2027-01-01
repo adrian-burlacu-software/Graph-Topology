@@ -1,0 +1,75 @@
+{
+  "initial_errors": 0,
+  "one_step_errors": 3,
+  "reordered_errors": 6,
+  "first_case": {
+    "events": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        5
+      ]
+    ],
+    "before": [
+      2,
+      2,
+      2
+    ],
+    "predicted": [
+      1,
+      2,
+      2
+    ],
+    "expected": [
+      0,
+      2,
+      2
+    ],
+    "reencoded": [
+      1,
+      2,
+      2
+    ]
+  },
+  "64": {
+    "original": 31,
+    "2": {
+      "hits": 1530,
+      "rescued": 1506,
+      "lost": 7
+    },
+    "1": {
+      "hits": 1964,
+      "rescued": 1933,
+      "lost": 0
+    }
+  },
+  "128": {
+    "original": 24,
+    "2": {
+      "hits": 1168,
+      "rescued": 1157,
+      "lost": 13
+    },
+    "1": {
+      "hits": 1909,
+      "rescued": 1885,
+      "lost": 0
+    }
+  }
+}

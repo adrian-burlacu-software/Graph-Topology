@@ -1,0 +1,31 @@
+{
+  "initial_errors": 0,
+  "one_step_errors": 0,
+  "reordered_errors": 0,
+  "64": {
+    "original": 1892,
+    "2": {
+      "hits": 2048,
+      "rescued": 156,
+      "lost": 0
+    },
+    "1": {
+      "hits": 2048,
+      "rescued": 156,
+      "lost": 0
+    }
+  },
+  "128": {
+    "original": 1720,
+    "2": {
+      "hits": 2048,
+      "rescued": 328,
+      "lost": 0
+    },
+    "1": {
+      "hits": 2048,
+      "rescued": 328,
+      "lost": 0
+    }
+  }
+}
