@@ -47,3 +47,16 @@ Run `python routing_stress.py --score`. Use all six permutations of the operatio
 |1152|60|60|
 
 Minimum disagreement fits each first command by enumerating the six ordered pairs and all 16 binary functions and minimizing bit errors against final answers. It then uses the same symbol-role identification step. No returned model was wrong on this sweep, but abstentions are failures. Mean complete-data fitting times were 8.27 and 4.99 ms. Each trial changes alphabet and sampling, with only six distinct semantic splits. These are deterministic, noiseless observations.
+
+## Does marginalizing possible inputs help?
+
+Run `python routing_marginal.py --train`. Fresh seeds 911–915. Use the same learned linear cue gates. Evaluate each neural operation on all four binary input pairs, then combine outputs using independent Bernoulli probabilities for the read value and each possible destination bit. This retains destination alternatives through the nonlinear update and averages over possible source values via multilinear interpolation. The shared arm also mixes over operator outputs rather than input codes. This approximates the distribution because it drops correlations. All weights, observations and optimizer budgets are paired.
+
+| Variant | FF | HH | Worst HH | Hard HH | Batch ms |
+|---|---:|---:|---:|---:|---:|
+| Original expert |72.97|59.72|39.58|63.54|0.900|
+| Original shared |72.55|54.24|51.39|52.08|0.634|
+| Marginal expert |67.83|52.08|45.49|65.21|0.471|
+| Marginal shared |69.79|51.74|43.75|64.03|0.478|
+
+Retaining alternatives decreased average soft accuracy despite cheaper cached local evaluation. Hardening is an exploratory evaluation ablation. The original additive expert advantage over shared repeated in four of five pairs but with worse minima.
