@@ -117,3 +117,25 @@ On fresh seeds 22001–22005, familiar one-step matches out of 480 were as follo
 | Generated |480 → 480|480 → 480|480 → 480|
 
 Graph transfer passed all 1440 held histories for each assisted arm on original and generated data. Direct expert transfer got 530 and 322 respectively. On mixed data all commands are permutations, so uniform stochastic rows satisfy the auxiliary constraint too. On the first cohort the five assisted shared and five expert models all had mean maximum next-state probability 0.125 to three decimals. The competing solution is a real failure of this soft loss.
+
+## Deterministic consistency
+
+Run `python discover_discrete.py --train`. This replaces the soft associativity penalty with an allowed-output mask computed from the same raw two-step answers. In P(a) M(b,c) = M(a,b) P(c), consider an output j of M(b,c). If j has no preimage, the corresponding indicator on the right is zero. If it has just one preimage i, the right indicator equals the unknown left indicator for i. Close these equalities transitively. Two equivalent indicators for different outputs of the same deterministic row must both be zero. When only one output remains, force it and propagate its consequences. This is a general determinism constraint and requires no knowledge of memory effects. Add negative log mass on the allowed set to the original loss, same training draws, architecture and optimizer steps.
+
+Across the original, mixed and generated suites with both cohorts (30 worlds), every one of 2,880 familiar entries reduced to one allowed choice before training. This means the logic procedure has already identified the familiar maps. The neural models are being trained with derived supervision. Graph transfer receives their actual predicted maps only.
+
+| Arm | Correct familiar entries | Direct held histories | Graph held histories | Mean fit seconds |
+|---|---:|---:|---:|---:|
+| Lookup |2880/2880|–|8640/8640|0.38|
+| Shared |2880/2880|2517/8640|8640/8640|0.54|
+| Experts |2850/2880|2073/8640|7360/8640|0.51|
+
+Fit times include constraint extraction, exclude post-fit graph matching. The shared and lookup models transferred all 180 held maps. Experts transferred 156 and abstained on 24. Tests include 50 unrelated random map systems where elimination must preserve the correct answer, and a repeated command whose square is identity, where both identity and swap must remain possible.
+
+## Conclusion
+
+The experiments establish behavioral discovery for these deterministic worlds. Neither the solver nor the neural arms receive known read/write rules, operator types, cue roles or intermediate answers. A discrete algorithm inferred command maps and reusable relabelings even on opaque atomic states. Neural networks alone remained unreliable on held compositions. The shared network with derived supervision and graph transfer matched the direct solver. The extra expert machinery gave no demonstrated benefit.
+
+The method assumes finite observed state IDs, stationary deterministic commands and sufficient observations. Transfer requires repeated structure under joint relabelings of symbols and states. Two worlds can agree on all familiar commands and differ on an unseen one, so no finite familiar-only audit can rule out a hidden exception. Unrelated commands usually trigger abstention here. The full-grid solver is sensitive to missing rows and noise, and the graph matcher can miss valid symmetries. Timing comparisons are descriptive local measurements.
+
+Run `python -m unittest -q` for the regression suite. The commands in each section run in order from the repository root. Saved JSON is reused. For a full rerun use a clean copy without discovery_runs, discovery_neural, discovery_assoc and discovery_discrete, preserving the original evidence. Checkpoints remain local.

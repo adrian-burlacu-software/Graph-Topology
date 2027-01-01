@@ -83,3 +83,28 @@ class DiscoveryTests(unittest.TestCase):
             self.assertFalse(torch.allclose(q.reshape(-1,8)@suffix,
                                              q[:,target].permute(1,3,2,0,4).reshape(96,-1)))
 
+
+    def test_logical_elimination_and_ambiguity(self):
+        from discover_constraints import constrain
+        for kind in ('original','mixed','generated','random'):
+            x,y,_ = scrambled(21001,kind)
+            _,f,_ = complete(x,y)
+            truth = f[0]
+            table = truth[:,truth].transpose(1,0,2)
+            allowed = constrain(table)
+            self.assertTrue(np.all(allowed.sum(-1)==1))
+            np.testing.assert_array_equal(allowed.argmax(-1),truth)
+        # One repeated command observed to square to identity does not
+        # distinguish identity from a swap. Neither may be eliminated.
+        ambiguous = np.arange(2).reshape(1,1,2)
+        self.assertTrue(constrain(ambiguous).all())
+
+    def test_constraints_preserve_arbitrary_ground_truth(self):
+        from discover_constraints import constrain
+        rng = np.random.default_rng(411)
+        for _ in range(50):
+            maps = rng.integers(5,size=(4,5))
+            table = maps[:,maps].transpose(1,0,2)
+            allowed = constrain(table)
+            self.assertTrue(np.take_along_axis(allowed,maps[...,None],axis=-1).all())
+
