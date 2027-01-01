@@ -1,0 +1,722 @@
+[
+  {
+    "seed": 19001,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19002,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19003,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19004,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19005,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19006,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19007,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19008,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19009,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19010,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19011,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19012,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19013,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19014,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19015,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19016,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19017,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19018,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19019,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19020,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19021,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19022,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19023,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19024,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19025,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19026,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19027,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19028,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19029,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  },
+  {
+    "seed": 19030,
+    "shared": 4,
+    "global": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    },
+    "local": {
+      "coverage": 8,
+      "exact": 8,
+      "changed": 8,
+      "influence": 8,
+      "transitions": 64,
+      "pairs": 512,
+      "shared_covered": 8,
+      "independent_covered": 0
+    }
+  }
+]
