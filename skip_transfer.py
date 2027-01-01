@@ -25,7 +25,7 @@ def signals(e, device):
                       (logits-again).flatten(1).norm(dim=1,keepdim=True)],1).cpu()
 
 
-def decisions(x, unsafe, target):
+def scores(x, unsafe, target):
     # Set each cutoff to reject all unsafe training cases. Ties refresh.
     mean, std = x.mean(0), x.std(0).clamp_min(1e-6)
     train = (x-mean)/std
@@ -41,9 +41,13 @@ def decisions(x, unsafe, target):
         loss.backward()
         opt.step()
     with torch.no_grad():
-        return dict(distance=target[:,0]<x[unsafe,0].min(),
-                    confidence=target[:,2]>x[unsafe,2].max(),
-                    learned=net(test).flatten()<net(train[unsafe]).min())
+        return dict(distance=(target[:,0],x[unsafe,0].min()),
+                    confidence=(-target[:,2],-x[unsafe,2].max()),
+                    learned=(net(test).flatten(),net(train[unsafe]).min()))
+
+
+def decisions(x, unsafe, target):
+    return {k: v < threshold for k,(v,threshold) in scores(x,unsafe,target).items()}
 
 
 def score():
@@ -86,4 +90,5 @@ if __name__=='__main__':
         for k in ('accepted','unsafe','changed','correct','skips'):
             values = [r[name][k] for r in rows]
             print(k,values,sum(values))
+
 

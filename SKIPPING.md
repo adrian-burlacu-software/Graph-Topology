@@ -69,3 +69,17 @@ Run `python skip_transfer.py --score`. For each target train on the other seven 
 | Learned risk |35.84|65|447|94.659|
 
 Distance improved the mean while violating prediction parity on 603. Learned risk changed 3/334/110 histories for 602/603/703. None met the safety criterion. Next compare ranking verification candidates under a fixed offline budget, defaulting to refresh for untested inputs.
+
+## Quarter-budget candidate selection
+
+Run `python skip_budget.py --score`. Replay the saved safety oracle, charging each method 288 target decisions × 18 continuations per checkpoint. Only chosen labels are consulted, with all other decisions defaulting to refresh. This is a simulated verification budget, excluding offline scoring and training on other models. The same 2,048 new histories (seed 992751) per checkpoint gave 15,636/16,384 exact matches to task labels, worst 1,422/2,048. Every method exactly reproduced always-refresh predictions.
+
+| Selection | Safe out of 2,304 | Refreshes skipped % |
+|---|---:|---:|
+| Random |2237|19.166|
+| Small memory change |2281|19.234|
+| Low learned risk |2280|17.751|
+| Even to odd, random tie break |2229|24.198|
+| Even to odd, learned tie break |2229|24.190|
+
+Parity counts the set bits across the three predicted values. Prefer operations going from even to odd predicted parity, using one offline model update to predict the endpoint. These transitions cannot occur consecutively along the always-refreshed trajectory. This avoids spending the budget on adjacent opportunities where the mandatory refresh would block a skip. The ranking needs no correct states. At runtime the gate is still a lookup. High classifier acceptance alone did poorly at predicting how often a skip can actually be used.
