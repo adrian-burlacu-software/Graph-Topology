@@ -17,3 +17,12 @@ python -m unittest -q
 python linked_run.py
 ```
 
+
+## Paired diagnostic
+
+Run `python linked_eval.py --score` to score checkpoints or `python linked_eval.py` to read the saved summaries. For every held-out history locate its exact sibling with B's initial low bit toggled. Exactly 2,304 unordered pairs exist. Both answers for C must be right (paired_C), or both complete sets of three answers must be right (paired_all). Each pair appears twice in the average, with equal weight. On these pairs A and C must both change, along with B itself. Flipping only the high bit of B instead should preserve both A and C. control_C measures prediction agreement, independent of correctness.
+
+When B is odd the first operation changes the bit tested by the second. Using stale A will always give the wrong C on this active half. An otherwise perfect stale-A solver gets 50% complete, 83.33% per query and 0% paired_C. This is a more useful reference than random guessing. Correct outputs alone cannot prove a particular internal algorithm.
+
+The flow subset of familiar pairs contains (4,4) and (5,5), which also propagate one bit through both links. For longer tests sample 4,096 independent programs per depth with all three actions equally likely. The graph still follows the same three-address cycle.
+

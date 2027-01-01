@@ -32,6 +32,18 @@ class LinkedTests(unittest.TestCase):
             self.assertTrue((x[:,3,1]==x[:,4,0]).all())
             self.assertEqual(list(map(replay,x)),y.tolist())
 
+    def test_matched(self):
+        from linked_eval import matched, diagnostic
+        x,y = exhaustive(HIDDEN)
+        flip,control,active = matched(x)
+        rows = torch.arange(len(x))
+        self.assertTrue((y[flip]!=y).all())
+        self.assertTrue(((y[control]!=y).sum(1)==1).all())
+        self.assertTrue((y[rows,x[:,4,1]]==y[control,x[:,4,1]]).all())
+        self.assertTrue((flip[flip]==rows).all())
+        self.assertEqual(active.sum().item(),len(x)//2)
+        self.assertTrue(all(v==1. for v in diagnostic(x,y,y).values()))
+
     def test_training(self):
         rng = np.random.default_rng(42)
         for i in (0,501,1001,1503,2004,3999):
@@ -49,4 +61,5 @@ class LinkedTests(unittest.TestCase):
         self.assertEqual(replay(row),[1,3,3])
         row[0,2] = 0
         self.assertEqual(replay(row),[0,2,1])
+
 
