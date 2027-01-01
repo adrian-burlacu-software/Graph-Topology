@@ -5,3 +5,20 @@ Protocol fixed before fitting. Three binary registers are initialized explicitly
 Withhold all commands satisfying operation = (source + destination) mod 3. Exclude self edges. All directed edges and all individual symbols occur in training. Each withheld command has a familiar edge and operation in an unseen combination. Test exhaustively on both commands withheld (primary), either one withheld, and both familiar. Shared seeds 901–905, 1,200 batches of 128 sampled with replacement from the 1,152 familiar histories. Matched AdamW schedule and checkpoint at the final step. No validation selection.
 
 Compare a standard Transformer encoder, a GRU, a structured shared update and a structured soft mixture of three experts. Both structured models learn three categorical distributions from the entire command, read two slots and mix one predicted bit into memory using destination weights. A supplied-routing control uses the true distributions but learns the update. Compare a nonlinear command encoder against additive cue scores to separate factorization from expert selection. Measure whole-state accuracy, worst seed, parameter count, training and inference time, learned route agreement, expert assignment up to permutation, and causal changes under gate interventions. Structured slot initialization, routing interface and persistence are architectural priors. A supplied route is a reference, not a guaranteed optimization ceiling.
+
+## First results
+
+Run `python routing.py --train` and `python routing_eval.py --score`. Read cached JSON with `python routing_eval.py`. CPU single thread, AdamW 0.006 for 1,000 updates then 0.001 for 200. Train on binary cross entropy. F means familiar and H withheld. Exact scores require all three bits. Each seed has 1,152 FF, 576 FH, 576 HF and 288 HH histories. Median inference ms is for the full HH batch over 21 repeats per model, excluding data generation. Training seconds are means. Experts evaluate all three branches.
+
+| Arm | Params | FF | FH | HF | HH | Worst HH | Train s | Batch ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Transformer |2799|98.49|49.27|51.63|33.89|30.56|5.64|1.670|
+| GRU |2811|100|43.99|45.69|33.54|29.86|1.91|0.309|
+| Shared routed |2779|72.38|63.65|59.10|52.29|51.04|2.17|0.678|
+| Routed experts |2685|68.70|65.38|60.69|58.47|39.93|3.29|0.947|
+| Nonlinear router experts |2700|70.31|54.86|57.53|45.42|36.11|2.89|0.907|
+| Supplied routes |2595|100|100|100|100|100|2.26|0.785|
+
+Copying the initial bits scores 38.89% HH. The additive expert mixture won four of five paired comparisons against structured shared, but the worst run barely beat copying. Across 30 held commands the learned experts recovered 28 sources, 30 destinations and 21 operator codes after fitting a permutation on familiar commands only. Joint agreement was 21/30, versus 16/30 shared and 18/30 nonlinear. Uniform operator weights reduced expert HH to 45.07%, swapping read/write to 24.44%, and hardening all gates gave 62.22%. Operator codes in shared are latent features and need not be discrete. Ordinary models fit familiar histories better. None of these learned routers reliably solves the task.
+
+Next test whether aggregating the same familiar final answers by observed prefix can recover control. The assumption is that most continuations preserve any given bit. No extra labels or held commands enter this procedure.
