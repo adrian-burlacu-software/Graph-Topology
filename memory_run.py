@@ -10,7 +10,7 @@ from models import build
 
 
 def model_for(name):
-    if name in ('signed','gru','transformer'):
+    if name in ('signed','gru','transformer','two'):
         return build(name)
     raise ValueError(name)
 
@@ -66,6 +66,7 @@ if __name__=='__main__':
     for seed in args.seeds:
         for name in args.models:
             train(name,seed,args.root,args.steps,args.lr)
+
 
 
 

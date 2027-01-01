@@ -37,7 +37,7 @@ class ReuseTests(unittest.TestCase):
 
     def test_no_inference_labels(self):
         x,y = batch(np.random.default_rng(42),32,2004)
-        for name in ['signed','gru']:
+        for name in ['signed','gru','two']:
             model = build(name)
             z,target,loss = objective(model,x,y,'aligned')
             torch.testing.assert_close(model(x),z)
@@ -49,5 +49,6 @@ class ReuseTests(unittest.TestCase):
         h = torch.tensor([[0.],[2.],[10.],[10.]])
         self.assertAlmostEqual(variance(h,torch.tensor([0,0,1,1])).item(),.5)
         self.assertEqual(variance(h,torch.tensor([0,1,2,2])).item(),0.)
+
 
 

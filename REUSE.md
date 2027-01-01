@@ -41,3 +41,23 @@ python reuse_eval.py --roots writes --score
 python reuse_eval.py --roots links writes aligned
 ```
 
+
+## First result and exploratory architecture change
+
+The original signed model's strict five-path score fell from 24.89% to 13.87% under the new loss. GRU improved from 26.42% to 35.56%. The change is not a general improvement. For signed tanh, less variation was the objective during training but the fraction of variation attributable to path on held-out examples actually rose from 24.84% to 28.14%.
+
+A linear transformation followed by a single tanh may have trouble representing conditional flips consistently across many inputs. Test a second transformation within each update. This is a follow-up motivated by the first result. Keep the 12-coordinate recurrent state, generate a 12×24 matrix and a 24-vector from each event, then apply
+
+    u = tanh(h A(event) + b(event))
+    next = tanh(h + u W + c)
+
+The projection W and bias c are shared across events. Reduce the event-network width from 56 to 28 to keep the total at 9,832 trainable parameters versus 9,796 originally. There are several simultaneous changes, so a performance difference cannot be attributed solely to the extra nonlinearity. Compare plain answer training and alignment, using the same seeds and optimizer.
+
+```powershell
+python reuse.py --mode plain --models two
+python reuse.py --mode aligned --models two
+python linked_eval.py --root plain --score
+python linked_eval.py --root aligned --score
+python reuse_eval.py --roots plain aligned --score
+```
+

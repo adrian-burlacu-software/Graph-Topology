@@ -83,7 +83,7 @@ def evaluate(root):
                  arbitrary=paths(seed=823712,random_edges=True))
     for file in sorted(root.glob('*/model.pt')):
         name = file.parent.name.split('-')[0]
-        if name not in ('signed','gru'):
+        if name not in ('signed','gru','two'):
             continue
         model = build(name)
         model.load_state_dict(torch.load(file,map_location='cpu',weights_only=True))
@@ -94,7 +94,7 @@ def evaluate(root):
 
 
 def report(roots):
-    for name in ['signed','gru']:
+    for name in ['signed','gru','two']:
         for root in roots:
             scores = [json.loads(p.read_text()) for p in sorted(root.glob(name+'-*/reuse.json'))]
             if not scores:
@@ -117,4 +117,5 @@ if __name__=='__main__':
         for folder in args.roots:
             evaluate(folder)
     report(args.roots)
+
 

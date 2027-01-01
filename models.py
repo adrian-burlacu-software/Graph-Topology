@@ -103,7 +103,33 @@ class Adaptive(Inputs):
         return self.out(self.trajectory(x)[:,-1])
 
 
+class TwoStage(Inputs):
+    """Expand to 24 event-conditioned features before writing 12 coordinates."""
+    def __init__(self):
+        super().__init__()
+        self.rules = nn.Sequential(nn.Linear(14,28), nn.GELU(), nn.Linear(28,312))
+        self.mix = nn.Linear(24,12)
+        self.start = nn.Parameter(torch.zeros(12))
+        self.out = nn.Linear(12,4)
+
+    def trajectory(self,x):
+        z = self.rules(self.features(x))
+        matrices = z[...,:288].unflatten(-1,(12,24))
+        h = self.start.expand(x.size(0),-1)
+        history = []
+        for matrix,b in zip(matrices.unbind(1), z[...,288:].unbind(1)):
+            features = ((h[:,None] @ matrix).squeeze(1)+b).tanh()
+            h = (h + self.mix(features)).tanh()
+            history.append(h)
+        return torch.stack(history,1)
+
+    def forward(self,x):
+        return self.out(self.trajectory(x)[:,-1])
+
+
 def build(name):
+    if name == 'two':
+        return TwoStage()
     if name in ('norm','signed','sharpen'):
         return Adaptive(name)
     if name == 'gru':
@@ -113,6 +139,7 @@ def build(name):
     if name == 'transformer':
         return Transformer()
     return Transition(name == 'overwrite')
+
 
 
 

@@ -45,10 +45,11 @@ def objective(model,x,labels,mode):
 if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--mode',choices=['aligned','writes','plain'],default='aligned')
-    p.add_argument('--models',nargs='+',choices=['signed','gru'],default=['signed','gru'])
+    p.add_argument('--models',nargs='+',choices=['signed','gru','two'],default=['signed','gru'])
     p.add_argument('--seeds',type=int,nargs='+',default=[301,302,303])
     args = p.parse_args()
     for seed in args.seeds:
         for name in args.models:
             train(name,seed,args.mode,4000,.006,batch,objective,args.mode)
+
 
