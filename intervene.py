@@ -1,4 +1,4 @@
-"""Path-specific inference interventions on the learned normalization model."""
+"""Path-specific inference interventions on learned signed models."""
 import json
 from pathlib import Path
 import torch
@@ -38,7 +38,7 @@ def intervene(model,x,mask,part):
 
 @torch.no_grad()
 def probe(path):
-    model = build('norm')
+    model = build(path.name.split('-')[0])
     model.load_state_dict(torch.load(path/'model.pt', map_location='cpu',weights_only=True))
     model.eval()
     x,y,*_ = cases(4,True,4096,offset=200000)
@@ -63,8 +63,11 @@ def probe(path):
 
 if __name__ == '__main__':
     torch.set_num_threads(2)
-    for p in sorted(Path('confirm').glob('norm-*/model.pt')):
+    import sys
+    root = Path(sys.argv[1] if len(sys.argv)>1 else 'confirm')
+    for p in sorted([*root.glob('norm-*/model.pt'), *root.glob('signed-*/model.pt')]):
         probe(p.parent)
+
 
 
 

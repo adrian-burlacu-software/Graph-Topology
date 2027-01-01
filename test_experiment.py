@@ -60,6 +60,12 @@ class Tests(unittest.TestCase):
         torch.testing.assert_close(intervene(model,x,mask,slice(None)),model(other))
         torch.testing.assert_close(model(x),original)
 
+    def test_long_streams(self):
+        from distance import streams
+        for mode in (False,True):
+            x,y = streams(32,mode)
+            self.assertEqual(list(map(replay,x[:128])),y[:128].tolist())
+
     def test_gradients(self):
         x,y,_ = batch(np.random.default_rng(42),32,3)
         for name in ['norm','signed','sharpen','transformer','transition','overwrite','gated','gru']:
@@ -72,6 +78,7 @@ class Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 
 

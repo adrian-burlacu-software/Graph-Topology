@@ -85,3 +85,19 @@ The normalized model used 9,796 parameters and 25.29 MiB peak allocated CUDA mem
 
 Running `python stress.py --root pilot` after discovering the long-chain failure gave 99.83%, 100% and 100% at depth 32 for signed tanh. This motivated a separate ten-seed follow-up. Keep the original result visible and use additional independent sequences for long-chain comparisons.
 
+
+## 6. Signed tanh replication protocol
+
+Retain the same ten training seeds and compare the final checkpoint with the two saved models. Use the same main cases for direct reference. For independent evaluation, distance.py generates 4,096 new cases per condition (four distractors, 4–128 operations). One set has exactly one withheld pair. Another draws operations independently so withheld pairs can recur many times. Depth 128 is 32 times the maximum training depth. Hyperparameters remain unchanged.
+
+```powershell
+python train.py --root longrun --models signed --seeds 101 102 103 104 105 106 107 108 109 110
+python evaluate.py --root longrun --offset 200000
+python stress.py --root longrun
+python intervene.py longrun
+python report.py longrun
+python distance.py --score
+```
+
+On a fresh checkout, use `python distance.py` without the flag to summarize saved scores. Scoring requires all 30 local checkpoints.
+
