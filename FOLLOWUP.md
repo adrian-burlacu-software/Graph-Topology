@@ -55,3 +55,10 @@ python stress.py --root confirm
 python report.py confirm
 ```
 
+
+## 4. Checking what the matrices control
+
+Run `python intervene.py` and then `python compare.py`. The latter reads only JSON and also works on a fresh checkout. Use the same confirmation cases on CPU for interventions. Set the generated A to zero on every event, leaving the residual path, bias and normalization intact. In a separate test, swap just A or just b for the corresponding output under a different opcode (toggle its lowest bit). Do this separately for the correction, all queried operations, or all distractors. Keep the rest of the computation unchanged.
+
+After observing the early probes, add an exploratory comparison to the exact answer for the edited sequence. This distinguishes predictable execution of the alternative operation from a generic loss of accuracy. Labels are computed only after selecting the edits and are never given to the model. An inference intervention measures reliance in fitted models, not whether another model could learn without that component.
+

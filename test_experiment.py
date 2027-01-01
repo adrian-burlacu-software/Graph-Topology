@@ -49,13 +49,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(list(map(replay,x)),y.tolist())
 
     def test_intervention(self):
-        from intervene import intervene
+        from intervene import intervene, replay_edited
         model = build('norm')
         x = cases(4,True,32)[0]
         mask = x[:,:,0]==x[:,:,1]
         original = model(x)
         other = x.clone()
         other[:,:,2][mask] ^= 1
+        self.assertEqual(list(map(replay,other)),replay_edited(x,mask).tolist())
         torch.testing.assert_close(intervene(model,x,mask,slice(None)),model(other))
         torch.testing.assert_close(model(x),original)
 
@@ -71,6 +72,7 @@ class Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 
 

@@ -1,6 +1,10 @@
 # Can learned state transitions replace attention?
 
-**The GRU was the strongest model.** The learned stochastic transition model solved the held-out task in one run but failed to reproduce that result in the other two. Its average advantage over the transformer is exploratory. The results do not establish superiority or novelty.
+See [the follow-up](FOLLOWUP.md) for the signed transition model and paired GRU comparison.
+
+## Original baseline
+
+**The GRU was the strongest original model.** The learned stochastic transition model solved the held-out task in one run but failed to reproduce that result in the other two. Its average advantage over the transformer is exploratory. The results do not establish superiority or novelty.
 
 Each model tracks a corrected two-bit register through unrelated events and conditional bit operations. The central test introduces an ordered pair of operations excluded from training. See DESIGN.md for the literature review, generator, model equations, operation counts and limitations.
 
@@ -31,16 +35,16 @@ Tested with Python 3.14, NumPy 2.5.2 and PyTorch 2.11.0+cu128 on an RTX 4060 Lap
 ```powershell
 python -m unittest -v
 python report.py
-python diagnose.py
 python train.py --root repeat
 python train.py --root repeat --models gated gru
 python evaluate.py --root repeat
 python report.py repeat
 ```
 
-The original runs used the default root runs for both training commands and evaluation. Each subdirectory contains model.pt, config.json, curve.csv and eval.json. Re-evaluating the original checkpoints with python evaluate.py replaces their metrics including timings. The diagnostic reads the original checkpoints. The report includes all depths, variability, training accuracy over the last 100 batches, clipping frequency, elapsed training seconds, peak allocated CUDA MiB and milliseconds per 256 examples (100 synchronized-batch timing loop iterations after 10 warmups, synchronization at loop boundaries). Timing is indicative and fluctuates with laptop load.
+The original runs used the default root runs for both training commands and evaluation. Git includes the config and evaluation JSON files. Training also writes model.pt and curve.csv locally. To rerun diagnose.py or trace_state.py on a fresh checkout, train with the default runs directory first or use python trace_state.py repeat for the alternate directory. Re-evaluating the original checkpoints with python evaluate.py replaces their metrics including timings. The diagnostic reads the original checkpoints. The report includes all depths, variability, training accuracy over the last 100 batches, clipping frequency, elapsed training seconds, peak allocated CUDA MiB and milliseconds per 256 examples (100 synchronized-batch timing loop iterations after 10 warmups, synchronization at loop boundaries). Timing is indicative and fluctuates with laptop load.
 
 All models received 3,000 AdamW updates of 256 examples, learning rate 0.003, default weight decay 0.01, gradient clipping at 1 and no dropout. The maximum training depth increases by one every 375 steps until four, cycling through available depths. The generator is independently seeded to replay identical batches. Final checkpoints only. Parameter counts range from 9,112 to 10,204. Equal update budgets do not imply equal compute.
 
 **Next experiment.** Repeat with ten fresh paired seeds and a validation-only learning rate sweep of identical size per model. Keep the GRU as the benchmark. Measure accuracy by depth and decoded state after each event to locate the first failing transition. Then vary overwrite positions and delay the query to test whether the same mechanism can manage several facts.
+
 

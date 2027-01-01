@@ -4,6 +4,18 @@ from pathlib import Path
 import torch
 from evaluate import cases
 from models import build
+from task import TABLE
+
+
+def replay_edited(x,mask):
+    tokens = x.clone()
+    tokens[:,:,2][mask] ^= 1
+    relevant = tokens[:,:,0]==tokens[:,:,1]
+    ops = tokens[:,:,2][relevant].reshape(len(x),6)
+    target = ops[:,1]-4
+    for op in ops[:,2:].T:
+        target = torch.as_tensor(TABLE)[op,target]
+    return target
 
 
 def intervene(model,x,mask,part):
@@ -40,9 +52,12 @@ def probe(path):
     finally:
         handle.remove()
     for key, mask in masks.items():
+        edited_target = replay_edited(x,mask)
         for label, part in [('matrix',slice(0,144)), ('bias',slice(144,None))]:
             pred = intervene(model,x,mask,part).argmax(1)
             result[key+'_'+label] = (pred==y).float().mean().item()
+            if label == 'matrix':
+                result[key+'_edited'] = (pred==edited_target).float().mean().item()
     (path/'intervention.json').write_text(json.dumps(result,indent=2))
 
 
@@ -50,5 +65,6 @@ if __name__ == '__main__':
     torch.set_num_threads(2)
     for p in sorted(Path('confirm').glob('norm-*/model.pt')):
         probe(p.parent)
+
 
 
