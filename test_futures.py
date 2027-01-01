@@ -23,6 +23,29 @@ class FutureTests(unittest.TestCase):
                 v.backward()
                 self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
 
+    def test_grouping(self):
+        from futures import signatures,pair_variance
+        from reuse import variance
+        answers = torch.zeros(8,9,dtype=torch.long)
+        answers[:,3] = torch.arange(8)%4
+        answers[:,4] = torch.arange(8)//4
+        self.assertEqual(len(signatures(answers,'select').unique()),8)
+        answers[:,4] = 0
+        answers[:,8] = torch.arange(8)//4
+        self.assertEqual(len(signatures(answers,'nine').unique()),8)
+        ids = torch.tensor([2,4,4,0,2,1,1,6])
+        h = torch.randn(8,12,requires_grad=True)
+        for loss in [variance, pair_variance]:
+            h.grad = None
+            val = loss(h,ids)
+            val.backward()
+            if loss==variance:
+                ref = val.detach()
+                grad = h.grad.clone()
+            else:
+                torch.testing.assert_close(val,ref)
+                torch.testing.assert_close(h.grad,grad)
+
     def test_questions(self):
         model = build('two')
         for i in [1000,2003,2064,3999]:
@@ -39,4 +62,5 @@ class FutureTests(unittest.TestCase):
                     for row in full:
                         ops = row[3:-1,2].tolist()
                         self.assertFalse(set(zip(ops,ops[1:])).intersection(HIDDEN))
+
 

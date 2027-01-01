@@ -17,3 +17,20 @@ python -m unittest -q
 python futures.py
 ```
 
+
+## Why three questions failed
+
+Check the questions against all 64 possible values of the registers after training. Of 3,000 question sets, 396 could distinguish only 16 states, 1,757 could distinguish 32, and just 847 distinguished all 64. Even perfect predictions often merge genuinely different memories.
+
+Two exploratory alternatives use the same nine hypothetical branches, split into three triples. The first triple is unchanged. **Nine** groups only if every prediction matches. **Select** chooses the triple with the fewest colliding pairs of histories in the current batch, breaking ties in draw order. Neither requests additional external labels. These add computation during training. Group means for nine answers use pairwise equality instead of allocating bins for every possible response. The updated inference procedure remains the original two-stage model.
+
+```powershell
+python futures.py --modes nine select
+python future_eval.py --score --modes plain self observed aligned nine select
+python future_audit.py --score
+```
+
+All scores use matched fresh samples from the same generator. The principal test uses 4,096 cases, each with a common state reached after zero to four operations. Every one of the three queries must be correct after every path and identical withheld suffix. The arbitrary test randomizes only the prefix edges. The longer random graph tests use 2,048 new cases per length and randomize all edges and actions. They measure complete recall of all three answers. The earlier linked test remains exhaustive.
+
+The audit checks actual groupings after training on 120 new batches of 256 histories and fresh questions. Precision is the fraction of grouped pairs with identical register values. Recall is the fraction of equal-value pairs grouped together. Only this diagnostic and the privileged reference use true state equality. Observed outcomes are simulated separately from the learner. The audit on all 64 states uses perfect answers for the selection rule, so it is an idealized diagnostic.
+

@@ -54,13 +54,38 @@ def observe(histories,probes):
     return torch.from_numpy(np.stack(answers,1))
 
 
+def bank(step):
+    return torch.cat([questions(step+offset) for offset in (0,10000,20000)])
+
+
+def signatures(answers,mode):
+    if mode=='nine':
+        # Pack nine base-four answers into one exact integer, without a
+        # lookup table for all possible signatures.
+        return (answers * (4**torch.arange(9,device=answers.device))).sum(1)
+    if mode=='select':
+        candidates = answers.reshape(-1,3,3)
+        codes = 16*candidates[:,:,0]+4*candidates[:,:,1]+candidates[:,:,2]
+        counts = (codes[:,:,None]==torch.arange(64,device=answers.device)).sum(0)
+        # Fewest pairs of histories assigned the same predicted signature.
+        chosen = counts.square().sum(1).argmin().view(1)
+        return codes.index_select(1,chosen).flatten()
+    return encode(answers)
+
+
+def pair_variance(h,ids):
+    same = (ids[:,None]==ids[None,:]).to(h.dtype)
+    center = (same @ h)/same.sum(1,keepdim=True)
+    return (h-center).square().mean()
+
+
 def runner(mode):
     context = {}
 
     def batch(rng,n,i):
         x,y = training_batch(rng,n,i)
         context['step'] = i
-        context['probes'] = questions(i)
+        context['probes'] = bank(i) if mode in ('nine','select') else questions(i)
         if i>=1000 and mode=='observed':
             ids = [encode(observe(history,context['probes'])) for history in (x[:,:3],x[:,:-1])]
             return x,torch.stack([y,*ids],1)
@@ -76,19 +101,20 @@ def runner(mode):
             if variant=='observed':
                 ids = torch.cat([y[:,1],y[:,2]])
             else:
-                ids = encode(predict(model,h,context['probes'].to(x.device)))
-            loss = loss + variance(h,ids)
+                ids = signatures(predict(model,h,context['probes'].to(x.device)),variant)
+            loss = loss + (pair_variance(h,ids) if variant=='nine' else variance(h,ids))
         return z,target,loss
     return batch,objective
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--modes',nargs='+',choices=['self','observed'],default=['self','observed'])
+    parser.add_argument('--modes',nargs='+',choices=['self','observed','nine','select'],default=['self','observed'])
     parser.add_argument('--seeds',type=int,nargs='+',default=[401,402,403])
     args = parser.parse_args()
     for mode in args.modes:
         for seed in args.seeds:
             batch,objective = runner(mode)
             train('two',seed,Path('futures')/mode,4000,.006,batch,objective,mode)
+
 
