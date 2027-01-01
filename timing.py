@@ -15,9 +15,9 @@ DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 
 class Engine:
-    def __init__(self,seed,device=DEVICE):
+    def __init__(self,seed,device=DEVICE,mode="learn3"):
         m = build('two')
-        m.load_state_dict(torch.load(f'futures/learn3/two-{seed}/model.pt',
+        m.load_state_dict(torch.load(f'futures/{mode}/two-{seed}/model.pt',
                                      map_location='cpu',weights_only=True))
         self.model = m.to(device).eval().requires_grad_(False)
         tokens = torch.cartesian_prod(torch.arange(3),torch.arange(3),torch.arange(8)).to(device)
@@ -113,4 +113,3 @@ if __name__=='__main__':
     torch.set_num_threads(2)
     for seed in SEEDS:
         fit(seed)
-
