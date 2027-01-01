@@ -61,3 +61,31 @@ python linked_eval.py --root aligned --score
 python reuse_eval.py --roots plain aligned --score
 ```
 
+
+## Development results
+
+Means across the matched training seeds 301–303. The five-path column includes the sample standard deviation in percentage points. Other columns show percent correct. The linked and sixteen-link tests use the earlier linked benchmark. Arbitrary requires all five paths correct after the graph constraint on the prefixes is removed.
+
+| Model | Training | Five paths | Arbitrary | Fixed length | Linked | 16 links |
+|---|---|---:|---:|---:|---:|---:|
+| Signed | Original | 24.89 ± 8.51 | 7.58 | 37.63 | 79.86 | 8.31 |
+| Signed | Writes | 19.04 ± 16.10 | 4.92 | 34.19 | 81.17 | 6.48 |
+| Signed | Aligned | 13.87 ± 8.59 | 8.28 | 27.82 | 75.38 | 4.56 |
+| GRU | Original | 26.42 ± 7.27 | 6.97 | 40.19 | 71.25 | 7.82 |
+| GRU | Writes | 27.46 ± 3.16 | 7.54 | 41.20 | 69.51 | 8.17 |
+| GRU | Aligned | 35.56 ± 0.81 | 13.11 | 46.61 | 75.04 | 9.26 |
+| Two-stage | Original loss | 55.16 ± 43.67 | 42.59 | 60.35 | 70.88 | 39.71 |
+| Two-stage | Aligned | 97.06 ± 5.09 | 92.55 | 97.88 | 99.80 | 94.07 |
+
+The two-stage model's five-path scores without alignment were 4.74%, 79.86% and 80.88%. With alignment they were 100%, 91.19% and 100%. The mean path fraction dropped from 18.14% to 1.03%. A large part of the mean accuracy gain came from the first seed. This motivated replication.
+
+The fixed-length check enumerates all 4,608 combinations of common state, role assignment, SET order and withheld suffix. Each case must be solved after all four distinct legal two-operation prefixes that can precede either suffix. Each sequence has four operations and SET order is held fixed across paths. This isolates effects of different histories within trained lengths.
+
+```powershell
+python equal_paths.py --score
+python reuse_report.py
+python reuse_repeat.py --train
+```
+
+Replication keeps the paired training seeds 401–403 separate from development. It uses new five-path samples, with the same exhaustive fixed-length and linked checks. Run `python reuse_repeat.py` without the training flag to view stored metrics.
+

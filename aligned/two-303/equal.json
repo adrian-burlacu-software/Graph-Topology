@@ -1,0 +1,14 @@
+{
+  "agreement": 1.0,
+  "unanimous_wrong": 0.0,
+  "mean_complete": 1.0,
+  "path_fraction": 0.00206647883169353,
+  "total_variance": 0.5124636292457581,
+  "by_depth": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "all_four": 1.0
+}
