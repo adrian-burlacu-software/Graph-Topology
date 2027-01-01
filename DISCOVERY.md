@@ -25,3 +25,16 @@ Run `python discover_transfer.py`. Group recovered maps if one becomes the other
 | Independent random |12|0/36|0/1728|190/1728|
 
 One alignment survived in each structured trial. Both the exact set of coordinates that ever change and the complete 3×3 input influence matrix matched on every held command. An input influences an output if flipping it changes the output for at least one initial state. The independent random trials produced no admissible rules and the learner abstained. Using separate lexicographic canonical orientations without aligning families also abstained on all trials. Nearest lookup votes over familiar maps tied in Hamming distance, breaking ties by smallest output index. Permutations within each world share much of their semantic structure.
+
+## Sparse evidence and previously unseen functions
+
+Run `python discover_stress.py`. Seeds 15001–15030 each receive new cue permutations, exclusion choices and nested random subsets of the familiar answers. In the generated worlds each of three operations is an unrestricted random mapping of eight binary states into eight outputs, sampled with replacement independently for each input. A common coordinate relabeling mechanism is retained. The learner has no access to the sampled tables. The sparse solver finds eight mutually distinguishable prefix rows and merges only unambiguous rows. It filters labelings using any available first-position and second-position evidence, fills missing entries from the other position, checks every observed pair and abstains on unresolved cases.
+
+| Familiar answers | Original | Mixed | Generated |
+|---|---:|---:|---:|
+|288|17/30|24/30|5/30|
+|384|29/30|29/30|20/30|
+|576|30/30|30/30|28/30|
+|768, 960 or 1152, each|30/30|30/30|28/30|
+
+Success requires all 288 held two-command histories exact. All failed trials abstained. No returned held map was wrong. Generated seeds 15005 and 15025 expose seven observable prefix classes even on the full grid. The eight-anchor algorithm cannot handle them. This is a solver limitation until identifiability is checked separately.
