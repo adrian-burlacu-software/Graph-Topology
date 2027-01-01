@@ -25,6 +25,22 @@ class ReuseTests(unittest.TestCase):
                     if not random:
                         self.assertTrue(torch.equal(row[3:-2,1],row[4:-1,0]))
 
+    def test_fixed_length(self):
+        from equal_paths import equal_paths
+        from linked import HIDDEN
+        histories,common,y = equal_paths()
+        self.assertEqual(len(histories),4)
+        self.assertEqual(len(y),4608)
+        for x in histories:
+            self.assertTrue(torch.equal(x[:,:3,1],histories[0][:,:3,1]))
+            self.assertTrue(torch.equal(x[:,5:],histories[0][:,5:]))
+            self.assertEqual(list(map(replay,x)),y.tolist())
+            prefix = torch.cat([x[:,:5],x[:,-1:]],1)
+            self.assertEqual(list(map(replay,prefix)),common.tolist())
+            for row in x:
+                ops = row[3:-1,2].tolist()
+                self.assertEqual([i for i,p in enumerate(zip(ops,ops[1:])) if p in HIDDEN],[2])
+
     def test_matched_training(self):
         for step in (0,501,1001,1503,3999):
             x,y = training_batch(np.random.default_rng(42),128,step)
@@ -49,6 +65,7 @@ class ReuseTests(unittest.TestCase):
         h = torch.tensor([[0.],[2.],[10.],[10.]])
         self.assertAlmostEqual(variance(h,torch.tensor([0,0,1,1])).item(),.5)
         self.assertEqual(variance(h,torch.tensor([0,1,2,2])).item(),0.)
+
 
 
 
