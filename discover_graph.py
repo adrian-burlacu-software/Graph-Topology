@@ -47,14 +47,14 @@ def pair_index(maps):
     return buckets
 
 
-def canonical(pair):
+def canonical(pair,anchor=None):
     # Refine each vertex by current color, colored successors and predecessors.
     n = pair.shape[1]
     incoming = [[[] for _ in range(n)] for _ in pair]
     for k,f in enumerate(pair):
         for s,t in enumerate(f):
             incoming[k][t].append(s)
-    colors = [0]*n
+    colors = [int(i==anchor) for i in range(n)]
     while True:
         keys = [(colors[s],colors[pair[0,s]],colors[pair[1,s]],
                  tuple(sorted(colors[t] for t in incoming[0][s])),
@@ -70,14 +70,20 @@ def canonical(pair):
         colors = new
 
 
-def candidates(maps):
+def candidates(maps,mark=False):
     found = set()
     for pairs in pair_index(maps).values():
         if len(pairs)<2:
             continue
         catalog = defaultdict(list)
         for i,j in pairs:
-            key,order = canonical(maps[[i,j]])
+            pair = maps[[i,j]]
+            key,order = canonical(pair)
+            if key is None and mark:
+                for anchor in range(pair.shape[1]):
+                    rooted_key,local = canonical(pair,anchor)
+                    if local is not None:
+                        catalog[rooted_key].append(local)
             if key is not None:
                 catalog[key].append(order)
         for orders in catalog.values():
@@ -88,12 +94,12 @@ def candidates(maps):
     return found
 
 
-def learn_graph(cues,maps):
+def learn_graph(cues,maps,mark=False):
     known = {tuple(f):j for j,f in enumerate(maps)}
     if len(known)!=len(maps):
         return []
     rules = []
-    for p in candidates(maps):
+    for p in candidates(maps,mark):
         perm = np.array(p)
         transformed = perm[maps[:,perm.argsort()]]
         targets = np.array([known.get(tuple(f),-1) for f in transformed])
@@ -111,4 +117,5 @@ def learn_graph(cues,maps):
         if np.array_equal(included[eligible],ok[eligible]):
             rules.append((int(ok.sum()),{tuple(c):f for c,f in zip(moved[eligible],transformed[eligible])}))
     return rules
+
 

@@ -72,3 +72,16 @@ Run `python discover_scale.py`. Group prefixes as before. Try each possible iden
 |128|73728|6.80|241.52|80/80|
 
 Ten worlds per size and condition (20001–20010). Timings are CPU fits on the fully shared condition, excluding generation. With three shared families the solver recovered 60/60 predictable maps and abstained on all 20 unrelated maps per size. Fully unrelated controls had no transfers. The full 128-state structured trials included 81,920 held histories. These settings use complete tables and random functions with distinctive graph structure. Replaying the original and mixed scrambled worlds revealed an important failure under greater symmetry, investigated next.
+
+## Symmetric graphs
+
+Run `python discover_mark.py`. Hold the familiar-map solver fixed to complete-grid identification and replay seeds 17001–17020. The unmarked graph comparison returned no maps on original and mixed worlds because pairs lacked unique vertex colors. Retry unresolved pairs by temporarily marking each vertex in turn and retaining only proposed relabelings validated by actual map agreement. This supplies no state labels.
+
+| World | Plain correct / 120 | Marked correct / 120 | Mean plain / marked ms |
+|---|---:|---:|---:|
+| Original |0|120|2.98 / 31.26|
+| Mixed |0|120|2.05 / 51.01|
+| Generated |120|120|4.47 / 5.20|
+| Independent |0|0|2.03 / 30.40|
+
+All failures abstained. Marking is a targeted fallback and can be costly. The large random-function results use unmarked matching.

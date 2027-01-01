@@ -1,0 +1,422 @@
+[
+  {
+    "seed": 17001,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.099299967288971
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 31.086800154298544
+    }
+  },
+  {
+    "seed": 17002,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9925000853836536
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 31.077200081199408
+    }
+  },
+  {
+    "seed": 17003,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.0221000779420137
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 31.243500066921115
+    }
+  },
+  {
+    "seed": 17004,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.0692999716848135
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.55840008892119
+    }
+  },
+  {
+    "seed": 17005,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9426000546664
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.821199994534254
+    }
+  },
+  {
+    "seed": 17006,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.007599851116538
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.72519996203482
+    }
+  },
+  {
+    "seed": 17007,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9992000199854374
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.885000014677644
+    }
+  },
+  {
+    "seed": 17008,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.016300033777952
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 41.704999981448054
+    }
+  },
+  {
+    "seed": 17009,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9108000453561544
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.73440003208816
+    }
+  },
+  {
+    "seed": 17010,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 3.0195999424904585
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.605999985709786
+    }
+  },
+  {
+    "seed": 17011,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.928800182417035
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.867999885231256
+    }
+  },
+  {
+    "seed": 17012,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9842001385986805
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.447599943727255
+    }
+  },
+  {
+    "seed": 17013,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9845000244677067
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.561799881979823
+    }
+  },
+  {
+    "seed": 17014,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.938699908554554
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.59100010432303
+    }
+  },
+  {
+    "seed": 17015,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.964199986308813
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.58340004645288
+    }
+  },
+  {
+    "seed": 17016,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9099001549184322
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.478099826723337
+    }
+  },
+  {
+    "seed": 17017,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9609999619424343
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.488000018522143
+    }
+  },
+  {
+    "seed": 17018,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.966499887406826
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.75639996677637
+    }
+  },
+  {
+    "seed": 17019,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9307000804692507
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.584000051021576
+    }
+  },
+  {
+    "seed": 17020,
+    "plain": {
+      "coverage": 0,
+      "exact": 0,
+      "changed": 0,
+      "influence": 0,
+      "transitions": 0,
+      "pairs": 0,
+      "ms": 2.9720000457018614
+    },
+    "marked": {
+      "coverage": 6,
+      "exact": 6,
+      "changed": 6,
+      "influence": 6,
+      "transitions": 48,
+      "pairs": 288,
+      "ms": 30.429199803620577
+    }
+  }
+]
