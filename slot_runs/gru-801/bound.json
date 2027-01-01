@@ -1,0 +1,21 @@
+{
+  "eps": 0.015120381116867063,
+  "rounded": 208142,
+  "total": 262144,
+  "correct": {
+    "gate": 256,
+    "always": 256,
+    "soft": 0,
+    "sharpen": 13,
+    "periodic": 8,
+    "shuffled": 5
+  },
+  "changed": {
+    "gate": 0,
+    "always": 0,
+    "soft": 256,
+    "sharpen": 243,
+    "periodic": 248,
+    "shuffled": 251
+  }
+}

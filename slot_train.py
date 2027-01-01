@@ -34,7 +34,7 @@ class Slots(nn.Module):
             hidden = self.net(h).view(-1,3,6)[torch.arange(len(k)),k]
             z = torch.bmm(hidden[:,None],self.w[k]).squeeze(1)+self.b[k]
         else:
-            op = F.one_hot(k,3).float()
+            op = F.one_hot(k,3).to(h)
             if self.kind=='gru':
                 z = self.net(op,h)
             else:
@@ -89,4 +89,5 @@ if __name__=='__main__':
     for seed in SEEDS:
         for kind in KINDS:
             train(kind,seed)
+
 
