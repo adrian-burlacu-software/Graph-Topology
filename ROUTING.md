@@ -60,3 +60,18 @@ Run `python routing_marginal.py --train`. Fresh seeds 911–915. Use the same le
 | Marginal shared |69.79|51.74|43.75|64.03|0.478|
 
 Retaining alternatives decreased average soft accuracy despite cheaper cached local evaluation. Hardening is an exploratory evaluation ablation. The original additive expert advantage over shared repeated in four of five pairs but with worse minima.
+
+## Same cells with an attention controller
+
+Run `python routing_attention.py --train` then `python routing_swap.py --score` after the marginal study. Replace only the additive controller with a two-head Transformer layer over the three active symbols, mean pooling and a linear readout. Seeds 911–915 retain paired cell initialization and training draws. Attention adds 663 parameters. The attention expert achieved 72.67% FF and 53.89% HH (worst 35.07%), training 5.26 s and batch 1.795 ms. Attention shared achieved 77.31% FF and 39.51% HH (worst 27.08%), training 4.50 s and batch 1.531 ms.
+
+Diagnostic only, after training, use simulator addresses, operator or both. Align latent operator indices on familiar commands by maximizing hard agreement with ties broken by soft agreement. Alternatively replace the cell by the true Boolean operations extended to independent bit probabilities. These swaps can create inputs outside the learned distribution. A hidden operator code need not correspond to a discrete instruction. Replacing both controller and cell passed all tests.
+
+| HH exact % | Raw | True addresses | True operator | Both controls | True cell | Raw four withheld |
+|---|---:|---:|---:|---:|---:|---:|
+| Additive expert |59.72|68.54|62.92|72.85|70.14|43.99|
+| Additive shared |54.24|72.36|52.64|65.49|60.42|39.11|
+| Attention expert |53.89|66.88|58.26|75.35|60.49|39.01|
+| Attention shared |39.51|54.44|54.93|82.64|40.83|27.51|
+
+Four withheld uses all 10,368 possible sequences. Fixing controls after joint training falls short of supplying controls throughout training. This suggests co-adaptation of the learned cell and controller. Replacing the whole control channel improves the attention shared arm the most.

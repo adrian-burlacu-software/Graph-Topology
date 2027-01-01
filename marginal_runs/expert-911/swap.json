@@ -1,0 +1,43 @@
+{
+  "permutation": [
+    0,
+    1,
+    2
+  ],
+  "F": {
+    "raw": 80,
+    "address": 80,
+    "operation": 80,
+    "control": 80,
+    "cell": 92,
+    "both": 96,
+    "n": 96
+  },
+  "H": {
+    "raw": 39,
+    "address": 40,
+    "operation": 39,
+    "control": 40,
+    "cell": 44,
+    "both": 48,
+    "n": 48
+  },
+  "HH": {
+    "raw": 193,
+    "address": 210,
+    "operation": 195,
+    "control": 210,
+    "cell": 225,
+    "both": 288,
+    "n": 288
+  },
+  "HHHH": {
+    "raw": 5206,
+    "address": 6116,
+    "operation": 5199,
+    "control": 6116,
+    "cell": 5988,
+    "both": 10368,
+    "n": 10368
+  }
+}
