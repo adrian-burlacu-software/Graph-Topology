@@ -103,3 +103,17 @@ Run `python discover_neural.py --train`. Seeds 21001–21005 per scrambled world
 |Generated|Experts|478|391|1280|
 
 Training averaged 0.30–0.48 seconds per checkpoint on one CPU thread. The symbolic solver is used as a scoring reference after predictions are complete. Direct generalization remains poor even when the familiar command maps are nearly perfect. Some wrong maps yield incorrect graph transfers, so abstention on independent random controls does not imply reliable rejection of fitting errors.
+
+## Associativity as an auxiliary loss
+
+Run `python discover_assoc.py --train`. With unknown one-step stochastic matrices P and observed two-step matrices M, train on the original loss plus four times the mean squared output-vector distance between P(a) M(b,c) and M(a,b) P(c). These are two ways to process the same three commands. No three-command labels enter training. All 800 optimization steps remain paired, but the constraint increases training to 1.26–1.54 seconds per fit.
+
+On fresh seeds 22001–22005, familiar one-step matches out of 480 were as follows.
+
+| World | Lookup plain → auxiliary | Shared plain → auxiliary | Expert plain → auxiliary |
+|---|---:|---:|---:|
+| Original |376 → 480|325 → 480|211 → 480|
+| Mixed |116 → 192|238 → 42|286 → 55|
+| Generated |480 → 480|480 → 480|480 → 480|
+
+Graph transfer passed all 1440 held histories for each assisted arm on original and generated data. Direct expert transfer got 530 and 322 respectively. On mixed data all commands are permutations, so uniform stochastic rows satisfy the auxiliary constraint too. On the first cohort the five assisted shared and five expert models all had mean maximum next-state probability 0.125 to three decimals. The competing solution is a real failure of this soft loss.

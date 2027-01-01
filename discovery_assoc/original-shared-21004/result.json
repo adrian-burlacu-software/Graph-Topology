@@ -1,0 +1,24 @@
+{
+  "seed": 21004,
+  "params": 952,
+  "seconds": 1.4318536999635398,
+  "ff": 1152,
+  "hard": 1152,
+  "direct": {
+    "coverage": 6,
+    "exact": 0,
+    "changed": 2,
+    "influence": 0,
+    "transitions": 24,
+    "pairs": 140
+  },
+  "graph": {
+    "coverage": 6,
+    "exact": 6,
+    "changed": 6,
+    "influence": 6,
+    "transitions": 48,
+    "pairs": 288
+  },
+  "known": 96
+}

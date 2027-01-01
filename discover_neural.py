@@ -38,8 +38,8 @@ class Neural(nn.Module):
         return logits.softmax(-1)
 
 
-def fit(seed,world,kind):
-    folder = ROOT/f'{world}-{kind}-{seed}'
+def fit(seed,world,kind,aux=False):
+    folder = (Path('discovery_assoc') if aux else ROOT)/f'{world}-{kind}-{seed}'
     folder.mkdir(exist_ok=True,parents=True)
     file = folder/'result.json'
     if file.exists():
@@ -53,11 +53,18 @@ def fit(seed,world,kind):
     c = torch.tensor(cues,dtype=torch.float32)
     model = Neural(kind)
     opt = torch.optim.AdamW(model.parameters(),lr=.04)
+    if aux:
+        suffix = F.one_hot(target,8).float().permute(2,0,1,3).reshape(8,-1)
     start = time.perf_counter()
     for _ in range(800):
         p = model(c)
         both = p[:,None]@p[None,:]
         loss = -both.gather(-1,target[...,None]).clamp_min(1e-12).log().mean()
+        if aux:
+            # Dimensions: first command, start, middle command, last command, output.
+            left = (p.reshape(-1,8)@suffix).view(12,8,12,12,8)
+            right = p[:,target].permute(1,3,2,0,4)
+            loss = loss + 4*(left-right).square().sum(-1).mean()
         opt.zero_grad()
         loss.backward()
         opt.step()
@@ -96,4 +103,5 @@ if __name__=='__main__':
                   [sum(r[key] for r in rows) for key in ('ff','hard','known')],
                   [sum(r.get(k,{}).get('pairs',0) for r in rows) for k in ('direct','graph')],
                   [r['known'] for r in rows],flush=True)
+
 
