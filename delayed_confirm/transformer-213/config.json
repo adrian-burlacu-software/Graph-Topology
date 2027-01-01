@@ -1,0 +1,15 @@
+{
+  "name": "transformer",
+  "seed": 213,
+  "steps": 3000,
+  "lr": 0.006,
+  "batch": 256,
+  "device": "cuda",
+  "params": 10204,
+  "seconds": 16.936807399848476,
+  "last100": 0.8954296708106995,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.2",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_bytes": 38511616
+}

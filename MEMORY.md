@@ -58,3 +58,40 @@ All three models selected 0.006. On the four-operation familiar validation split
 
 As an additional stress test, initialize all three addresses in a shuffled order and append 12 or 48 events with independent uniform addresses. Each event is a random operation, with either zero or 20% probability of replacing it by a random SET. SETs can now interrupt operations. Some registers may see no further updates. Each condition uses 4,096 fresh histories. The same models are evaluated without retraining. Run `python irregular.py --score` after the replication. Omit the flag for saved results.
 
+
+## Fresh-seed results
+
+The GRU won on complete recall at the trained depth. Signed tanh led on longer chains without intervening writes. The latter advantage was much less reliable across seeds. Neither pattern supports an unconditional ranking.
+
+| Measure (%) | Signed tanh | GRU | Transformer |
+|---|---:|---:|---:|
+| Familiar, all three | 93.07 ± 6.29 | 99.79 ± 0.32 | 30.46 ± 10.79 |
+| Withheld pairs, per query | 96.85 ± 2.14 | 99.20 ± 0.54 | 50.59 ± 4.67 |
+| **Withheld pairs, all three** | **90.89 ± 6.06** | **97.61 ± 1.64** | **12.95 ± 3.57** |
+| Correct before and after edit, all six | 85.50 ± 10.31 | 96.37 ± 2.50 | 8.18 ± 2.89 |
+| Extra writes, all three | 89.31 ± 7.32 | 97.07 ± 2.34 | 2.71 ± 0.59 |
+| Independent operations, four per address | 90.72 ± 7.40 | 97.65 ± 1.14 | 15.89 ± 3.99 |
+| Independent operations, sixteen per address | 71.91 ± 18.37 | 55.61 ± 8.14 | 1.44 ± 0.08 |
+| Uneven 12 events, no overwrites | 92.50 ± 6.33 | 96.88 ± 0.92 | 8.76 ± 1.49 |
+| Uneven 12 events, 20% overwrites | 94.43 ± 3.91 | 98.40 ± 0.50 | 8.67 ± 0.88 |
+| Uneven 48 events, no overwrites | 73.07 ± 18.01 | 56.98 ± 7.57 | 1.52 ± 0.20 |
+| Uneven 48 events, 20% overwrites | 90.14 ± 6.72 | 91.11 ± 1.85 | 1.63 ± 0.15 |
+
+The values are means ± sample SD across seeds 211–213. Each model saw 768,000 training histories per seed. The three seeds used identical evaluation histories. At sixteen operations, signed complete recall ranged from 51.27% to 86.47%. Extra writes shorten the interval since the last reset and replace some operations. This is consistent with sensitivity to chain length, but does not isolate a cause.
+
+On withheld pairs, signed accuracy was 97.11% for the most recent address and 96.72% for the other two. Thus it retained several values despite knowing the query only at the end. Grouping data events by register while preserving each local history yielded 88.39% complete accuracy for signed, 96.75% for GRU and 8.51% for transformer. Cyclically renaming registers yielded 91.04%, 97.88% and 12.80%. Run `python reorder.py --score` to recreate these probes or omit the flag to read saved scores.
+
+| Training cost | Signed tanh | GRU | Transformer |
+|---|---:|---:|---:|
+| Parameters | 9,796 | 9,412 | 10,204 |
+| Mean seconds per run | 15.10 | 7.04 | 21.05 |
+| Peak allocated CUDA MiB | 32.16 | 54.35 | 36.73 |
+
+At four operations with two stale writes the recurrent models execute 18 serial updates including the query. The two-layer transformer uses 2 × 4 × 18² = 2,592 attention scores. Counts measure different operations. Timings depend on laptop load and kernel implementations.
+
+### Interpretation and next test
+
+A single development seed was enough to expose the GRU's sensitivity but a weak basis for selecting stable learning rates. The higher rate did not reproduce the original signed accuracy on the new seeds. Seeds and test samples changed too. This experiment cannot attribute the difference solely to the rate. The models have similar trainable parameter counts but different state sizes and access to history. The tests cover three addresses, four values and no interactions across registers. They do not demonstrate general-purpose memory.
+
+Next, vary only the number of updates since each register's last write while holding total stream length fixed. Use several validation seeds to compare fixed and decaying learning rates, and score all three answers at each delay. This would test whether the signed model's long-chain result survives better optimization of both recurrent models.
+
