@@ -22,6 +22,19 @@ class DelayedTests(unittest.TestCase):
                     if depth and split!='uniform':
                         self.assertEqual(int((ops[-depth:].diff()%4==1).sum()),int(split=='new'))
 
+    def test_queries_and_edits(self):
+        from memory_eval import queries,edit
+        x,y = streams(np.random.default_rng(42),128,4,'new',2)
+        other,answer = edit(x,y)
+        self.assertTrue(((other!=x).sum((1,2))==1).all())
+        self.assertTrue(((y!=answer).sum(1)==1).all())
+        for data,labels in [(x,y),(other,answer)]:
+            triple = queries(data)
+            self.assertTrue(torch.equal(triple[:,:-1],data[:,:-1].repeat_interleave(3,0)))
+            events = triple[:,:-1].clone()
+            events[:,:,0] = triple[:,-1,1,None]
+            self.assertEqual(list(map(replay,events)),labels.flatten().tolist())
+
     def test_training(self):
         for i in [0,500,1304,2999]:
             x,y = training_batch(np.random.default_rng(80),64,i)
@@ -29,4 +42,5 @@ class DelayedTests(unittest.TestCase):
             events[:,:,0] = x[:,-1,1,None]
             self.assertEqual(list(map(replay,events)),y.tolist())
             self.assertEqual(set(x[:,-1,1].tolist()),{0,1,2})
+
 

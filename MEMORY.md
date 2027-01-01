@@ -15,3 +15,14 @@ python -m unittest -v
 python memory_run.py
 ```
 
+
+## Stage 2. Query every address
+
+Run `python memory_eval.py --score` after training, or `python memory_eval.py` for saved results. Each condition uses 4,096 independent histories shared across models and seeds. Each history is replayed with every possible final query. Only the query address changes.
+
+* recall uses writes only. familiar and novel each use four operations per address, with zero and one withheld adjacent pair respectively in each register. Ordered pairs a,b are withheld if (b−a) modulo 4 equals 1.
+* extra increases stale writes from two to twelve. uniform and long use independently drawn operations at depths four and sixteen per address.
+* paired requires all six answers correct across a history and its edited copy. The edit toggles the low bit of the final SET in one register. select checks that exactly its prediction changes. last and earlier split query accuracy by whether the queried register appeared most recently.
+
+The first run gave very different training accuracy across models. To check sensitivity, give each model the same three learning rates (0.001, 0.003, 0.006) on seed 201. Select using only average complete recall on independent familiar validation histories with one to four operations per address. Retrain on fresh seeds 211–213 and use new test cases. The original seed 201 was inspected during development. Treat this as a follow-up, and preserve the original fixed-rate results.
+
