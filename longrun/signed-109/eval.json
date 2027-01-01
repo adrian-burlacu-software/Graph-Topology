@@ -1,0 +1,62 @@
+{
+  "seen1": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 1.0,
+    "stale_flip": 0.0,
+    "noise_flip": 0.0,
+    "extra": 0.997314453125
+  },
+  "seen2": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 1.0,
+    "stale_flip": 0.0,
+    "noise_flip": 0.0,
+    "extra": 0.997314453125
+  },
+  "seen3": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 1.0,
+    "stale_flip": 0.0,
+    "noise_flip": 0.0,
+    "extra": 0.998046875
+  },
+  "seen4": {
+    "acc": 0.999755859375,
+    "both": 0.999755859375,
+    "select": 0.999755859375,
+    "stale_flip": 0.000244140625,
+    "noise_flip": 0.000244140625,
+    "extra": 0.997314453125
+  },
+  "new2": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 1.0,
+    "stale_flip": 0.0,
+    "noise_flip": 0.0,
+    "extra": 0.995361328125
+  },
+  "new3": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 0.999755859375,
+    "stale_flip": 0.000244140625,
+    "noise_flip": 0.0,
+    "extra": 0.999267578125
+  },
+  "new4": {
+    "acc": 1.0,
+    "both": 1.0,
+    "select": 1.0,
+    "stale_flip": 0.0,
+    "noise_flip": 0.0,
+    "extra": 0.997314453125
+  },
+  "batch_ms": 1.072406000457704,
+  "n": 4096,
+  "offset": 200000,
+  "device": "cuda"
+}
