@@ -13,3 +13,15 @@ This is a finite identification experiment. Reusing the same deterministic funct
 Run `python discover_eval.py`. Each trial scrambles nine symbols, withholds six of eighteen commands and shuffles all 1,152 training rows. Seeds 14001–14006 pair with all six possible exclusion permutations. Group prefixes by their exact vector of final states across all twelve possible familiar continuations. Different vectors imply distinct intermediate states. When eight distinct vectors occur, there is a bijection to the eight bit patterns. Test all 40,320 assignments by requiring the same command map at step one and two. No distance-to-input or persistence preference enters the fit.
 
 Across all 18 trials, exactly one assignment survived, recovering all 96 familiar command/input transitions per trial. Original commands affect one bit. Mixed commands include an inverted swap, a nonlinear three-input conditional flip and a three-write operation. The negative control uses independent random permutations of the eight states. Prefix majority scored 96/96 on original, 72/96 on mixed and 0–36/96 on random. Identifying a random familiar command says nothing about predicting an independent unseen one. Incomplete grids or fewer than eight distinguishable prefixes cause the current exact solver to abstain.
+
+## Transfer to unseen commands
+
+Run `python discover_transfer.py`. Group recovered maps if one becomes the other under a common permutation of input and output coordinates. Each family is a complete function of all three bits. Search relative coordinate alignments between families, fixing the first as a reference. Keep only facts shared across all observed occurrences of a cue. Require that a cue identifies the family and that the combined orientation constraints reconstruct all familiar behavior. Multiple surviving predictions or no prediction count as failure. The number of families, their effects and which cues name them are inferred. Coordinate reuse and the existence of consistent cue meanings are explicit inductive biases.
+
+| World | Families per trial | Correct held maps | Correct held histories | Nearest lookup histories |
+|---|---:|---:|---:|---:|
+| Original |3|36/36|1728/1728|594/1728|
+| Mixed effects |3|36/36|1728/1728|377/1728|
+| Independent random |12|0/36|0/1728|190/1728|
+
+One alignment survived in each structured trial. Both the exact set of coordinates that ever change and the complete 3×3 input influence matrix matched on every held command. An input influences an output if flipping it changes the output for at least one initial state. The independent random trials produced no admissible rules and the learner abstained. Using separate lexicographic canonical orientations without aligning families also abstained on all trials. Nearest lookup votes over familiar maps tied in Hamming distance, breaking ties by smallest output index. Permutations within each world share much of their semantic structure.
