@@ -24,7 +24,7 @@ def separation():
 
 
 @torch.no_grad()
-def audit(mode,seed,offset=0):
+def audit(mode,seed,offset=0,probes=None):
     # Compare sampled non-identical histories, including all pairs of distinct
     # row indices. All labels below serve only to measure grouping quality.
     model = build('two')
@@ -35,7 +35,7 @@ def audit(mode,seed,offset=0):
     for step in range(120):
         x,y = sample(rng,256,1+step%4)
         h = model.trajectory(x[:,:-1])[:,-1]
-        q = bank(step+32000+offset)
+        q = bank(step+32000+offset) if probes is None else probes
         if mode=='observed':
             ids = encode(observe(x[:,:-1],q[:3]))
         else:
@@ -64,6 +64,7 @@ if __name__=='__main__':
     for mode,rows in data.items():
         print(mode,*(round(np.mean([r[key] for r in rows])*100,2)
                      for key in ('precision','recall')))
+
 
 
 

@@ -36,3 +36,22 @@ if __name__=='__main__':
         if hits:
             print(mode,'mean percent',round(100*np.mean(hits)/30,2))
 
+
+    import sys
+    from future_audit import audit
+    torch.set_num_threads(1)
+    for mode in ('learn3','rand3','nine'):
+        values = []
+        for seed in SEEDS:
+            folder = Path('futures')/mode/f'two-{seed}'
+            path = folder/'audit.json'
+            if '--score' in sys.argv and mode!='nine' and (folder/'model.pt').exists():
+                policy = json.loads((folder/'policy.json').read_text())
+                probes = candidates()[policy[-1]['ids']]
+                path.write_text(json.dumps(audit(mode,seed,110000,probes=probes),indent=2))
+            if path.exists():
+                stats = json.loads(path.read_text())
+                values.append([stats['precision'],stats['recall']])
+        if values:
+            print(mode,'precision recall',np.round(np.mean(values,axis=0)*100,2),
+                  'by seed',np.round(np.array(values)*100,2))
