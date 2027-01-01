@@ -35,6 +35,15 @@ class DelayedTests(unittest.TestCase):
             events[:,:,0] = triple[:,-1,1,None]
             self.assertEqual(list(map(replay,events)),labels.flatten().tolist())
 
+    def test_irregular(self):
+        from irregular import irregular
+        for rate in (0,.2,1):
+            x,y = irregular(np.random.default_rng(41),128,48,rate)
+            for q in range(3):
+                events = x[:,:-1].clone()
+                events[:,:,0] = q
+                self.assertEqual(list(map(replay,events)),y[:,q].tolist())
+
     def test_training(self):
         for i in [0,500,1304,2999]:
             x,y = training_batch(np.random.default_rng(80),64,i)
@@ -42,5 +51,6 @@ class DelayedTests(unittest.TestCase):
             events[:,:,0] = x[:,-1,1,None]
             self.assertEqual(list(map(replay,events)),y.tolist())
             self.assertEqual(set(x[:,-1,1].tolist()),{0,1,2})
+
 
 

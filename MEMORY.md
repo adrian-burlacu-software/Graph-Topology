@@ -51,3 +51,10 @@ python memory_select.py --train
 python memory_eval.py --root delayed_confirm --score --offset 100000
 ```
 
+
+## Validation and irregular histories
+
+All three models selected 0.006. On the four-operation familiar validation split, the GRU rose from 2.98% to 99.46% complete recall on seed 201. This makes the initial comparison especially sensitive to the optimization schedule. The full depth-by-rate table is in selection.json. The best setting was the top of the tested range, so no optimum is established.
+
+As an additional stress test, initialize all three addresses in a shuffled order and append 12 or 48 events with independent uniform addresses. Each event is a random operation, with either zero or 20% probability of replacing it by a random SET. SETs can now interrupt operations. Some registers may see no further updates. Each condition uses 4,096 fresh histories. The same models are evaluated without retraining. Run `python irregular.py --score` after the replication. Omit the flag for saved results.
+
