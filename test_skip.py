@@ -46,3 +46,36 @@ class SkipTests(unittest.TestCase):
             self.assertEqual(calls, count*len(self.x))
             self.assertTrue(torch.equal(pred, execute(self.engine, self.x, policy)))
 
+
+    def test_replay_and_cache(self):
+        import numpy as np
+        from skip import rebuild
+        from skip_cache import cached
+        from skip_repeat import path, replay
+        cache = rebuild(self.engine, alphabet('cpu')[0])
+        baseline = execute(self.engine, self.x, 'always')
+        risk = examples(self.engine,'cpu')[1].numpy()
+        masks = np.stack([risk==0, (risk==0) & (np.arange(1152)%2==0)])
+        counts = replay(path(self.engine,self.x),masks)
+        for mask, expected in zip(masks,counts):
+            gate = compile_gate(np.flatnonzero(mask).tolist(),'cpu')
+            trace = []
+            pred = execute(self.engine,self.x,'gate',gate,trace=trace)
+            self.assertTrue(torch.equal(pred,baseline))
+            self.assertEqual(int(torch.stack(trace).sum()),expected)
+            for mode in ('adaptive','always'):
+                self.assertTrue(torch.equal(cached(self.engine,self.x,cache,gate,mode)[0],baseline))
+
+    def test_budget_evidence(self):
+        import json
+        from skip import ROOT, SEEDS
+        for seed in SEEDS:
+            folder = ROOT/str(seed)
+            raw = json.loads((folder/'gate.json').read_text())
+            self.assertEqual(raw['skip_ids'],[i for i,n in enumerate(raw['failures_by_id']) if n==0])
+            arms = json.loads((folder/'budget.json').read_text())['arms']
+            for row in arms.values():
+                self.assertEqual(len(set(row['tested'])),288)
+                self.assertEqual(row['accepted'],len(set(row['tested']).intersection(raw['skip_ids'])))
+                self.assertEqual(row['changed'],0)
+

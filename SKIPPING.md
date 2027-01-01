@@ -83,3 +83,11 @@ Run `python skip_budget.py --score`. Replay the saved safety oracle, charging ea
 | Even to odd, learned tie break |2229|24.190|
 
 Parity counts the set bits across the three predicted values. Prefer operations going from even to odd predicted parity, using one offline model update to predict the endpoint. These transitions cannot occur consecutively along the always-refreshed trajectory. This avoids spending the budget on adjacent opportunities where the mandatory refresh would block a skip. The ranking needs no correct states. At runtime the gate is still a lookup. High classifier acceptance alone did poorly at predicting how often a skip can actually be used.
+
+## Replication and conclusion
+
+Run `python skip_repeat.py --score`. At the same quarter budget, repeat with 32 paired random rankings (5500–5531) and three fresh 1,024-history batches (992752–992754). The parity rule skipped 23.944% versus random 19.109% and the fixed learned ranking 17.795%. Parity won all 768 paired seed/batch/ranking comparisons by 3.47–5.48 percentage points. Comparisons share models and tapes and are dependent.
+
+For efficiency the replication replayed schedules against always-refresh decision keys, ignoring keys immediately after skips. A direct forward pass checked one different pair per batch and the learned selection on every batch for every checkpoint. All 72 direct runs matched both the baseline predictions and replay counts. Other rankings were simulated only.
+
+**Decision.** For this finite task, use the exhaustive checked gate to reduce refresh operations, or the parity-first verified subset if target verification is limited. For speed on the measured GPU use cached alternating refresh only where verified universally safe, with cached always elsewhere. No tested learned predictor alone reliably preserved predictions on unseen cases. Recheck after changing weights, numerical precision or operation alphabet. The result establishes preservation of this model's behavior, including errors.
