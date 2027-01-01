@@ -1,0 +1,31 @@
+{
+  "errors": 0,
+  "min_probability": 0.9827338457107544,
+  "factor": 1.5230505759296615,
+  "eps": 0.01219202857464552,
+  "margin": 3.6428543702236684,
+  "counts": {
+    "64": {
+      "soft": 128,
+      "four": 128,
+      "sixteen": 128,
+      "calibrated": 128,
+      "rounded": 128
+    },
+    "128": {
+      "soft": 128,
+      "four": 128,
+      "sixteen": 128,
+      "calibrated": 128,
+      "rounded": 128
+    },
+    "1024": {
+      "soft": 128,
+      "four": 128,
+      "sixteen": 128,
+      "calibrated": 128,
+      "rounded": 128
+    }
+  },
+  "deviation": 0.0019358992576599121
+}

@@ -17,6 +17,7 @@ class Slots(nn.Module):
     def __init__(self,kind):
         super().__init__()
         self.kind = kind
+        self.scale = 6.0
         if kind=='expert':
             self.net = nn.Sequential(nn.Linear(8,18),nn.Tanh())
             self.w = nn.Parameter(torch.randn(3,6,8)/6**.5)
@@ -39,7 +40,7 @@ class Slots(nn.Module):
                 z = self.net(op,h)
             else:
                 z = self.net(torch.cat([h,op],1))
-        return (6*z.view(-1,2,4)).softmax(-1)
+        return (self.scale*z.view(-1,2,4)).softmax(-1)
 
     def forward(self,x):
         init = torch.zeros_like(x[:,:3,2]).scatter(1,x[:,:3,1],x[:,:3,2])
@@ -89,5 +90,6 @@ if __name__=='__main__':
     for seed in SEEDS:
         for kind in KINDS:
             train(kind,seed)
+
 
 
