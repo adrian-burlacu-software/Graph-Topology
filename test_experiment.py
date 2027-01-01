@@ -42,7 +42,7 @@ class Tests(unittest.TestCase):
 
     def test_gradients(self):
         x,y,_ = batch(np.random.default_rng(42),32,3)
-        for name in ['transformer','transition','overwrite','gated','gru']:
+        for name in ['norm','signed','sharpen','transformer','transition','overwrite','gated','gru']:
             model = build(name)
             out = model(x)
             self.assertEqual(out.shape,(32,4))
@@ -52,5 +52,6 @@ class Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 

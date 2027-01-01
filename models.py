@@ -70,7 +70,42 @@ class GRU(Inputs):
         return self.out(self.cell(self.features(x))[1][0])
 
 
+class Adaptive(Inputs):
+    """Event-conditioned transition with nonlinear state recovery."""
+    def __init__(self, mode):
+        super().__init__()
+        self.mode = mode
+        self.rules = nn.Sequential(nn.Linear(14,56), nn.GELU(), nn.Linear(56,144 if mode == 'sharpen' else 156))
+        self.start = nn.Parameter(torch.zeros(12))
+        self.out = nn.Linear(12,4)
+
+    def trajectory(self,x):
+        z = self.rules(self.features(x))
+        m = z[...,:144].unflatten(-1,(12,12))
+        bias = z[...,144:]
+        h = self.start.expand(x.size(0),-1)
+        if self.mode == 'sharpen':
+            m = m.softmax(-1)
+            h = h.softmax(-1)
+        history = []
+        for matrix,b in zip(m.unbind(1), bias.unbind(1)):
+            update = (h[:,None] @ matrix).squeeze(1)
+            if self.mode == 'sharpen':
+                h = (update.clamp_min(1e-8).log()*1.5).softmax(-1)
+            elif self.mode == 'norm':
+                h = nn.functional.layer_norm(h+update+b,(12,))
+            else:
+                h = (h+update+b).tanh()
+            history.append(h)
+        return torch.stack(history,1)
+
+    def forward(self,x):
+        return self.out(self.trajectory(x)[:,-1])
+
+
 def build(name):
+    if name in ('norm','signed','sharpen'):
+        return Adaptive(name)
     if name == 'gru':
         return GRU()
     if name == 'gated':
@@ -78,5 +113,6 @@ def build(name):
     if name == 'transformer':
         return Transformer()
     return Transition(name == 'overwrite')
+
 
 

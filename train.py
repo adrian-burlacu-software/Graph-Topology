@@ -51,7 +51,7 @@ if __name__ == '__main__':
     p.add_argument('--steps', type=int, default=3000)
     p.add_argument('--size', type=int, default=256)
     p.add_argument('--seeds', type=int, nargs='+', default=[11,22,33])
-    p.add_argument('--models', nargs='+', choices=['gru','gated','transition','transformer','overwrite'],
+    p.add_argument('--models', nargs='+', choices=['norm','signed','sharpen','gru','gated','transition','transformer','overwrite'],
                    default=['transition','transformer','overwrite'])
     p.add_argument('--root', default='runs')
     args = p.parse_args()
@@ -59,5 +59,6 @@ if __name__ == '__main__':
         for name in args.models:
             train(name, seed, args.steps, args.size,
                   'cuda' if torch.cuda.is_available() else 'cpu', args.root)
+
 
 
