@@ -1,5 +1,20 @@
 # Discovering command effects from final answers
 
+## Main result
+
+The strongest method learns by comparing how commands behave under different continuations and finding consistent renamings of states and command symbols. It knows neither which memory entries can change nor how many inputs each output may depend on. It assumes repeatable commands and tests a specific kind of reusable symmetry. On 100 fresh randomly generated structured worlds it recovered all held maps. It also worked with opaque state IDs and no register layout. This is a discrete identification result. The neural mixture did not discover reliable recombination on its own.
+
+| Exact held histories across 30 paired worlds | Shared | Experts |
+|---|---:|---:|
+| Final answers only, direct |2226/8640|2240/8640|
+| Final answers only, graph transfer |4582/8640|4859/8640|
+| Deterministic constraint, direct |2517/8640|2073/8640|
+| Deterministic constraint, graph transfer |8640/8640|7360/8640|
+
+Run `python verify_discovery.py` with local weights to audit all 270 checkpoints against generator truth independently of the identification solver. The saved scores for every checkpoint passed this audit. Mean maximum probabilities are recorded by checkpoint in discovery_runs/verified_confidence.json.
+
+## Protocol
+
 Starting point 85afe15. No supplied route labels, intermediate labels, known number of written or read slots, known operations, or known symbol groups. Each learner sees the same three initial bits, two bags of opaque cues and three final bits as before. Use the complete familiar-command split first. Only the evaluator sees held commands, their answers and the actual one-step maps.
 
 1. Fit arbitrary deterministic functions of the full input state, shared across the two positions. Count compatible latent state labelings before using any simplicity prior. Compare prefix majority as a shortcut.
