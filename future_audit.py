@@ -39,7 +39,7 @@ def audit(mode,seed,offset=0):
         if mode=='observed':
             ids = encode(observe(x[:,:-1],q[:3]))
         else:
-            ids = signatures(predict(model,h,q),mode)
+            ids = signatures(predict(model,h,q),'nine' if mode in ('plain','ramp') else mode)
         truth = encode(y)
         same = (truth[:,None]==truth[None,:]).triu(1)
         group = (ids[:,None]==ids[None,:]).triu(1)
@@ -64,5 +64,6 @@ if __name__=='__main__':
     for mode,rows in data.items():
         print(mode,*(round(np.mean([r[key] for r in rows])*100,2)
                      for key in ('precision','recall')))
+
 
 
