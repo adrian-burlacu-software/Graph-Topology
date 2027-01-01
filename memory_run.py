@@ -15,7 +15,7 @@ def model_for(name):
     raise ValueError(name)
 
 
-def train(name,seed,root,steps,lr):
+def train(name,seed,root,steps,lr,batch_fn=training_batch):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     path = Path(root)/f'{name}-{seed}'
@@ -29,7 +29,7 @@ def train(name,seed,root,steps,lr):
     start = time.perf_counter()
     curve = []
     for i in range(steps):
-        x,y = training_batch(rng,256,i)
+        x,y = batch_fn(rng,256,i)
         x,y = x.to(device),y.to(device)
         optimizer.zero_grad(set_to_none=True)
         z = model(x)
@@ -42,7 +42,7 @@ def train(name,seed,root,steps,lr):
             print(name,seed,i+1,torch.stack(curve[-100:]).mean(0).tolist(),flush=True)
     curve = torch.stack(curve).cpu().numpy()
     assert np.isfinite(curve).all()
-    cfg = dict(name=name,seed=seed,steps=steps,lr=lr,batch=256,device=device,
+    cfg = dict(task=batch_fn.__module__,name=name,seed=seed,steps=steps,lr=lr,batch=256,device=device,
                params=sum(p.numel() for p in model.parameters()),seconds=time.perf_counter()-start,
                last100=float(curve[-100:,1].mean()),torch=str(torch.__version__),numpy=np.__version__)
     if device=='cuda':
@@ -63,4 +63,5 @@ if __name__=='__main__':
     for seed in args.seeds:
         for name in args.models:
             train(name,seed,args.root,args.steps,args.lr)
+
 
