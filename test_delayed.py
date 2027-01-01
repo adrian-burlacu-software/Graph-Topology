@@ -44,6 +44,16 @@ class DelayedTests(unittest.TestCase):
                 events[:,:,0] = q
                 self.assertEqual(list(map(replay,events)),y[:,q].tolist())
 
+    def test_reordering(self):
+        from reorder import alternatives
+        x,y = streams(np.random.default_rng(91),64,4,'new',2)
+        grouped,renamed = alternatives(x)
+        for data,labels in [(grouped,y),(renamed,y.roll(1,1))]:
+            for q in range(3):
+                events = data[:,:-1].clone()
+                events[:,:,0] = q
+                self.assertEqual(list(map(replay,events)),labels[:,q].tolist())
+
     def test_training(self):
         for i in [0,500,1304,2999]:
             x,y = training_batch(np.random.default_rng(80),64,i)
@@ -51,6 +61,7 @@ class DelayedTests(unittest.TestCase):
             events[:,:,0] = x[:,-1,1,None]
             self.assertEqual(list(map(replay,events)),y.tolist())
             self.assertEqual(set(x[:,-1,1].tolist()),{0,1,2})
+
 
 
 
