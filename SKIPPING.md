@@ -57,3 +57,15 @@ Next test a cached rebuild for all arms using the 64 possible predicted triples,
 ## Cached rebuilds
 
 Run `python skip_cache.py --score` after the above. All arms can index the same 64 canonical vectors (3 KiB FP32, 192 offline SET steps). This preserves the original 128-link predictions for both always and specialized adaptive. Median batch time fell to 60.54 ms for always and 42.02 ms for adaptive, averaging 315,072 and 200,729 online dense MACs respectively. On 602/603/703 adaptive took 73.00/74.20/73.84 ms against 61.41/60.34/60.94 ms for cached always. Alternating blindly took 41.76 ms pooled but changed 1,961 answers. The earlier recommendation still holds with caching.
+
+## Transfer to an unseen checkpoint
+
+Run `python skip_transfer.py --score`. For each target train on the other seven checkpoints. The target supplies only current predicted memory, its canonical rebuild and their readouts for feature extraction. No target continuation labels set thresholds. Each rule rejects all unsafe training cases. The neural score uses two memory distances, six sorted top-two margins and one readout distance. These lookup tables require offline feature computation. The same 128-link tapes are reused for exploratory comparisons.
+
+| Rule | Skipped % | Unsafe accepted | Changed | Exact % |
+|---|---:|---:|---:|---:|
+| Small Euclidean memory change |12.46|2|24|95.337|
+| High minimum read margin |0.75|8|61|95.239|
+| Learned risk |35.84|65|447|94.659|
+
+Distance improved the mean while violating prediction parity on 603. Learned risk changed 3/334/110 histories for 602/603/703. None met the safety criterion. Next compare ranking verification candidates under a fixed offline budget, defaulting to refresh for untested inputs.
