@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-**Latest experiment** — [Learning from predicted consequences](FUTURES.md). Without privileged state labels, matching nine self-predicted outcomes raised five-path accuracy from 87.65% to 91.85% on three fresh seeds. Performance at 128 updates varied sharply. Run python future_repeat.py to read the replication.
+**Latest experiments** — [Learning local updates](SLOTS.md) and [compiling frozen models](COMPILED.md). With explicit slot routing, three small networks learned all 48 ordered updates from final answers. Weight-based calibration kept the routed GRU accurate for 1,024 operations across 32 slots. A shared feed-forward model matched the experts without calibration. The [verified skip experiments](SKIPPING.md) separate safe decisions from unverified generalization.
+
+**Earlier experiment** — [Learning from predicted consequences](FUTURES.md). Without privileged state labels, matching nine self-predicted outcomes raised five-path accuracy from 87.65% to 91.85% on three fresh seeds. Performance at 128 updates varied sharply. Run python future_repeat.py to read the replication.
 
 **Previous experiment** — [Reusing a computed state](REUSE.md). A two-stage conditional update trained to align equivalent memories solved every sampled five-path case in three fresh runs. The same architecture with ordinary answer supervision averaged 84.20%. Alignment uses extra state-equivalence information during training. At 128 random links accuracy fell to 79.17%. Run python reuse_repeat.py and python reuse_stress.py for saved results.
 

@@ -23,3 +23,17 @@ New 32-slot trials used 256 shared histories of 1,024 operations. Every model pr
 Run `python slot_scale.py --score`. This also trains missing checkpoints for 801–810. The second five paired seeds are fresh. For each of 80 candidate radii from 0.00001 to about 0.398 compute the minimum bounded logit gap m over both outputs and all 48 one-hot pairs, using the frozen model's own discrete predictions. For positive m choose a multiplier α ≥ 1 with a 1% margin on log(3(1−ε)/ε)/m. Pick the smallest qualifying multiplier on this grid. Since each of the three competing softmax terms is at most exp(−αm) relative to the winner, its probability is at least 1/(1+3 exp(−αm)). Thus the next output lies in the same radius around the discrete answer. The calculation uses the original scale of six. Only the final scalar changes at inference.
 
 On 128 fresh 32-register histories per model, all 30 models were correct on all 48 discrete updates and all calibrated predictions matched the rounded trajectory through 1,024 steps. Maximum coordinate deviations stayed within the selected radius for every checkpoint. The 20 feed-forward models passed even without sharpening. On GRU seeds 801–805, at 1,024 steps the continuous baseline scored 122/640, fixed 4× scored 451/640, fixed 16× scored 633/640 and calibrated and rounded both scored 640/640. On 806–810 continuous scored 13/640 and every sharpened or rounded method scored 640/640. Calibration factors for the GRU ranged from 3.03 to 31.73. No fresh-seed advantage over fixed sharpening was observed. This is inference-time stabilization, often near-discrete in finite precision, with no explicit projection or threshold branch. It cannot repair an incorrect discrete rule.
+
+## Runtime and decision
+
+Run `python slot_time.py --score` then `python -m unittest -q`. One CPU thread, each policy separately, batch 128, width 32, depth 128, seed 999202. Each figure is the median of five shuffled timed runs per checkpoint pooled over ten checkpoints. Initialization, routing, neural updates and decoding are included. Offline calibration and tape generation are excluded. This measurement is independent of the earlier GPU timings.
+
+| Median ms | Soft | Rounded | Adaptive | Calibrated | Fixed 4× |
+|---|---:|---:|---:|---:|---:|
+| Experts |15.56|18.73|21.06|15.59|15.97|
+| Shared |13.31|15.89|18.68|13.33|14.35|
+| GRU |15.59|18.37|23.28|16.08|15.58|
+
+The soft GRU changed 747 of 1,280 predictions relative to rounding and fixed 4× changed 45. All other comparisons matched. Tests also compare predicted interval bounds against direct forward log odds at all 256 corners of 48 boxes for a separate random instance of each architecture. These checks complement the stored trajectory audits.
+
+For this benchmark the shared feed-forward transition is sufficient and fastest among these runs. With a routed GRU, offline calibration removes the need to decide refresh timing online. High scales can saturate FP32 softmax to exactly discrete values. The approach requires a finite identifiable memory representation and known slot routing. It establishes neither general language reasoning nor an advantage of multiple experts.
