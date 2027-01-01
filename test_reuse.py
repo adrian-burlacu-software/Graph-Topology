@@ -41,6 +41,12 @@ class ReuseTests(unittest.TestCase):
                 ops = row[3:-1,2].tolist()
                 self.assertEqual([i for i,p in enumerate(zip(ops,ops[1:])) if p in HIDDEN],[2])
 
+    def test_random_graphs(self):
+        from reuse_stress import streams
+        x,y = streams(256,128,56)
+        self.assertTrue((x[:,3:-1,0]!=x[:,3:-1,1]).all())
+        self.assertEqual(list(map(replay,x)),y.tolist())
+
     def test_matched_training(self):
         for step in (0,501,1001,1503,3999):
             x,y = training_batch(np.random.default_rng(42),128,step)
@@ -65,6 +71,7 @@ class ReuseTests(unittest.TestCase):
         h = torch.tensor([[0.],[2.],[10.],[10.]])
         self.assertAlmostEqual(variance(h,torch.tensor([0,0,1,1])).item(),.5)
         self.assertEqual(variance(h,torch.tensor([0,1,2,2])).item(),0.)
+
 
 
 
