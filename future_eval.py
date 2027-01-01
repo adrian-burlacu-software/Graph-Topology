@@ -13,12 +13,12 @@ from linked_eval import diagnostic
 
 
 def source(mode,seed):
-    root = 'repeat_paths' if mode in ('plain','aligned') else 'futures'
+    root = 'repeat_paths' if mode in ('plain','aligned') and seed in (401,402,403) else 'futures'
     return Path(root)/mode/f'two-{seed}'
 
 
 @torch.no_grad()
-def score(mode,seed,cases):
+def score(mode,seed,cases,stress_seed=816700):
     path = source(mode,seed)
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     model = build('two')
@@ -31,7 +31,7 @@ def score(mode,seed,cases):
     x,y = exhaustive(HIDDEN)
     result['linked'] = diagnostic(x,y,predict(x))
     for d in (4,16,64,128):
-        x,y = streams(2048,d,816700+d)
+        x,y = streams(2048,d,stress_seed+d)
         result[str(d)] = (predict(x)==y).all(1).double().mean().item()
     output = Path('future_results')/f'{mode}-{seed}.json'
     output.parent.mkdir(exist_ok=True)
@@ -67,4 +67,5 @@ if __name__=='__main__':
             for seed in args.seeds:
                 score(mode,seed,cases)
     report(args.modes,args.seeds)
+
 

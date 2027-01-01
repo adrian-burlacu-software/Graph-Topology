@@ -34,3 +34,14 @@ All scores use matched fresh samples from the same generator. The principal test
 
 The audit checks actual groupings after training on 120 new batches of 256 histories and fresh questions. Precision is the fraction of grouped pairs with identical register values. Recall is the fraction of equal-value pairs grouped together. Only this diagnostic and the privileged reference use true state equality. Observed outcomes are simulated separately from the learner. The audit on all 64 states uses perfect answers for the selection rule, so it is an idealized diagnostic.
 
+
+## Follow-up replication
+
+After inspecting the first nine-question scores, fix the all-nine method and compare it to ordinary answer training on paired seeds 501, 502 and 503, with new path draws and random graph programs. Both arms use only the ordinary query target on the same histories. No full register labels, additional observed futures, or state equality pass to either learner. The nine-question group membership is computed entirely from the learner's predictions. The single-answer labels still come from the task simulator. This is a test of removing privileged grouping supervision.
+
+```powershell
+python future_repeat.py --train
+```
+
+Omit --train to read saved summaries. For the reference checkpoints in the earlier experiment, `python reuse_repeat.py --train` recreates seeds 401–403 before scoring. The random graph tests use new samples. The original exhaustive linked test is shared across experiments.
+

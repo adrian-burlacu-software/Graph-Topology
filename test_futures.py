@@ -23,6 +23,18 @@ class FutureTests(unittest.TestCase):
                 v.backward()
                 self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
 
+    def test_replication(self):
+        for mode in ('nine','select'):
+            with patch('futures.observe',side_effect=AssertionError('unexpected label')):
+                batch,obj = runner(mode)
+                x,y = batch(np.random.default_rng(501),64,2014)
+                ref = training_batch(np.random.default_rng(501),64,2014)
+                self.assertTrue(torch.equal(x,ref[0]) and torch.equal(y,ref[1]))
+                model = build('two')
+                _,_,loss = obj(model,x,y,mode)
+                loss.backward()
+                self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
+
     def test_grouping(self):
         from futures import signatures,pair_variance
         from reuse import variance
@@ -62,5 +74,6 @@ class FutureTests(unittest.TestCase):
                     for row in full:
                         ops = row[3:-1,2].tolist()
                         self.assertFalse(set(zip(ops,ops[1:])).intersection(HIDDEN))
+
 
 
