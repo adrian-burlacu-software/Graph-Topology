@@ -1,64 +1,46 @@
-# Graph Topology
+# Can learned state transitions replace attention?
 
-Does storing knowledge in a trie *minimize* it — and can you reason over what
-comes out?
+**The GRU was the strongest model.** The learned stochastic transition model solved the held-out task in one run but failed to reproduce that result in the other two. Its average advantage over the transformer is exploratory. The results do not establish superiority or novelty.
 
-Appendix 3 of *Cognitive Network Topology and Optimization for the Mental
-Lexicon* (Burlacu & West, 2021) says storage order decides: order predicates by
-how many individuals carry them, and the trie shares prefixes instead of
-repeating them. **[research/v687/](research/v687/)** is that structure, built,
-measured, and then read back in every direction a question can come from.
+Each model tracks a corrected two-bit register through unrelated events and conditional bit operations. The central test introduces an ordered pair of operations excluded from training. See DESIGN.md for the literature review, generator, model equations, operation counts and limitations.
 
-```bash
-python -m research.v687.run_v687              # the compression experiment
-python -m research.v687                       # the interactive reasoner
-python -m unittest research.v687.test_v687 -v # 285 tests, in five suites
+## Four operations after the correction
+
+Percentages are means over seeds 11, 22 and 33. The ± values give sample standard deviations across training runs. Every condition has 4,096 generated examples shared across models and seeds. Chance is 25%.
+
+| Model | Familiar pairs | Unseen pair | Extra noise | Both facts | Selection |
+|---|---:|---:|---:|---:|---:|
+| GRU | 99.98 | 99.78 ± 0.20 | 85.82 | 99.53 | 99.56 |
+| Transition | 76.75 | 70.52 ± 25.76 | 70.00 | 53.34 | 86.52 |
+| Gated transition | 63.35 | 54.01 ± 36.73 | 53.82 | 40.79 | 89.27 |
+| Transformer | 76.71 | 52.03 ± 1.82 | 26.28 | 29.08 | 68.47 |
+| Overwrite | 29.22 | 26.29 ± 2.58 | 26.12 | 3.32 | 28.46 |
+
+The last three columns use the unseen-pair set. Extra noise inserts eight unrelated events into the same sequences, also testing longer lengths. Both facts requires correct answers before and after modifying the corrected write. Selection requires a prediction change on that edit and invariance to separate edits of the stale write and distractor opcodes. It measures behavior, not internal attribution or correctness. The paired edits keep the two writes distinct.
+
+## Interpretation
+
+* Transition scored 59.2%, 52.4% and 100% on unseen pairs, versus 51.4%, 54.1% and 50.6% for the transformer. The mean gap depends heavily on seed 33. Overwrite performed near chance, suggesting that state-specific updates matter under this budget.
+* The identity gate was added after observing slow early training, alongside the GRU control. It preserved more state but was unreliable. After 12 unrelated events the mean pairwise total variation distance between initially distinct basis states was 0.87–0.99 for gated and 0.72–0.85 for plain transitions (1 means fully distinguishable). This diagnostic averages all state pairs, including rarely used states. Retention alone cannot explain the failures. Two plain runs also struggled on familiar pairs, consistent with optimization difficulties.
+* The transformer fell from 96.65% to 76.71% on familiar sequences going from three to four operations. Its gradient norm exceeded the clipping threshold on 57% of updates. A shared learning rate may disadvantage it. Extra noise also extrapolates beyond trained positions. The GRU nearly solved the original task and was fastest at inference here.
+
+## Reproduce
+
+Tested with Python 3.14, NumPy 2.5.2 and PyTorch 2.11.0+cu128 on an RTX 4060 Laptop GPU. CPU fallback is automatic. GPU runs may vary. Use an environment with PyTorch and NumPy installed.
+
+```powershell
+python -m unittest -v
+python report.py
+python diagnose.py
+python train.py --root repeat
+python train.py --root repeat --models gated gru
+python evaluate.py --root repeat
+python report.py repeat
 ```
 
-## What holds
+The original runs used the default root runs for both training commands and evaluation. Each subdirectory contains model.pt, config.json, curve.csv and eval.json. Re-evaluating the original checkpoints with python evaluate.py replaces their metrics including timings. The diagnostic reads the original checkpoints. The report includes all depths, variability, training accuracy over the last 100 batches, clipping frequency, elapsed training seconds, peak allocated CUDA MiB and milliseconds per 256 examples (100 synchronized-batch timing loop iterations after 10 warmups, synchronization at loop boundaries). Timing is indicative and fluctuates with laptop load.
 
-**Prefix sharing compresses, and the paper's figure beats the paper's text.**
-Across a scraped ontology of 288,023 individuals and two corpora of elicited
-feature norms, `adaptive_coverage` — Figure 20's branch-local ordering — wins
-on every corpus without exception, and lands 19% *below* the best possible
-single global order, which is what the appendix's prose describes.
+All models received 3,000 AdamW updates of 256 examples, learning rate 0.003, default weight decay 0.01, gradient clipping at 1 and no dropout. The maximum training depth increases by one every 375 steps until four, cycling through available depths. The generator is independently seeded to replay identical batches. Final checkpoints only. Parameter counts range from 9,112 to 10,204. Equal update budgets do not imply equal compute.
 
-**Dense and closed compresses; sparse and open does not.** AwA2 at 43.5%
-against XCSLB's 12.5% is the same mechanism on the same day. The difference is
-the shape of the data, and that split recurs everywhere in this repo:
-typicality and analogy work on the dense corpus and fail honestly on the
-sparse one.
+**Next experiment.** Repeat with ten fresh paired seeds and a validation-only learning rate sweep of identical size per model. Keep the GRU as the benchmark. Measure accuracy by depth and decoded state after each event to locate the first failing transition. Then vary overwrite positions and delay the query to test whether the same mechanism can manage several facts.
 
-**Storing and asking pull in opposite directions.** The rank correlation
-between how well an ordering compresses and how many questions it needs to
-identify a thing is **+1.000** on all three corpora. Not a tendency — an
-ordering, with no exceptions among six policies. A system that must hold
-knowledge cheaply *and* recognise things quickly cannot use one order for
-both, and the trie does not have to.
-
-## What it answers
-
-The same trie, read in every direction, plus the fact graph around it:
-taxonomy and inheritance, two-subject bridging, identification from a
-description, retrieval of a thing's attributes, three-valued logic with
-quantifiers, contrast and counting, the graph read backwards, causal scripts
-and abduction, analogy over a closed vocabulary, and definition from the
-taxonomy itself — twenty-six rules, each one visible in the derivation the page
-draws for every answer.
-
-Full detail, every measurement, and an honest account of what does not work:
-**[research/v687/README.md](research/v687/README.md)**.
-
-## Layout
-
-| | |
-| --- | --- |
-| `research/v687/` | everything: the trie, the reasoner, the page, the tests |
-| `data/` | WordNet, ConceptNet, Ascent++, XCSLB, AwA2, Buchanan, with a `SOURCE.md` for each. Not committed: regenerate with `python -m regenerate` |
-| `llm/` | a separate line of work |
-
-Earlier versions (v683–v686) were folded into v687, which is self-contained
-and imports nothing from them; they remain in the git history.
-
-The experiments read `data/v633_full_semantic.sqlite` read-only and never
-write to it.
