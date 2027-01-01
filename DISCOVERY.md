@@ -7,3 +7,9 @@ Starting point 85afe15. No supplied route labels, intermediate labels, known num
 3. Stress with qualitatively different command effects including multiple writes and nonlinear dependencies. Keep the same learner and disjoint compositions. Check new scrambled codebooks and all six exclusion permutations. Audit how performance changes when structural assumptions fail.
 
 This is a finite identification experiment. Reusing the same deterministic function at both positions, observable bit coordinates and a bias toward shared descriptions are assumptions. This does not test unrestricted learning on large memories. Store compact evidence and keep prior results intact.
+
+## Identifying the hidden intermediate step
+
+Run `python discover_eval.py`. Each trial scrambles nine symbols, withholds six of eighteen commands and shuffles all 1,152 training rows. Seeds 14001–14006 pair with all six possible exclusion permutations. Group prefixes by their exact vector of final states across all twelve possible familiar continuations. Different vectors imply distinct intermediate states. When eight distinct vectors occur, there is a bijection to the eight bit patterns. Test all 40,320 assignments by requiring the same command map at step one and two. No distance-to-input or persistence preference enters the fit.
+
+Across all 18 trials, exactly one assignment survived, recovering all 96 familiar command/input transitions per trial. Original commands affect one bit. Mixed commands include an inverted swap, a nonlinear three-input conditional flip and a three-write operation. The negative control uses independent random permutations of the eight states. Prefix majority scored 96/96 on original, 72/96 on mixed and 0–36/96 on random. Identifying a random familiar command says nothing about predicting an independent unseen one. Incomplete grids or fewer than eight distinguishable prefixes cause the current exact solver to abstain.

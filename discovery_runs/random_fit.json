@@ -1,0 +1,80 @@
+[
+  {
+    "seed": 14001,
+    "perm": [
+      0,
+      1,
+      2
+    ],
+    "ms": 2.639399841427803,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 0
+  },
+  {
+    "seed": 14002,
+    "perm": [
+      0,
+      2,
+      1
+    ],
+    "ms": 2.468799939379096,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 24
+  },
+  {
+    "seed": 14003,
+    "perm": [
+      1,
+      0,
+      2
+    ],
+    "ms": 2.417400013655424,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 24
+  },
+  {
+    "seed": 14004,
+    "perm": [
+      1,
+      2,
+      0
+    ],
+    "ms": 2.4890999775379896,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 12
+  },
+  {
+    "seed": 14005,
+    "perm": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.490099985152483,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 24
+  },
+  {
+    "seed": 14006,
+    "perm": [
+      2,
+      1,
+      0
+    ],
+    "ms": 2.372800139710307,
+    "count": 1,
+    "true_present": true,
+    "unanimous": 96,
+    "majority": 36
+  }
+]
