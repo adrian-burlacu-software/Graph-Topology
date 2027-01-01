@@ -20,3 +20,24 @@ python linked_eval.py --root aligned --score
 
 The two held-out adjacent operation pairs (4,6) and (6,5) remain absent from training. The primary new endpoint is getting all three answers correct after the same held-out continuation on all five paths to a common state. The original withheld-pair, familiar and longer-chain scores check for tradeoffs.
 
+
+## Five-path test and control
+
+Sample 4,096 cases per condition. For each, construct a direct initialization and four alternative histories of one to four links. Work backwards from a shared three-register state using the fact that each conditional bit flip is its own inverse. Draw the write order independently on each path. The continuation and physical addresses are identical across the five paths. Each path is queried for all three addresses. The strict score requires all 15 answers correct. Agreement requires five identical predicted triples, including shared mistakes. Repeated samples are possible in this finite space.
+
+* Heldout uses the original cyclic graph and a suffix (4,6) or (6,5). No prefix or prefix-to-suffix boundary contains a withheld pair.
+* Familiar uses a suffix (4,4) or (5,5) carrying a bit through both links.
+* Arbitrary uses independently drawn directed edges between distinct registers during the prefix. This breaks the training cycle. The suffix is a withheld pair as before.
+
+The last two paths are longer than the training limit once the continuation is included. This means the strict score tests both history dependence and extrapolation. The by_depth vector in each JSON separates the five path lengths. The internal path fraction is mean squared hidden-state variation across paths within each case divided by total variation at the meeting point. Smaller means less path sensitivity in these coordinates. It does not imply correctness.
+
+The writes control uses only the initial three SETs to group vectors in the penalty. This information is already observable in the input. It never uses the final triple for grouping. Its effective penalty magnitude may differ. All runs keep the same answer loss and update count.
+
+```powershell
+python reuse_eval.py --score
+python reuse.py --mode writes
+python linked_eval.py --root writes --score
+python reuse_eval.py --roots writes --score
+python reuse_eval.py --roots links writes aligned
+```
+
