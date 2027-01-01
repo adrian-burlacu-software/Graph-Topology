@@ -1,0 +1,14 @@
+{
+  "name": "norm",
+  "seed": 106,
+  "steps": 3000,
+  "size": 256,
+  "lr": 0.003,
+  "params": 9796,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.2",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seconds": 13.351172500057146,
+  "peak_bytes": 26513920
+}

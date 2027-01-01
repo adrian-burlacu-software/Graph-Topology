@@ -62,3 +62,26 @@ Run `python intervene.py` and then `python compare.py`. The latter reads only JS
 
 After observing the early probes, add an exploratory comparison to the exact answer for the edited sequence. This distinguishes predictable execution of the alternative operation from a generic loss of accuracy. Labels are computed only after selecting the edits and are never given to the model. An inference intervention measures reliance in fitted models, not whether another model could learn without that component.
 
+
+## 5. Confirmation results
+
+Each cell gives percent correct, mean ± sample standard deviation over ten training seeds. Seeds share cases, including all 4,096 examples of the primary test. The tests do not represent 40,960 independent input draws.
+
+| Condition | Normalized transition | GRU |
+|---|---:|---:|
+| Unseen pair, four operations | 100.00 ± 0.00 | 99.86 ± 0.10 |
+| Both versions of a corrected fact | 100.00 ± 0.00 | 99.75 ± 0.23 |
+| Eight additional distractors | 99.76 ± 0.60 | 91.73 ± 4.28 |
+| Exhaustive, no distractors | 100.00 ± 0.00 | 99.10 ± 0.62 |
+| Eight operations | 99.92 ± 0.08 | 99.53 ± 0.23 |
+| Sixteen operations | 87.64 ± 10.16 | 98.26 ± 0.88 |
+| Thirty-two operations | 53.21 ± 32.74 | 94.58 ± 4.23 |
+
+Replacing all learned matrices with zeros drops accuracy to 24.82%. Swapping only the corrected write's matrix changes the answer to the edited target in every case. Swapping the four operation matrices yields the edited answer in virtually every case (100.00% rounded). Swapping the bias or the distractor matrices alone leaves all original answers correct. The learned matrices carry the opcode's effect. These probes cannot establish that the bias can be removed during training.
+
+The normalized model used 9,796 parameters and 25.29 MiB peak allocated CUDA memory versus 9,412 and 40.85 MiB for GRU. Its training time was 12.90 versus 6.53 seconds, and a 256-example inference batch took 1.15 versus 0.33 ms. The GRU uses an optimized recurrent kernel while our Python loop materializes matrices and stores intermediate states.
+
+### Post-confirmation exploration
+
+Running `python stress.py --root pilot` after discovering the long-chain failure gave 99.83%, 100% and 100% at depth 32 for signed tanh. This motivated a separate ten-seed follow-up. Keep the original result visible and use additional independent sequences for long-chain comparisons.
+

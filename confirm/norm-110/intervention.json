@@ -1,0 +1,13 @@
+{
+  "clean": 1.0,
+  "zero_matrix": 0.2548828125,
+  "correction_matrix": 0.0,
+  "correction_edited": 1.0,
+  "correction_bias": 1.0,
+  "operations_matrix": 0.390869140625,
+  "operations_edited": 1.0,
+  "operations_bias": 1.0,
+  "noise_matrix": 1.0,
+  "noise_edited": 1.0,
+  "noise_bias": 1.0
+}
