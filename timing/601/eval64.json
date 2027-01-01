@@ -1,0 +1,152 @@
+{
+  "none": {
+    "correct": 1648,
+    "n": 2048,
+    "refreshes": 0,
+    "min_refresh": 0,
+    "max_refresh": 0,
+    "scores": 0,
+    "mac": 82870272,
+    "token_updates": 143360,
+    "ms": [
+      24.041800061240792,
+      24.916099850088358,
+      23.621700005605817
+    ]
+  },
+  "always": {
+    "correct": 2048,
+    "n": 2048,
+    "refreshes": 129024,
+    "min_refresh": 63,
+    "max_refresh": 63,
+    "scores": 0,
+    "mac": 547356672,
+    "token_updates": 917504,
+    "ms": [
+      116.44449993036687,
+      115.72999996133149,
+      117.17920005321503
+    ]
+  },
+  "period8": {
+    "correct": 2004,
+    "n": 2048,
+    "refreshes": 16128,
+    "min_refresh": 7,
+    "max_refresh": 8,
+    "scores": 0,
+    "mac": 140931072,
+    "token_updates": 240128,
+    "ms": [
+      121.31799990311265,
+      121.20559997856617,
+      121.07769981957972
+    ]
+  },
+  "cost8": {
+    "correct": 2042,
+    "n": 2048,
+    "refreshes": 27310,
+    "min_refresh": 13,
+    "max_refresh": 14,
+    "scores": 0,
+    "mac": 181186272,
+    "token_updates": 307220,
+    "ms": [
+      122.78059986419976,
+      123.26180003583431,
+      123.70539992116392
+    ]
+  },
+  "shuffle8": {
+    "correct": 1927,
+    "n": 2048,
+    "refreshes": 16128,
+    "min_refresh": 0,
+    "max_refresh": 18,
+    "scores": 129024,
+    "mac": 181186560,
+    "token_updates": 240128,
+    "ms": [
+      140.41109988465905,
+      141.07070001773536,
+      141.05489989742637
+    ]
+  },
+  "adaptive8": {
+    "correct": 1934,
+    "n": 2048,
+    "refreshes": 16128,
+    "min_refresh": 0,
+    "max_refresh": 58,
+    "scores": 129024,
+    "mac": 181186560,
+    "token_updates": 240128,
+    "ms": [
+      137.6616999041289,
+      137.97580008395016,
+      137.01599999330938
+    ]
+  },
+  "period4": {
+    "correct": 2042,
+    "n": 2048,
+    "refreshes": 32256,
+    "min_refresh": 15,
+    "max_refresh": 16,
+    "scores": 0,
+    "mac": 198991872,
+    "token_updates": 336896,
+    "ms": [
+      122.02070001512766,
+      122.0152999740094,
+      121.62280012853444
+    ]
+  },
+  "cost4": {
+    "correct": 2045,
+    "n": 2048,
+    "refreshes": 43438,
+    "min_refresh": 21,
+    "max_refresh": 22,
+    "scores": 0,
+    "mac": 239247072,
+    "token_updates": 403988,
+    "ms": [
+      121.10639992170036,
+      121.5508000459522,
+      120.45220006257296
+    ]
+  },
+  "shuffle4": {
+    "correct": 2015,
+    "n": 2048,
+    "refreshes": 32256,
+    "min_refresh": 4,
+    "max_refresh": 27,
+    "scores": 129024,
+    "mac": 239247360,
+    "token_updates": 336896,
+    "ms": [
+      140.80449985340238,
+      140.89420018717647,
+      139.78140009567142
+    ]
+  },
+  "adaptive4": {
+    "correct": 1986,
+    "n": 2048,
+    "refreshes": 32256,
+    "min_refresh": 0,
+    "max_refresh": 61,
+    "scores": 129024,
+    "mac": 239247360,
+    "token_updates": 336896,
+    "ms": [
+      137.24720012396574,
+      137.8685999661684,
+      136.87080005183816
+    ]
+  }
+}

@@ -20,10 +20,10 @@ def schedule(n,depth,mode,device):
     d = int(mode[-1])
     assert n%d==0
     k = n//d
-    if mode.startswith('shuffle'):
+    if mode.startswith(('shuffle','scramble')):
         rng = np.random.default_rng(90000+d)
         return torch.as_tensor(np.stack([rng.permutation(n) for _ in range(depth-1)]),device=device)
-    if mode.startswith('adaptive'):
+    if mode.startswith(('adaptive','block')):
         return None
     count = k + (n*SCORE/REFRESH if mode.startswith('cost') else 0)
     idx = torch.arange(round(count*(depth-1)),device=device)%n
@@ -42,9 +42,18 @@ def run(engine,model,x,mode,plan,trace=None):
         if mode=='always':
             h = engine.fresh(h)
             continue
-        if mode.startswith(('adaptive','shuffle')):
+        if mode.startswith(('block','scramble')):
+            d = int(mode[-1])
+            if i%d==0:
+                used = torch.zeros(n,dtype=torch.bool,device=h.device)
+            rank = model(h).flatten()
+            if mode.startswith('scramble'):
+                rank = rank[plan[i]]
+            idx = rank.masked_fill(used,-torch.inf).topk(n//d,sorted=False).indices
+            used[idx] = True
+        elif mode.startswith(('adaptive','shuffle')):
             idx = model(h).flatten().topk(n//int(mode[-1]),sorted=False).indices
-            if mode.startswith('shuffle'):
+            if mode.startswith(('shuffle','scramble')):
                 idx = plan[i][idx]
         else:
             idx = plan[i]
@@ -55,9 +64,11 @@ def run(engine,model,x,mode,plan,trace=None):
     return engine.logits(h).argmax(-1)
 
 
-def evaluate(seed,depth):
+def evaluate(seed,depth,blocked=False):
+    modes = [m+str(d) for d in (4,8) for m in ('block','scramble')] if blocked else MODES
+    prefix = 'blocked' if blocked else 'eval'
     folder = ROOT/str(seed)
-    path = folder/f'eval{depth}.json'
+    path = folder/f'{prefix}{depth}.json'
     if path.exists():
         return
     e = Engine(seed)
@@ -67,9 +78,9 @@ def evaluate(seed,depth):
     x,y = streams(2048,depth,882000+depth)
     x,y = x.to(DEVICE),y.to(DEVICE)
     n = len(x)
-    plans = {m:schedule(n,depth,m,DEVICE) for m in MODES}
+    plans = {m:schedule(n,depth,m,DEVICE) for m in modes}
     results = {}
-    for mode in MODES:
+    for mode in modes:
         trace = []
         p = run(e,model,x,mode,plans[mode],trace)
         if trace:
@@ -77,14 +88,14 @@ def evaluate(seed,depth):
         else:
             counts = np.full(n,depth-1 if mode=='always' else 0)
         calls = int(counts.sum())
-        scores = n*(depth-1) if mode.startswith(('adaptive','shuffle')) else 0
+        scores = n*(depth-1) if mode.startswith(('adaptive','shuffle','block','scramble')) else 0
         mac = n*((depth+3)*STEP+READ)+calls*REFRESH+scores*SCORE
         results[mode] = dict(correct=int((p==y).all(1).sum()),n=n,refreshes=calls,
             min_refresh=int(counts.min()),max_refresh=int(counts.max()),
             scores=scores,mac=mac,token_updates=n*(depth+6)+calls*6,ms=[])
     rng = np.random.default_rng(1200+seed)
     for _ in range(3):
-        for m in rng.permutation(MODES):
+        for m in rng.permutation(modes):
             sync()
             start = time.perf_counter()
             run(e,model,x,m,plans[m])
@@ -96,8 +107,12 @@ def evaluate(seed,depth):
 
 def report(seeds,depth):
     rows = [json.loads((ROOT/str(s)/f'eval{depth}.json').read_text()) for s in seeds]
+    for s,r in zip(seeds,rows):
+        extra = ROOT/str(s)/f'blocked{depth}.json'
+        if extra.exists():
+            r.update(json.loads(extra.read_text()))
     print('depth',depth,'seeds',seeds,'mean sd min refreshes MAC/input median_ms/batch')
-    for m in MODES:
+    for m in rows[0]:
         records = [r[m] for r in rows]
         v = records[0]
         a = np.array([100*r['correct']/r['n'] for r in records])
@@ -107,6 +122,10 @@ def report(seeds,depth):
 
 if __name__=='__main__':
     torch.set_num_threads(2)
+    if '--blocked' in sys.argv:
+        for seed in SEEDS:
+            for depth in (128,64):
+                evaluate(seed,depth,True)
     if '--score' in sys.argv:
         for seed in SEEDS:
             for depth in (128,64):
@@ -114,4 +133,5 @@ if __name__=='__main__':
     for d in (128,64):
         report(SEEDS[:5],d)
         report(SEEDS[5:],d)
+
 
