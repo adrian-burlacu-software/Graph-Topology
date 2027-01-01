@@ -1,0 +1,35 @@
+import unittest
+import numpy as np
+import torch
+from linked import training_batch
+from models import build
+from reuse import batch, objective, variance
+from test_linked import replay
+
+
+class ReuseTests(unittest.TestCase):
+    def test_matched_training(self):
+        for step in (0,501,1001,1503,3999):
+            x,y = training_batch(np.random.default_rng(42),128,step)
+            inputs,labels = batch(np.random.default_rng(42),128,step)
+            self.assertTrue(torch.equal(x,inputs))
+            self.assertTrue(torch.equal(y,labels[:,0]))
+            for row,(_,start,finish) in zip(x,labels.tolist()):
+                self.assertEqual(start,sum(int(op)*4**(2-int(dst)) for _,dst,op in row[:3]))
+                self.assertEqual(finish,sum(v*4**(2-j) for j,v in enumerate(replay(row))))
+
+    def test_no_inference_labels(self):
+        x,y = batch(np.random.default_rng(42),32,2004)
+        for name in ['signed','gru']:
+            model = build(name)
+            z,target,loss = objective(model,x,y,'aligned')
+            torch.testing.assert_close(model(x),z)
+            torch.testing.assert_close(z,objective(model,x,y.roll(1,0),'aligned')[0])
+            loss.backward()
+            self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
+
+    def test_within_state_variance(self):
+        h = torch.tensor([[0.],[2.],[10.],[10.]])
+        self.assertAlmostEqual(variance(h,torch.tensor([0,0,1,1])).item(),.5)
+        self.assertEqual(variance(h,torch.tensor([0,1,2,2])).item(),0.)
+

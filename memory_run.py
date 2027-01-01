@@ -15,7 +15,7 @@ def model_for(name):
     raise ValueError(name)
 
 
-def train(name,seed,root,steps,lr,batch_fn=training_batch):
+def train(name,seed,root,steps,lr,batch_fn=training_batch,objective=None,mode=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     path = Path(root)/f'{name}-{seed}'
@@ -32,8 +32,11 @@ def train(name,seed,root,steps,lr,batch_fn=training_batch):
         x,y = batch_fn(rng,256,i)
         x,y = x.to(device),y.to(device)
         optimizer.zero_grad(set_to_none=True)
-        z = model(x)
-        loss = torch.nn.functional.cross_entropy(z,y)
+        if objective is None:
+            z = model(x)
+            loss = torch.nn.functional.cross_entropy(z,y)
+        else:
+            z,y,loss = objective(model,x,y,mode)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
         optimizer.step()
@@ -42,7 +45,7 @@ def train(name,seed,root,steps,lr,batch_fn=training_batch):
             print(name,seed,i+1,torch.stack(curve[-100:]).mean(0).tolist(),flush=True)
     curve = torch.stack(curve).cpu().numpy()
     assert np.isfinite(curve).all()
-    cfg = dict(task=batch_fn.__module__,name=name,seed=seed,steps=steps,lr=lr,batch=256,device=device,
+    cfg = dict(mode=mode,task=batch_fn.__module__,name=name,seed=seed,steps=steps,lr=lr,batch=256,device=device,
                params=sum(p.numel() for p in model.parameters()),seconds=time.perf_counter()-start,
                last100=float(curve[-100:,1].mean()),torch=str(torch.__version__),numpy=np.__version__)
     if device=='cuda':
@@ -63,5 +66,6 @@ if __name__=='__main__':
     for seed in args.seeds:
         for name in args.models:
             train(name,seed,args.root,args.steps,args.lr)
+
 
 
