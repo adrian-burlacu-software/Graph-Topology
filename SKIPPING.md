@@ -53,3 +53,7 @@ python -m unittest -q
 ```
 
 Next test a cached rebuild for all arms using the 64 possible predicted triples, measuring parity and synchronized latency separately for seeds 602, 603 and 703.
+
+## Cached rebuilds
+
+Run `python skip_cache.py --score` after the above. All arms can index the same 64 canonical vectors (3 KiB FP32, 192 offline SET steps). This preserves the original 128-link predictions for both always and specialized adaptive. Median batch time fell to 60.54 ms for always and 42.02 ms for adaptive, averaging 315,072 and 200,729 online dense MACs respectively. On 602/603/703 adaptive took 73.00/74.20/73.84 ms against 61.41/60.34/60.94 ms for cached always. Alternating blindly took 41.76 ms pooled but changed 1,961 answers. The earlier recommendation still holds with caching.
