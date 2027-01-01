@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-**Latest experiment** — [Linked conditional operations](LINKED.md). On two withheld B → A → C chains, signed tanh answered all three queries correctly on 79.86% of histories, GRU on 71.25% and transformer on 50.12%. The GRU led on familiar pairs. All three struggled at sixteen links. Run python linked_eval.py and python linked_probe.py for saved results.
+**Latest experiment** — [Reusing a computed state](REUSE.md). A two-stage conditional update trained to align equivalent memories solved every sampled five-path case in three fresh runs. The same architecture with ordinary answer supervision averaged 84.20%. Alignment uses extra state-equivalence information during training. At 128 random links accuracy fell to 79.17%. Run python reuse_repeat.py and python reuse_stress.py for saved results.
+
+**Earlier experiment** — [Linked conditional operations](LINKED.md). On two withheld B → A → C chains, signed tanh answered all three queries correctly on 79.86% of histories, GRU on 71.25% and transformer on 50.12%. The GRU led on familiar pairs. All three struggled at sixteen links. Run python linked_eval.py and python linked_probe.py for saved results.
 
 **Previous experiment** — [Three registers with the query revealed last](MEMORY.md). The tuned GRU led on complete recall at four operations per register (97.61% vs 90.89%). Signed tanh led at sixteen independent operations per register (71.91% vs 55.61%), with substantial seed variation. Run python memory_eval.py --root delayed_confirm to inspect saved results.
 
@@ -54,6 +56,7 @@ The original runs used the default root runs for both training commands and eval
 All models received 3,000 AdamW updates of 256 examples, learning rate 0.003, default weight decay 0.01, gradient clipping at 1 and no dropout. The maximum training depth increases by one every 375 steps until four, cycling through available depths. The generator is independently seeded to replay identical batches. Final checkpoints only. Parameter counts range from 9,112 to 10,204. Equal update budgets do not imply equal compute.
 
 **Next experiment.** Repeat with ten fresh paired seeds and a validation-only learning rate sweep of identical size per model. Keep the GRU as the benchmark. Measure accuracy by depth and decoded state after each event to locate the first failing transition. Then vary overwrite positions and delay the query to test whether the same mechanism can manage several facts.
+
 
 
 

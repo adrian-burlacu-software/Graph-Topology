@@ -1,0 +1,61 @@
+{
+  "heldout": {
+    "all_five": 1.0,
+    "agreement": 1.0,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 1.0,
+    "path_fraction": 0.003680064110085368,
+    "total_variance": 0.5159736275672913,
+    "by_depth": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "familiar": {
+    "all_five": 1.0,
+    "agreement": 1.0,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 1.0,
+    "path_fraction": 0.003860869910567999,
+    "total_variance": 0.5167821645736694,
+    "by_depth": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "arbitrary": {
+    "all_five": 0.99560546875,
+    "agreement": 0.99560546875,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 0.999072265625,
+    "path_fraction": 0.007290563080459833,
+    "total_variance": 0.5137307643890381,
+    "by_depth": [
+      1.0,
+      1.0,
+      0.999267578125,
+      0.998291015625,
+      0.997802734375
+    ]
+  },
+  "fixed": {
+    "agreement": 1.0,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 1.0,
+    "path_fraction": 0.0030133991967886686,
+    "total_variance": 0.5140708684921265,
+    "by_depth": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "all_four": 1.0
+  }
+}

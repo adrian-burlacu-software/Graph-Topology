@@ -89,3 +89,37 @@ python reuse_repeat.py --train
 
 Replication keeps the paired training seeds 401–403 separate from development. It uses new five-path samples, with the same exhaustive fixed-length and linked checks. Run `python reuse_repeat.py` without the training flag to view stored metrics.
 
+
+## Fresh paired replication
+
+Across seeds 401–403, the two-stage update with alignment got every one of the 15 answers correct on every tested five-path case. Without alignment the same architecture averaged 84.20%. The paired gains were 14.84, 21.19 and 11.35 percentage points. All three seeds shared the same 4,096 sampled cases. These are new draws from a finite program space and may overlap earlier examples. The exhaustive tests necessarily reuse the same test population.
+
+| Outcome (%) | Answer loss alone | With state alignment |
+|---|---:|---:|
+| Five paths, withheld continuation | 84.20 ± 4.99 | 100.00 ± 0.00 |
+| Five paths, arbitrary prefix edges | 67.84 ± 8.43 | 99.26 ± 0.72 |
+| Four paths, fixed length | 90.68 ± 3.34 | 100.00 ± 0.00 |
+| Original exhaustive linked test | 98.56 ± 0.54 | 100.00 ± 0.00 |
+| Sixteen links, cyclic graph | 59.97 ± 10.89 | 99.81 ± 0.21 |
+
+All ± values denote sample SD across training seeds. At the point where paths meet, the fraction of internal variance associated with history fell from 8.55% to 0.42%. The models therefore both behaved more consistently and had more similar hidden states. This does not establish a unique representation of each state. Training on the laptop averaged 22.87 s with answer loss alone and 31.87 s with alignment, at 27.60 and 27.64 MiB peak allocated CUDA memory. The two versions use identical inference code.
+
+### Stress test beyond the training graph
+
+In a separate exploratory evaluation each edge independently selects one of six distinct directed source–destination combinations. Operations are uniform, and withheld pairs may recur. The graph is randomized throughout, including the final links. There are 2,048 new histories per length. Each requires all three answers correct. Training had at most four links and always followed a cycle.
+
+| Links | Answer loss alone | With state alignment |
+|---:|---:|---:|
+| 4 | 91.39 ± 3.52 | 99.97 ± 0.06 |
+| 16 | 44.84 ± 10.57 | 97.87 ± 1.98 |
+| 64 | 5.18 ± 3.76 | 89.23 ± 8.86 |
+| 128 | 2.52 ± 1.34 | 79.17 ± 16.59 |
+
+At 128 links the aligned runs scored 97.66%, 74.27% and 65.58%. Long chains amplify seed sensitivity. Run `python reuse_stress.py --score` to recreate these results with the replication weights, or omit the flag to summarize saved scores.
+
+### Decision
+
+Retain the two-stage update with state alignment for the next benchmark. The result depends on the combination: the original signed architecture was hurt by the same loss. Only the two-stage variants were repeated on the fresh seeds. The earlier GRU results are development comparisons, not a fresh-seed head-to-head. All tests use three registers and only 64 possible joint values. The training algorithm can identify equivalent states using privileged simulator information.
+
+The next test should remove the simulator's equality signal. Group histories by their answers to a small set of independently sampled future queries, then test on different continuations. Compare against both ordinary answer training and the simulator-assisted version at matched supervision budgets. This would test whether the model can discover which histories are interchangeable from observable outcomes.
+

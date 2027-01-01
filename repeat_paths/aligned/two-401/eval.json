@@ -1,0 +1,40 @@
+{
+  "new": {
+    "query": 1.0,
+    "complete": 1.0,
+    "B": 1.0,
+    "A": 1.0,
+    "C": 1.0,
+    "active_C": 1.0,
+    "inactive_C": 1.0,
+    "paired_C": 1.0,
+    "paired_all": 1.0,
+    "control_C": 1.0,
+    "first4": 1.0,
+    "first6": 1.0
+  },
+  "seen": {
+    "query": 1.0,
+    "complete": 1.0
+  },
+  "flow": {
+    "query": 1.0,
+    "complete": 1.0
+  },
+  "one": {
+    "query": 1.0,
+    "complete": 1.0
+  },
+  "uniform4": {
+    "query": 1.0,
+    "complete": 1.0
+  },
+  "uniform8": {
+    "query": 0.9999186197916666,
+    "complete": 0.999755859375
+  },
+  "uniform16": {
+    "query": 1.0,
+    "complete": 1.0
+  }
+}
