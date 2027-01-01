@@ -27,7 +27,7 @@ Two exploratory alternatives use the same nine hypothetical branches, split into
 ```powershell
 python futures.py --modes nine select
 python future_eval.py --score --modes plain self observed aligned nine select
-python future_audit.py --score
+python future_audit.py
 ```
 
 All scores use matched fresh samples from the same generator. The principal test uses 4,096 cases, each with a common state reached after zero to four operations. Every one of the three queries must be correct after every path and identical withheld suffix. The arbitrary test randomizes only the prefix edges. The longer random graph tests use 2,048 new cases per length and randomize all edges and actions. They measure complete recall of all three answers. The earlier linked test remains exhaustive.
@@ -41,6 +41,7 @@ After inspecting the first nine-question scores, fix the all-nine method and com
 
 ```powershell
 python future_repeat.py --train
+python future_audit.py --score
 ```
 
 Omit --train to read saved summaries. For the reference checkpoints in the earlier experiment, `python reuse_repeat.py --train` recreates seeds 401–403 before scoring. The random graph tests use new samples. The original exhaustive linked test is shared across experiments.
@@ -73,4 +74,44 @@ The share of hidden-state variance associated with history at the meeting point 
 The three observed answers never split two truly equal states, but about half of the pairs grouped together differed in their register values. With perfect answers, nine questions distinguished all 64 states on 2,873 of 3,000 draw sets. The selected triple did so on 1,921. The nine questions are sampled with replacement across triples, so some may repeat. These are diagnostics of the observation scheme, not proof that the model discovered a particular internal representation.
 
 The final audit is descriptive. It cannot show that high grouping precision was the sole cause of the improvement. Accurate predictors can themselves make better groups. In particular, even a model assigning identical answers to every history could get perfect agreement, which is why the endpoint demands correct answers.
+
+
+## Fresh replication results
+
+| Seed | Five paths, ordinary | Five paths, nine | 128 links, ordinary | 128 links, nine |
+|---|---:|---:|---:|---:|
+| 501 | 80.66% | 81.18% | 1.42% | 1.76% |
+| 502 | 89.50% | 99.95% | 6.93% | 79.88% |
+| 503 | 92.77% | 94.43% | 6.98% | 8.30% |
+| Mean | 87.65% | 91.85% | 5.11% | 29.98% |
+
+The average five-path gain was 4.21 percentage points using unrounded scores. Gains were positive in all three pairs, with most of the average improvement coming from seed 502. The agreement score was 91.99% versus 87.85% under ordinary training. On arbitrary prefixes, strict accuracy rose from 74.46% to 82.59%. The fraction of internal variance associated with history fell from 6.23% to 2.37%. On a new audit sample, nine-prediction grouping reached 92.76% precision and 89.48% recall.
+
+| Complete recall, fresh random graphs | Ordinary | Nine predictions |
+|---|---:|---:|
+| 4 updates | 92.76 ± 3.46 | 95.69 ± 4.97 |
+| 16 updates | 54.64 ± 22.60 | 67.55 ± 32.85 |
+| 64 updates | 14.49 ± 10.58 | 37.78 ± 45.95 |
+| 128 updates | 5.11 ± 3.20 | 29.98 ± 43.34 |
+
+All entries here are percentages with sample SD over seeds. The high variance at depth 128 makes a general long-chain claim premature. A uniform guess across the 64 possible triples would give 1.56% complete recall. Training averaged 21.90 seconds with nine predictions versus 17.52 seconds without them. No extra inference steps are required.
+
+### Conclusion
+
+The learner can derive useful approximate equivalence classes from its own predictions with one ordinary task answer per program. It still relies on an externally specified family of hypothetical branches, a grouping rule, and a synthetic world with only 64 possible joint values. It has not learned to invent its questions or rules. The experiment removes privileged state-equivalence labels from the self-trained arms. It does not remove all supervision.
+
+The nine-question result merits a larger paired replication. Next test whether waiting for predictions to stabilize before grouping reduces false matches and the frequency of long-chain failures. Keep a fixed training budget and report the worst seed as well as mean performance.
+
+### Reading saved results
+
+No training is required to read the JSON reports. Run the following in the repository.
+
+```powershell
+python future_eval.py --modes plain self observed aligned nine select
+python future_repeat.py
+python future_audit.py
+```
+
+For a full rerun, recreate the reference checkpoints first, then run the training and scoring commands above. Run the audit with --score last because it includes the fresh replication checkpoints.
+
 

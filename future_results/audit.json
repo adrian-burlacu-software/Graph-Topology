@@ -107,5 +107,28 @@
       "predicted_pairs": 59344,
       "hits": 57558
     }
+  ],
+  "nine_replication": [
+    {
+      "precision": 0.9149792063430371,
+      "recall": 0.7691289858860428,
+      "true_pairs": 61216,
+      "predicted_pairs": 51458,
+      "hits": 47083
+    },
+    {
+      "precision": 0.9376523805872882,
+      "recall": 0.9989055148980659,
+      "true_pairs": 61216,
+      "predicted_pairs": 65215,
+      "hits": 61149
+    },
+    {
+      "precision": 0.9301218804410911,
+      "recall": 0.9162800575013068,
+      "true_pairs": 61216,
+      "predicted_pairs": 60305,
+      "hits": 56091
+    }
   ]
 }

@@ -24,18 +24,18 @@ def separation():
 
 
 @torch.no_grad()
-def audit(mode,seed):
+def audit(mode,seed,offset=0):
     # Compare sampled non-identical histories, including all pairs of distinct
     # row indices. All labels below serve only to measure grouping quality.
     model = build('two')
     model.load_state_dict(torch.load(source(mode,seed)/'model.pt',map_location='cpu',weights_only=True))
     model.eval()
-    rng = np.random.default_rng(632619)
+    rng = np.random.default_rng(632619+offset)
     positive = predicted = matched = 0
     for step in range(120):
         x,y = sample(rng,256,1+step%4)
         h = model.trajectory(x[:,:-1])[:,-1]
-        q = bank(step+32000)
+        q = bank(step+32000+offset)
         if mode=='observed':
             ids = encode(observe(x[:,:-1],q[:3]))
         else:
@@ -57,10 +57,12 @@ if __name__=='__main__':
         data = dict(separation=separation())
         for mode in ('self','observed','select','nine'):
             data[mode] = [audit(mode,s) for s in range(401,404)]
+        data['nine_replication'] = [audit('nine',s,50000) for s in range(501,504)]
         Path('future_results/audit.json').write_text(json.dumps(data,indent=2))
     data = json.loads(Path('future_results/audit.json').read_text())
     print(data.pop('separation'))
     for mode,rows in data.items():
         print(mode,*(round(np.mean([r[key] for r in rows])*100,2)
                      for key in ('precision','recall')))
+
 
