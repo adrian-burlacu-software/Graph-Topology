@@ -1,0 +1,111 @@
+{
+  "separation": {
+    "self": {
+      "32": 1757,
+      "16": 396,
+      "64": 847
+    },
+    "select": {
+      "32": 1075,
+      "64": 1921,
+      "16": 4
+    },
+    "nine": {
+      "64": 2873,
+      "32": 123,
+      "16": 4
+    }
+  },
+  "self": [
+    {
+      "precision": 0.46235570355953537,
+      "recall": 0.8407006379766562,
+      "true_pairs": 61601,
+      "predicted_pairs": 112009,
+      "hits": 51788
+    },
+    {
+      "precision": 0.4478992884904997,
+      "recall": 0.8062856122465545,
+      "true_pairs": 61601,
+      "predicted_pairs": 110891,
+      "hits": 49668
+    },
+    {
+      "precision": 0.4583827599841835,
+      "recall": 0.8280222723657084,
+      "true_pairs": 61601,
+      "predicted_pairs": 111276,
+      "hits": 51007
+    }
+  ],
+  "observed": [
+    {
+      "precision": 0.5058425508503108,
+      "recall": 1.0,
+      "true_pairs": 61601,
+      "predicted_pairs": 121779,
+      "hits": 61601
+    },
+    {
+      "precision": 0.5058425508503108,
+      "recall": 1.0,
+      "true_pairs": 61601,
+      "predicted_pairs": 121779,
+      "hits": 61601
+    },
+    {
+      "precision": 0.5058425508503108,
+      "recall": 1.0,
+      "true_pairs": 61601,
+      "predicted_pairs": 121779,
+      "hits": 61601
+    }
+  ],
+  "select": [
+    {
+      "precision": 0.6300615406719188,
+      "recall": 0.8542718462362624,
+      "true_pairs": 61601,
+      "predicted_pairs": 83522,
+      "hits": 52624
+    },
+    {
+      "precision": 0.6507081779259561,
+      "recall": 0.8807973896527653,
+      "true_pairs": 61601,
+      "predicted_pairs": 83383,
+      "hits": 54258
+    },
+    {
+      "precision": 0.6722344822541119,
+      "recall": 0.8950504050258924,
+      "true_pairs": 61601,
+      "predicted_pairs": 82019,
+      "hits": 55136
+    }
+  ],
+  "nine": [
+    {
+      "precision": 0.96317907444668,
+      "recall": 0.8548075518254574,
+      "true_pairs": 61601,
+      "predicted_pairs": 54670,
+      "hits": 52657
+    },
+    {
+      "precision": 0.9751640037668992,
+      "recall": 0.9917858476323437,
+      "true_pairs": 61601,
+      "predicted_pairs": 62651,
+      "hits": 61095
+    },
+    {
+      "precision": 0.9699042868697763,
+      "recall": 0.9343679485722635,
+      "true_pairs": 61601,
+      "predicted_pairs": 59344,
+      "hits": 57558
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "select",
+  "task": "__main__",
+  "name": "two",
+  "seed": 403,
+  "steps": 4000,
+  "lr": 0.006,
+  "batch": 256,
+  "device": "cuda",
+  "params": 9832,
+  "seconds": 23.34539659996517,
+  "last100": 0.9957422018051147,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.2",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_bytes": 28932096
+}

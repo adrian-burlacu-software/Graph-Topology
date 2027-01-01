@@ -45,3 +45,32 @@ python future_repeat.py --train
 
 Omit --train to read saved summaries. For the reference checkpoints in the earlier experiment, `python reuse_repeat.py --train` recreates seeds 401–403 before scoring. The random graph tests use new samples. The original exhaustive linked test is shared across experiments.
 
+
+## Results on development seeds 401–403
+
+All scores are percentages. The five-path column includes the sample standard deviation over three training seeds. The same 4,096 sampled cases were used for each model, including the paired reference checkpoints. Every five-path success requires all 15 answers correct. Arbitrary means the same five-path test with unconstrained prefix edges. The longer tests require three correct answers on a single random graph history.
+
+| Training method | Five paths | Arbitrary | 16 links | 64 links | 128 links |
+|---|---:|---:|---:|---:|---:|
+| Ordinary answer only | 84.26 ± 4.98 | 67.35 | 44.21 | 5.92 | 2.57 |
+| Three predicted answers | 79.41 ± 2.94 | 61.08 | 18.99 | 1.61 | 1.42 |
+| Three observed answers | 76.91 ± 11.06 | 57.50 | 18.20 | 1.51 | 1.37 |
+| Select three of nine predictions | 85.02 ± 3.99 | 71.56 | 33.46 | 2.56 | 1.69 |
+| Match all nine predictions | 94.96 ± 5.24 | 89.14 | 77.16 | 38.41 | 20.05 |
+| Simulator state alignment | 100.00 ± 0.00 | 99.37 | 97.66 | 89.53 | 79.54 |
+
+The share of hidden-state variance associated with history at the meeting point fell from 8.58% under ordinary training to 2.40% with nine predictions. The privileged reference reached 0.42%. The models used the same number of optimizer steps and parameters. The nine-question method evaluates nine branches for each of two memory snapshots on 3,000 updates. These additional operations run during training only. Neither more predictions nor more data are needed at inference.
+
+### Group quality after training
+
+| Grouping method | Precision | Recall |
+|---|---:|---:|
+| Three predicted | 45.62% | 82.50% |
+| Three observed | 50.58% | 100.00% |
+| Selected triple | 65.10% | 87.67% |
+| All nine predicted | 96.94% | 92.70% |
+
+The three observed answers never split two truly equal states, but about half of the pairs grouped together differed in their register values. With perfect answers, nine questions distinguished all 64 states on 2,873 of 3,000 draw sets. The selected triple did so on 1,921. The nine questions are sampled with replacement across triples, so some may repeat. These are diagnostics of the observation scheme, not proof that the model discovered a particular internal representation.
+
+The final audit is descriptive. It cannot show that high grouping precision was the sole cause of the improvement. Accurate predictors can themselves make better groups. In particular, even a model assigning identical answers to every history could get perfect agreement, which is why the endpoint demands correct answers.
+
