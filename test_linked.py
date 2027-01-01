@@ -44,6 +44,17 @@ class LinkedTests(unittest.TestCase):
         self.assertEqual(active.sum().item(),len(x)//2)
         self.assertTrue(all(v==1. for v in diagnostic(x,y,y).values()))
 
+    def test_probes(self):
+        from linked_probe import probes
+        x,y = exhaustive(HIDDEN)
+        for i,z in enumerate(probes(x,y)):
+            actual = torch.tensor(list(map(replay,z)))
+            rows = torch.arange(len(x))
+            q = z[:,-1,1]
+            self.assertTrue(torch.equal(actual[rows,q],y[rows,q]))
+            if i==3:
+                self.assertTrue(torch.equal(actual[rows,x[:,3,1]],y[rows,x[:,3,1]]))
+
     def test_training(self):
         rng = np.random.default_rng(42)
         for i in (0,501,1001,1503,2004,3999):
@@ -61,5 +72,6 @@ class LinkedTests(unittest.TestCase):
         self.assertEqual(replay(row),[1,3,3])
         row[0,2] = 0
         self.assertEqual(replay(row),[0,2,1])
+
 
 
