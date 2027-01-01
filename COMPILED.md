@@ -14,3 +14,15 @@ Run `python compile_refresh.py --score` with the original eight learn3 checkpoin
 Seven interleaved synchronized passes after warmup, RTX 4060 Laptop GPU, 128 operations, stream 994001. All arms matched all 16,384 always-refresh outputs except blind unrefreshed vectors (1,992 changes). Always got 15,593 correct, including 1,396/2,048 for 603 and 1,909 for 703. All 20,736 possible pairs per model passed the hybrid equivalence check. The three previously slower seeds 602/603/703 took 5.63/5.83/5.76 ms with discrete iteration.
 
 The vector arms each use a 54 KiB FP32 table, run a neural update and read on the next link and use the discrete table for the final unpaired link. The discrete arm uses only a 9 KiB int64 transition table after the first prediction. Timings include event indexing and output decoding, exclude compilation and data transfer. The nearly identical matched vector timings attribute speed to precomputation. A learned skip decision adds no measurable advantage here. Storage grows exponentially with the number of registers. This is a finite-task optimization, preserving even the original mistakes.
+
+## Correcting the decoder using symmetry
+
+Run `python vote_refresh.py --score`. Canonical reads the three explicit SET tokens into slots and applies the compiled model from link one. Original uses the actual initial order neurally as before. Each table entry can also be decided by plurality over six reorderings of independent writes, six consistent renamings of register identities (including inverse mapping on outputs), or their 36 combinations. Ties use the first joint prediction among tied modes. The two six-vote arms have identical offline inference counts. Task labels are confined to the audit. This uses known task symmetries.
+
+| Model | Canonical errors / 1,152 | Order errors | Renaming errors | Original correct / 2,048 at 128 and 1,024 | Renaming correct |
+|---|---:|---:|---:|---:|---:|
+|603|4|2|0|1420, 513|2048, 2048|
+|703|1|1|0|1885, 1826|2048, 2048|
+|Other six, each|0|0|0|2048, 2048|2048, 2048|
+
+All 36-vote tables were exact too. All renaming tables matched the independent interpreter on every state and operation. Inductively this suffices for arbitrary lengths with valid explicit initial writes and this alphabet. Sampled checks used 2,048 fresh shared streams at each of 64, 128 and 1,024 links. This changes incorrect predictions by design and depends on a structured external decoder.
