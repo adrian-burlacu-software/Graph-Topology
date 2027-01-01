@@ -56,7 +56,7 @@ class Ordinary(nn.Module):
             self.out = nn.Linear(12,3)
 
     def forward(self,x,labels=None):
-        h = self.net(x)[0] if self.kind=='gru' else self.net(self.proj(x)+self.pos)
+        h = self.net(x)[0] if self.kind=='gru' else self.net(self.proj(x)+self.pos[:,:x.size(1)])
         return self.out(h[:,-1]).sigmoid()
 
 
@@ -104,7 +104,7 @@ def build(kind):
     return Ordinary(kind) if kind in ('gru','transformer') else Controller(kind)
 
 
-def train(kind,seed,root=ROOT,builder=build):
+def train(kind,seed,root=ROOT,builder=build,prefix=None):
     folder = root/f'{kind}-{seed}'
     if (folder/'model.pt').exists():
         return
@@ -112,6 +112,8 @@ def train(kind,seed,root=ROOT,builder=build):
     torch.manual_seed(seed)
     model = builder(kind)
     x,y,ops = cases('FF')
+    if prefix is not None:
+        pseudo = prefix(x,y)
     indices = torch.randint(len(y),(1200,128),generator=torch.Generator().manual_seed(seed))
     optimizer = torch.optim.AdamW(model.parameters(),lr=.006)
     curve = []
@@ -119,8 +121,13 @@ def train(kind,seed,root=ROOT,builder=build):
     for i,idx in enumerate(indices):
         if i==1000:
             optimizer.param_groups[0]['lr'] = .001
-        p = model(x[idx],ops[idx] if kind=='oracle' else None)
-        loss = F.binary_cross_entropy(p.clamp(1e-7,1-1e-7),y[idx])
+        if prefix is not None and i<400:
+            p = model(x[idx,:2])
+            label = pseudo[idx]
+        else:
+            p = model(x[idx],ops[idx] if kind=='oracle' else None)
+            label = y[idx]
+        loss = F.binary_cross_entropy(p.clamp(1e-7,1-1e-7),label)
         optimizer.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(),1.)
@@ -140,4 +147,5 @@ if __name__=='__main__':
             if '--train' in sys.argv:
                 train(kind,seed)
                 print(seed,kind,flush=True)
+
 
