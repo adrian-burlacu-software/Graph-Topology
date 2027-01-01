@@ -44,3 +44,33 @@ class RoutingTests(unittest.TestCase):
             b.load_state_dict(a.state_dict())
             self.assertTrue(torch.allclose(a(x,alter='hard'),b(x,alter='hard'),atol=1e-6))
 
+
+    def test_attention_cue_set(self):
+        from routing_attention import builder
+        model = builder('attn_expert').eval()
+        x,_,ops = cases('HH')
+        with torch.no_grad():
+            gates = model.gates(x[:,1:,3:],None)
+            self.assertTrue(torch.allclose(gates.sum(-1),torch.ones_like(gates[...,0])))
+            self.assertTrue(torch.equal(model(x),model(x,ops.roll(1,0))))
+
+    def test_prefix_recovery_all_splits(self):
+        from itertools import permutations
+        for perm in permutations(range(3)):
+            (x,y),(test,target) = data(55,perm)
+            self.assertEqual(len(torch.cat([x,test]).flatten(1).unique(dim=0)),1440)
+            self.assertEqual(len(torch.cat([x[:,1],test[:,1]]).unique(dim=0)),18)
+            w,func = robust(x,y)
+            self.assertTrue(torch.equal(decode(x,w,func),y))
+            self.assertTrue(torch.equal(decode(test,w,func),target))
+            self.assertTrue(torch.equal(consensus(x,y),decode(x[:,:2],w,func)))
+
+    def test_oracle_and_control_swap(self):
+        from routing_swap import audit
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(7)
+            report = audit(Controller('expert'))
+        self.assertEqual(report['HHHH']['n'],10368)
+        for key in ('F','H','HH','HHHH'):
+            self.assertEqual(report[key]['both'],report[key]['n'])
+

@@ -1,0 +1,12 @@
+{
+  "seed": 923,
+  "perm": [
+    1,
+    2,
+    0
+  ],
+  "fit": 560,
+  "omitted": 276,
+  "held": 179,
+  "induction_ms": 0
+}

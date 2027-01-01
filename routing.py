@@ -104,14 +104,14 @@ def build(kind):
     return Ordinary(kind) if kind in ('gru','transformer') else Controller(kind)
 
 
-def train(kind,seed,root=ROOT,builder=build,prefix=None):
+def train(kind,seed,root=ROOT,builder=build,prefix=None,dataset=None):
     folder = root/f'{kind}-{seed}'
     if (folder/'model.pt').exists():
         return
     folder.mkdir(exist_ok=True,parents=True)
     torch.manual_seed(seed)
     model = builder(kind)
-    x,y,ops = cases('FF')
+    x,y,ops = cases('FF') if dataset is None else dataset
     if prefix is not None:
         pseudo = prefix(x,y)
     indices = torch.randint(len(y),(1200,128),generator=torch.Generator().manual_seed(seed))
@@ -147,5 +147,6 @@ if __name__=='__main__':
             if '--train' in sys.argv:
                 train(kind,seed)
                 print(seed,kind,flush=True)
+
 
 

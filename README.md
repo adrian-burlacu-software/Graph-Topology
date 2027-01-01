@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-**Latest experiments** — [Learning local updates](SLOTS.md) and [compiling frozen models](COMPILED.md). With explicit slot routing, three small networks learned all 48 ordered updates from final answers. Weight-based calibration kept the routed GRU accurate for 1,024 operations across 32 slots. A shared feed-forward model matched the experts without calibration. The [verified skip experiments](SKIPPING.md) separate safe decisions from unverified generalization.
+**Latest experiment** — [Learning control from opaque commands](ROUTING.md). On five new splits with incomplete training histories, learned experts averaged 60.56% exact recall on withheld command pairs versus 53.26% for a routed shared model. A discrete estimator inferred the routing from the same raw observations and final answers. With those routes both neural cells reached 100%. This depends on known locality and fixed symbol roles.
+
+**Previous experiments** — [Learning local updates](SLOTS.md) and [compiling frozen models](COMPILED.md). With explicit slot routing, three small networks learned all 48 ordered updates from final answers. Weight-based calibration kept the routed GRU accurate for 1,024 operations across 32 slots. A shared feed-forward model matched the experts without calibration. The [verified skip experiments](SKIPPING.md) separate safe decisions from unverified generalization.
 
 **Earlier experiment** — [Learning from predicted consequences](FUTURES.md). Without privileged state labels, matching nine self-predicted outcomes raised five-path accuracy from 87.65% to 91.85% on three fresh seeds. Performance at 128 updates varied sharply. Run python future_repeat.py to read the replication.
 

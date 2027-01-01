@@ -75,3 +75,37 @@ Diagnostic only, after training, use simulator addresses, operator or both. Alig
 | Attention shared |39.51|54.44|54.93|82.64|40.83|27.51|
 
 Four withheld uses all 10,368 possible sequences. Fixing controls after joint training falls short of supplying controls throughout training. This suggests co-adaptation of the learned cell and controller. Replacing the whole control channel improves the attention shared arm the most.
+
+## Sparse paired replication and conclusion
+
+Run `python routing_confirm.py --train` and `python -m unittest -q`. Seeds 921–925 each have a new scrambled vocabulary and a different nonidentity permutation of the excluded operator for each edge. Train on 768 distinct familiar rows sampled without replacement, drawing identical minibatches with replacement for all six arms. Evaluate the 384 unused familiar rows separately from all 288 held compositions. Inferred arms use minimum disagreement only on those 768 rows and discard its Boolean rules. The two neural cells then train normally with the learned symbol permutation frozen. Role fitting averaged 3.98 ms in addition to the training times shown.
+
+| Arm | Fit % | Unused familiar % | Held % | Worst held % | Mean train s |
+|---|---:|---:|---:|---:|---:|
+| Transformer |99.56|67.92|29.86|25.69|5.23|
+| GRU |100|88.59|35.56|32.99|1.56|
+| Routed shared |72.63|71.88|53.26|50.35|1.78|
+| Routed experts |72.63|71.67|60.56|51.04|2.68|
+| Inferred shared |100|100|100|100|1.43|
+| Inferred experts |100|100|100|100|2.26|
+
+All 30 saved checkpoints were independently reloaded to verify held scores. The raw experts gained 7.30 points on average over the shared routed model and won all five pairs. The smallest win was only two histories. Combining the two original split cohorts and this changed-split cohort, the end-to-end experts won 13 of 15 pairs. These comparisons share a task family and are descriptive. No advantage remained with reliable inferred control.
+
+**Answer for this benchmark.** The same observable training pairs suffice to identify the controller and select a learned operation. The strongest result depends on a discrete estimator that assumes a single written bit, one other dependency, three binary functions and fixed cue roles. End-to-end learning alone did not reliably discover this structure. The neural expert mixture helps on average under imperfect control but is slower than shared. A claim of general superiority over attention or of unrestricted route discovery would exceed the evidence.
+
+### Reproduce all stages
+
+Use the repository Python environment with PyTorch and NumPy. Each training command resumes completed models. To regenerate from scratch keep the original evidence and use a separate clean copy without the six run directories or routing_stress. Per-run JSON is committed. Weights and training curves stay local.
+
+```powershell
+python routing.py --train
+python routing_eval.py --score
+python routing_prefix.py --train
+python routing_induce.py --train
+python routing_stress.py --score
+python routing_marginal.py --train
+python routing_attention.py --train
+python routing_swap.py --score
+python routing_confirm.py --train
+python -m unittest -q
+```
