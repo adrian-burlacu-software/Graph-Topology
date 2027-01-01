@@ -48,6 +48,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(torch.bincount(count).tolist(),[972*4,972*4,324*4,36*4])
         self.assertEqual(list(map(replay,x)),y.tolist())
 
+    def test_intervention(self):
+        from intervene import intervene
+        model = build('norm')
+        x = cases(4,True,32)[0]
+        mask = x[:,:,0]==x[:,:,1]
+        original = model(x)
+        other = x.clone()
+        other[:,:,2][mask] ^= 1
+        torch.testing.assert_close(intervene(model,x,mask,slice(None)),model(other))
+        torch.testing.assert_close(model(x),original)
+
     def test_gradients(self):
         x,y,_ = batch(np.random.default_rng(42),32,3)
         for name in ['norm','signed','sharpen','transformer','transition','overwrite','gated','gru']:
@@ -60,6 +71,7 @@ class Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
 
 
 
