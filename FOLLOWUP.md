@@ -101,3 +101,34 @@ python distance.py --score
 
 On a fresh checkout, use `python distance.py` without the flag to summarize saved scores. Scoring requires all 30 local checkpoints.
 
+
+## 7. Signed tanh results
+
+On the same cases used in Section 5 the signed tanh model achieved 99.98 ± 0.06% with one unseen pair, 99.96 ± 0.12% on both versions of a corrected fact, 99.75 ± 0.44% with extra distractors and 99.99 ± 0.02% on exhaustive noiseless four-operation streams. At 32 operations it reached 99.48 ± 1.43%. The weakest seed there scored 95.46%. This comparison follows model selection on the pilot length test.
+
+The signed model uses 9,796 trainable parameters and 25.29 MiB peak allocated CUDA memory. It took 12.45 ± 0.45 seconds per training run and 1.07 ± 0.01 ms per batch of 256 for inference. Its structure and parameter count match the normalized model, with the normalization replaced by an elementwise tanh. This comparison directly isolates that activation choice under this schedule. Saturation could help restore stable state patterns between updates, but these tests do not establish how the model represents each value.
+
+Zeroing the matrices left 24.86% accuracy. Swapping the corrected write's matrix led to the alternative answer 99.85% of the time. Swapping only the queried operation matrices led to the alternative sequence's answer 99.98% of the time. Changing distractor matrices left 99.98% correct against the original answer. This is strong behavioral evidence that the learned transition performs the operation.
+
+
+## 8. Independent length results
+
+The table shows percent accuracy across ten seeds (mean ± sample SD). All models trained on a maximum of four operations. Every row uses new test sequences, shared across models and seeds. Each sequence contains four distractors regardless of depth, so the distractor fraction declines at greater depths.
+
+| Operation sampling | Depth | Signed tanh | Normalized | GRU |
+|---|---:|---:|---:|---:|
+| One held-out pair | 4 | 99.98 ± 0.07 | 100.00 ± 0.00 | 99.88 ± 0.10 |
+| | 16 | 99.78 ± 0.62 | 87.67 ± 10.06 | 98.28 ± 0.87 |
+| | 32 | 99.58 ± 1.13 | 53.23 ± 32.99 | 94.77 ± 3.52 |
+| | 64 | 98.96 ± 2.78 | 41.66 ± 24.76 | 87.50 ± 7.07 |
+| | 128 | 97.99 ± 5.27 | 33.77 ± 15.91 | 77.70 ± 9.95 |
+| Independent uniform draws | 4 | 99.98 ± 0.06 | 100.00 ± 0.00 | 99.86 ± 0.10 |
+| | 16 | 99.72 ± 0.82 | 88.41 ± 9.76 | 94.65 ± 1.70 |
+| | 32 | 99.45 ± 1.70 | 53.91 ± 33.70 | 82.95 ± 5.45 |
+| | 64 | 98.90 ± 3.25 | 42.78 ± 26.67 | 65.33 ± 8.99 |
+| | 128 | 98.05 ± 5.66 | 35.35 ± 18.84 | 48.22 ± 9.86 |
+
+The paired gap against the GRU at uniform depth 128 was 49.83 ± 12.73 percentage points. Seven signed runs made zero errors there. Seed 110 reached only 82.01%. The model is slower than the GRU in this implementation. The training schedule was shared and the GRU did not receive an independent tuning budget. The main four-operation test was effectively saturated.
+
+**Recommendation.** Keep signed tanh as the lead candidate for this task. Repeat on a task that reveals the query after the stream, varies the number and timing of writes and includes more than four possible values. Give each architecture the same validation tuning budget and retain the length tests. The current model may be learning a very small state machine specialized to invertible operations. It does not yet demonstrate general reasoning, online rule creation or superiority on language tasks.
+

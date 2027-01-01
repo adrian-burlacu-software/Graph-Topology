@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-See [the follow-up](FOLLOWUP.md) for the signed transition model and paired GRU comparison.
+The **signed tanh transition** reached 99.98% on four-operation sequences with an unseen pair, alongside 99.86% for the GRU. On fresh sequences of 128 independently sampled operations it averaged 98.05% versus 48.22% for the GRU across ten paired seeds. Both trained on at most four operations. The GRU was faster.
+
+Read [the follow-up](FOLLOWUP.md) for the mechanism tests, failures, replication commands and limits. Run python compare.py and python distance.py to inspect the saved summaries without training. Checkpoints and per-step curves stay local.
 
 ## Original baseline
 
@@ -46,5 +48,6 @@ The original runs used the default root runs for both training commands and eval
 All models received 3,000 AdamW updates of 256 examples, learning rate 0.003, default weight decay 0.01, gradient clipping at 1 and no dropout. The maximum training depth increases by one every 375 steps until four, cycling through available depths. The generator is independently seeded to replay identical batches. Final checkpoints only. Parameter counts range from 9,112 to 10,204. Equal update budgets do not imply equal compute.
 
 **Next experiment.** Repeat with ten fresh paired seeds and a validation-only learning rate sweep of identical size per model. Keep the GRU as the benchmark. Measure accuracy by depth and decoded state after each event to locate the first failing transition. Then vary overwrite positions and delay the query to test whether the same mechanism can manage several facts.
+
 
 
