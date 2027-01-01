@@ -33,7 +33,10 @@ def infer(x,y):
         if len(candidates)!=1:
             raise ValueError('Ambiguous dependency')
         records.append(candidates[0])
-    records = torch.tensor(records)
+    return identify(cue,torch.tensor(records))
+
+
+def identify(cue,records):
     functions,op = records[:,2:].unique(dim=0,return_inverse=True)
     if len(functions)!=3:
         raise ValueError('Expected three distinct local functions')
@@ -77,4 +80,5 @@ if __name__=='__main__':
                 evaluate(kind,seed,ROOT,builder)
                 print(seed,kind,flush=True)
     report(ARMS,SEEDS,ROOT)
+
 

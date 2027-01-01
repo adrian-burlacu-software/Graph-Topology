@@ -1,0 +1,1442 @@
+[
+  {
+    "seed": 12041,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12041,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12041,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12041,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.10679997690022,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12041,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.830500015988946,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12041,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.620599862188101,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.318299962207675,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.16279979981482,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.30460013821721,
+    "correct": 288
+  },
+  {
+    "seed": 12041,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.01850014552474,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.9776000883430243,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12042,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.599500050768256,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.45440018363297,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.228500183671713,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.336300030350685,
+    "correct": 288
+  },
+  {
+    "seed": 12042,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.924699896946549,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.8157997876405716,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12043,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.788500092923641,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.412099977955222,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.355199867859483,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.31179996021092,
+    "correct": 288
+  },
+  {
+    "seed": 12043,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.1148999482393265,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12044,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12044,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12044,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.1044998429715633,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12044,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.8854000847786665,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12044,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.5855998285114765,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.462100125849247,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.175600130110979,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.16199998371303,
+    "correct": 288
+  },
+  {
+    "seed": 12044,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.019500153139234,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Expected three distinct local functions",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.991299843415618,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12045,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.6689999978989363,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.498400053009391,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.234000109136105,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.169099921360612,
+    "correct": 288
+  },
+  {
+    "seed": 12045,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.988599801436067,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12046,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12046,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12046,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.1526999771595,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12046,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.894400153309107,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 6.865199888125062,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.523200051859021,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.424900075420737,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.290300188586116,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.250300073996186,
+    "correct": 288
+  },
+  {
+    "seed": 12046,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.053999833762646,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12047,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12047,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12047,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.12940014898777,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12047,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.0004000291228294,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12047,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.560699988156557,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.534999866038561,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.261799855157733,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.247199933975935,
+    "correct": 288
+  },
+  {
+    "seed": 12047,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.126799922436476,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Unidentified cue",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.0325998086482286,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12048,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.510899841785431,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.299699820578098,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.207000136375427,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.165800012648106,
+    "correct": 288
+  },
+  {
+    "seed": 12048,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.945300053805113,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12049,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12049,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12049,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.1941999439150095,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12049,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.8625999111682177,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 6.699299905449152,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.508100053295493,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 7.430400000885129,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.138000076636672,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.436299860477448,
+    "correct": 288
+  },
+  {
+    "seed": 12049,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.009999964386225,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 192,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 192,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Tied local rule",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 384,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 384,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.1478000562638044,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 576,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 576,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 2.8164000250399113,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 768,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous changed register",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 768,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 3.576100105419755,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 960,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "reason": "Ambiguous dependency",
+    "correct": null
+  },
+  {
+    "seed": 12050,
+    "n": 960,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 4.4195998925715685,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 1152,
+    "method": "infer",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 8.27029999345541,
+    "correct": 288
+  },
+  {
+    "seed": 12050,
+    "n": 1152,
+    "method": "robust",
+    "split": [
+      2,
+      0,
+      1
+    ],
+    "ms": 5.01250009983778,
+    "correct": 288
+  }
+]

@@ -32,3 +32,18 @@ First replace the first 400 updates with prefix prediction using these targets, 
 In the second procedure infer the unique output coordinate changed by each familiar command. Find the other input coordinate which together with that destination determines its new bit. Group commands by the resulting four-entry Boolean functions. For each symbol, identify the role and value constant across all commands containing it. Freeze the resulting permutation, discard the functions and train both neural cells from scratch on the original final labels with the same 1,200 batches. No held inputs are needed. This is a discrete estimator with strong assumptions about locality, deterministic dependencies and a one-to-one codebook.
 
 Both induced arms recovered all six held routes and 100% FF, FH, HF and HH in all five seeds. Swapping source and destination gave 29.17% HH. Uniform operation weights gave 51.39%. Induced shared took 0.515 ms per HH batch and experts 0.769 ms. Training averaged 1.37 and 2.17 seconds respectively excluding induction. Both parameter totals include 90 frozen controller parameters. The 100% oracle result is attainable without supplied routing on this complete dataset, with no demonstrated advantage from separate experts once control is correct.
+
+## Sparse evidence and scrambled vocabularies
+
+Run `python routing_stress.py --score`. Use all six permutations of the operation withheld per edge, each with ten new random symbol permutations, and nested random FF subsets without replacement. Count successful fits out of 60. A success must return a codebook and get all 288 HH histories right. The controls abstain on ambiguous dependencies or codes. This audit directly executes the inferred Boolean functions, with no neural retraining.
+
+| Distinct FF histories | Strict consensus | Minimum disagreement |
+|---|---:|---:|
+|192|0|0|
+|384|0|33|
+|576|0|59|
+|768|24|60|
+|960|58|60|
+|1152|60|60|
+
+Minimum disagreement fits each first command by enumerating the six ordered pairs and all 16 binary functions and minimizing bit errors against final answers. It then uses the same symbol-role identification step. No returned model was wrong on this sweep, but abstentions are failures. Mean complete-data fitting times were 8.27 and 4.99 ms. Each trial changes alphabet and sampling, with only six distinct semantic splits. These are deterministic, noiseless observations.
