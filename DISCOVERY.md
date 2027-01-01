@@ -38,3 +38,9 @@ Run `python discover_stress.py`. Seeds 15001–15030 each receive new cue permut
 |768, 960 or 1152, each|30/30|30/30|28/30|
 
 Success requires all 288 held two-command histories exact. All failed trials abstained. No returned held map was wrong. Generated seeds 15005 and 15025 expose seven observable prefix classes even on the full grid. The eight-anchor algorithm cannot handle them. This is a solver limitation until identifiability is checked separately.
+
+## Were the seven-class failures ambiguous?
+
+Run `python discover_recheck.py`. For complete grids with seven classes assign distinct representative states to each class. The eighth physical state is either unused as an intermediate or shares one of seven signatures. In the first case each prefix has exactly one possible output. In the second, the signatures determine all eight states' outgoing transitions. Test each assignment against the supplied answers and deduplicate full maps.
+
+Both failures had a unique solution. On a separate 100 generated worlds (16001–16100), 96 had eight classes and four had seven. All 100 recovered all 12 familiar maps, all six held maps, all held changed-coordinate sets and influence matrices, and all 28,800 held two-command answers. This result uses a complete familiar grid. It does not repair the sparse solver at reduced coverage.
