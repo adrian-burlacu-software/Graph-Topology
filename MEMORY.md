@@ -26,3 +26,28 @@ Run `python memory_eval.py --score` after training, or `python memory_eval.py` f
 
 The first run gave very different training accuracy across models. To check sensitivity, give each model the same three learning rates (0.001, 0.003, 0.006) on seed 201. Select using only average complete recall on independent familiar validation histories with one to four operations per address. Retrain on fresh seeds 211–213 and use new test cases. The original seed 201 was inspected during development. Treat this as a follow-up, and preserve the original fixed-rate results.
 
+
+## Initial measurements
+
+Means ± sample SD across three seeds. Values are percentages of histories with every answer correct unless marked otherwise.
+
+| Measure | Signed tanh | GRU | Transformer |
+|---|---:|---:|---:|
+| Writes only | 100.00 ± 0.00 | 15.31 ± 10.16 | 100.00 ± 0.00 |
+| Familiar pairs | 98.93 ± 0.79 | 3.75 ± 2.59 | 26.04 ± 5.23 |
+| Withheld pairs, per query | 98.71 ± 0.72 | 31.09 ± 8.47 | 44.85 ± 4.55 |
+| Withheld pairs, all three | 96.12 ± 2.16 | 2.76 ± 1.63 | 9.10 ± 2.79 |
+| Both versions, all six | 94.06 ± 2.88 | 0.20 ± 0.28 | 4.82 ± 2.04 |
+| Sixteen operations per register | 85.79 ± 7.12 | 1.69 ± 0.34 | 1.51 ± 0.26 |
+
+## Replication commands
+
+Use the original memory directory from stage 1. Each rate gets exactly one development seed. Selection uses 2,048 validation histories for each depth with two extra SET events. Highest mean complete recall wins, ties favor the first rate in ascending order.
+
+```powershell
+python memory_run.py --seeds 201 --root tune_low --lr 0.001
+python memory_run.py --seeds 201 --root tune_high --lr 0.006
+python memory_select.py --train
+python memory_eval.py --root delayed_confirm --score --offset 100000
+```
+
