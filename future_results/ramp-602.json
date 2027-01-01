@@ -1,0 +1,50 @@
+{
+  "heldout": {
+    "all_five": 1.0,
+    "agreement": 1.0,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 1.0,
+    "path_fraction": 0.005697089713066816,
+    "total_variance": 0.6640735268592834,
+    "by_depth": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "arbitrary": {
+    "all_five": 0.99609375,
+    "agreement": 0.99609375,
+    "unanimous_wrong": 0.0,
+    "mean_complete": 0.99921875,
+    "path_fraction": 0.009831915609538555,
+    "total_variance": 0.6636925935745239,
+    "by_depth": [
+      1.0,
+      0.999755859375,
+      0.999267578125,
+      0.999267578125,
+      0.997802734375
+    ]
+  },
+  "linked": {
+    "query": 1.0,
+    "complete": 1.0,
+    "B": 1.0,
+    "A": 1.0,
+    "C": 1.0,
+    "active_C": 1.0,
+    "inactive_C": 1.0,
+    "paired_C": 1.0,
+    "paired_all": 1.0,
+    "control_C": 1.0,
+    "first4": 1.0,
+    "first6": 1.0
+  },
+  "4": 0.99951171875,
+  "16": 0.98974609375,
+  "64": 0.94384765625,
+  "128": 0.88818359375
+}

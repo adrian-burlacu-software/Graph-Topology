@@ -1,0 +1,7 @@
+{
+  "precision": 0.9311813664033352,
+  "recall": 0.9992867679240084,
+  "true_pairs": 61691,
+  "predicted_pairs": 66203,
+  "hits": 61647
+}
