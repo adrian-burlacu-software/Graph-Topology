@@ -10,7 +10,46 @@ For each frozen model enumerate the 64 possible predicted triples and 18 directe
 
 Fit a small neural classifier to these binary decisions and cache its predictions in a lookup table. Reject any false-safe decisions during compilation. At deployment the table needs the last prediction and the current operation only. No actual future inputs enter scoring. The training domain is exhaustive, so this is distillation on a finite domain. A directly tabulated simulation suffices too. The new histories test whether the policy preserves behavior, not generalization to unknown operations or a larger state space.
 
-## Resume
 
-Run `python skip.py` to fit pending gates. Existing base weights under futures/learn3 are required. The next step is matched evaluation against always, periodic and shuffled refresh, measuring exact disagreements and runtime. Keep weights local and commit compact results on experiment/conditional-transitions.
+## Paired results
 
+Eight frozen checkpoints (601–605 and 701–703) each saw the same 2,048 new histories per length. Exact recall requires all three values. Changed counts compare complete predictions with always refreshing. All eight classifiers fit every decision, so the guard made zero corrections.
+
+| Links | Policy | Mean exact % | Worst % | Changed | Refreshes/history | Dense MACs/history | Median batch ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+|128|Always|95.264|69.434|0|127|534528|113.55|
+|128|Checked gate|95.264|69.434|0|65.09|311638|124.68|
+|128|Matched periodic|88.269|48.926|1876|65.09|311638|88.98|
+|128|Matched shuffled|88.129|47.021|1871|65.09|311638|89.03|
+|128|Alternate|87.903|48.340|1961|64|307728|68.76|
+|64|Always|97.028|80.273|0|63|267264|56.50|
+|64|Checked gate|97.028|80.273|0|32.51|157500|62.16|
+|64|Matched periodic|92.950|68.555|1088|32.51|157500|44.58|
+|64|Matched shuffled|92.902|68.164|1109|32.51|157500|44.32|
+|64|Alternate|92.731|68.066|1164|32|155664|35.00|
+
+Periodic spreads each history's skip count evenly. Shuffled transplants schedules between histories, preserving total compute. Both are offline controls with planning excluded from latency. At 128 links periodic lost 1,335 correct predictions and gained 189. On seeds 701–703 alone, checked and always scored 97.559% versus periodic 85.856%. The gate preserves baseline mistakes too, including seed 603's 626 failed histories at 128 links.
+
+## Can the classifier extrapolate?
+
+Four-fold cross-fitting withheld 16 predicted triples per fold with all their operations. Combining only out-of-fold decisions without the guard missed 209 of 286 unsafe cases (602 missed 2/2, 603 missed 109/146, 703 missed 98/138). That changed 1,693 predictions at 128 links and reduced exact recall to 89.014%. Individual histories can visit several folds. This tests unseen decisions, with no evidence of reliable generalization. Keep exhaustive verification for this task.
+
+## Runtime follow-up
+
+The dynamic gate saves 48.75% of refreshes and 41.7% of dense multiply-accumulates at 128 links. Counts exclude precomputed rules, indexing and elementwise work. Latency includes live decisions. The first benchmark used three shuffled synchronized passes per seed after warmup on an RTX 4060 Laptop GPU.
+
+A second benchmark used five interleaved passes at 128 links. Specialization forces every odd refresh and uses the table on even links only. Five checkpoints have zero unsafe cases, allowing unconditional alternation there. Predictions still matched exactly across all eight. Specialized execution averaged 65.92 refreshes and 314,637 dense MACs. Pooled median batch times were 69.26 ms specialized, 124.56 ms dynamic and 112.73 ms always. The pooled result hides two groups. Per-seed specialized medians were 68–70 ms for the five unconditional models and 130–136 ms for the three requiring decisions, versus 112–115 ms always. Sparse row selection still costs time. For latency on this hardware, alternate on verified universal checkpoints and always refresh on the other three.
+
+## Reproduction
+
+Use the original frozen weights under futures/learn3. Commands reuse existing JSON. For fresh measurements use a clean copy without skip_runs and retain the original evidence. Gate weights stay local. Raw per-seed decisions, counts and timings are in skip_runs.
+
+```powershell
+python skip.py
+python skip_eval.py --score
+python skip_holdout.py --score
+python skip_fast.py --score
+python -m unittest -q
+```
+
+Next test a cached rebuild for all arms using the 64 possible predicted triples, measuring parity and synchronized latency separately for seeds 602, 603 and 703.
