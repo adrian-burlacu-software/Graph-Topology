@@ -64,3 +64,18 @@ class TestContext(unittest.TestCase):
         torch.testing.assert_close(small[1],large[1].gather(1,match.long().argmax(2)))
         torch.testing.assert_close(small[2],large[2])
 
+
+    def test_mask_isolation(self):
+        from context_counts import Masked
+        m = Masked('vary')
+        x = torch.randint(0,2,(4,48,6)).float()*2-1
+        y = torch.randint(0,2,(4,48)).float()*2-1
+        q = torch.randint(0,2,(4,6)).float()*2-1
+        z = m(x,y,q)
+        visible = torch.arange(48)[None,:]<m.counts[:,None]
+        torch.testing.assert_close(z,m(torch.where(visible[:,:,None],x,-x),torch.where(visible,y,-y),q))
+        m.eval()
+        for i,n in enumerate(m.counts.tolist()):
+            m.pairs = torch.triu_indices(n,n,1)
+            torch.testing.assert_close(z[i:i+1],m(x[i:i+1,:n],y[i:i+1,:n],q[i:i+1]))
+

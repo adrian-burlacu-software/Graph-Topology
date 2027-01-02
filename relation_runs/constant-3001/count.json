@@ -1,0 +1,58 @@
+{
+  "(False, 16)": {
+    "n": 2048,
+    "correct": 4224,
+    "exact": 53,
+    "selector": 546,
+    "dummy": 526
+  },
+  "(False, 32)": {
+    "n": 2048,
+    "correct": 5143,
+    "exact": 344,
+    "selector": 1677,
+    "dummy": 1071
+  },
+  "(False, 48)": {
+    "n": 2048,
+    "correct": 6225,
+    "exact": 806,
+    "selector": 2417,
+    "dummy": 845
+  },
+  "(False, 60)": {
+    "n": 2048,
+    "correct": 6624,
+    "exact": 1077,
+    "selector": 2704,
+    "dummy": 580
+  },
+  "(True, 16)": {
+    "n": 2048,
+    "correct": 4250,
+    "exact": 79,
+    "selector": 736,
+    "dummy": 644
+  },
+  "(True, 32)": {
+    "n": 2048,
+    "correct": 5029,
+    "exact": 273,
+    "selector": 1609,
+    "dummy": 1293
+  },
+  "(True, 48)": {
+    "n": 2048,
+    "correct": 5469,
+    "exact": 415,
+    "selector": 1943,
+    "dummy": 1309
+  },
+  "(True, 60)": {
+    "n": 2048,
+    "correct": 5739,
+    "exact": 574,
+    "selector": 2125,
+    "dummy": 1111
+  }
+}

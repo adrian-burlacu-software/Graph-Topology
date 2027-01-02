@@ -1,0 +1,329 @@
+{
+  "local": {
+    "present": {
+      "n": 2090,
+      "correct": 1474,
+      "shuffled": 1044,
+      "inverted": 1488,
+      "flips": 992,
+      "both": 943,
+      "placebo": 337,
+      "noise": 1094,
+      "confidence": 0.6673198342323303
+    },
+    "absent": {
+      "n": 2006,
+      "correct": 1014,
+      "shuffled": 1014,
+      "inverted": 1002,
+      "flips": 0,
+      "both": 0,
+      "placebo": 394,
+      "noise": 1012,
+      "confidence": 0.6399964094161987
+    },
+    "same": {
+      "n": 1045,
+      "correct": 685,
+      "shuffled": 513,
+      "inverted": 697,
+      "flips": 393,
+      "both": 364,
+      "placebo": 177,
+      "noise": 551,
+      "confidence": 0.661679744720459
+    },
+    "opposite": {
+      "n": 1045,
+      "correct": 789,
+      "shuffled": 531,
+      "inverted": 791,
+      "flips": 599,
+      "both": 579,
+      "placebo": 160,
+      "noise": 543,
+      "confidence": 0.6729599833488464
+    }
+  },
+  "large": {
+    "present": {
+      "n": 2087,
+      "correct": 1578,
+      "shuffled": 1012,
+      "inverted": 1567,
+      "flips": 1052,
+      "both": 1052,
+      "placebo": 447,
+      "noise": 1028,
+      "confidence": 0.6931122541427612
+    },
+    "absent": {
+      "n": 2009,
+      "correct": 995,
+      "shuffled": 989,
+      "inverted": 979,
+      "flips": 0,
+      "both": 0,
+      "placebo": 393,
+      "noise": 1006,
+      "confidence": 0.6549029350280762
+    },
+    "same": {
+      "n": 1069,
+      "correct": 637,
+      "shuffled": 534,
+      "inverted": 635,
+      "flips": 178,
+      "both": 178,
+      "placebo": 237,
+      "noise": 532,
+      "confidence": 0.6461176872253418
+    },
+    "opposite": {
+      "n": 1018,
+      "correct": 941,
+      "shuffled": 478,
+      "inverted": 932,
+      "flips": 874,
+      "both": 874,
+      "placebo": 210,
+      "noise": 496,
+      "confidence": 0.7424612045288086
+    }
+  },
+  "split": {
+    "present": {
+      "n": 2101,
+      "correct": 1413,
+      "shuffled": 1053,
+      "inverted": 1417,
+      "flips": 776,
+      "both": 726,
+      "placebo": 363,
+      "noise": 1048,
+      "confidence": 0.6583461761474609
+    },
+    "absent": {
+      "n": 1995,
+      "correct": 1014,
+      "shuffled": 1015,
+      "inverted": 1013,
+      "flips": 0,
+      "both": 0,
+      "placebo": 405,
+      "noise": 982,
+      "confidence": 0.6469400525093079
+    },
+    "same": {
+      "n": 1079,
+      "correct": 662,
+      "shuffled": 544,
+      "inverted": 666,
+      "flips": 308,
+      "both": 268,
+      "placebo": 178,
+      "noise": 551,
+      "confidence": 0.6470532417297363
+    },
+    "opposite": {
+      "n": 1022,
+      "correct": 751,
+      "shuffled": 509,
+      "inverted": 751,
+      "flips": 468,
+      "both": 458,
+      "placebo": 185,
+      "noise": 497,
+      "confidence": 0.6702689528465271
+    }
+  },
+  "swap": {
+    "present": {
+      "n": 2073,
+      "correct": 1309,
+      "shuffled": 1025,
+      "inverted": 1307,
+      "flips": 679,
+      "both": 627,
+      "placebo": 376,
+      "noise": 1006,
+      "confidence": 0.6551127433776855
+    },
+    "absent": {
+      "n": 2023,
+      "correct": 1006,
+      "shuffled": 978,
+      "inverted": 1015,
+      "flips": 0,
+      "both": 0,
+      "placebo": 383,
+      "noise": 1054,
+      "confidence": 0.6468791365623474
+    },
+    "same": {
+      "n": 1046,
+      "correct": 612,
+      "shuffled": 522,
+      "inverted": 619,
+      "flips": 274,
+      "both": 247,
+      "placebo": 200,
+      "noise": 509,
+      "confidence": 0.6460656523704529
+    },
+    "opposite": {
+      "n": 1027,
+      "correct": 697,
+      "shuffled": 503,
+      "inverted": 688,
+      "flips": 405,
+      "both": 380,
+      "placebo": 176,
+      "noise": 497,
+      "confidence": 0.6643272042274475
+    }
+  },
+  "parity": {
+    "present": {
+      "n": 2017,
+      "correct": 1368,
+      "shuffled": 1012,
+      "inverted": 1361,
+      "flips": 829,
+      "both": 753,
+      "placebo": 406,
+      "noise": 1038,
+      "confidence": 0.6616740226745605
+    },
+    "absent": {
+      "n": 2079,
+      "correct": 1050,
+      "shuffled": 1017,
+      "inverted": 1052,
+      "flips": 0,
+      "both": 0,
+      "placebo": 392,
+      "noise": 1043,
+      "confidence": 0.6410504579544067
+    },
+    "same": {
+      "n": 1032,
+      "correct": 665,
+      "shuffled": 497,
+      "inverted": 667,
+      "flips": 360,
+      "both": 316,
+      "placebo": 230,
+      "noise": 542,
+      "confidence": 0.6564746499061584
+    },
+    "opposite": {
+      "n": 985,
+      "correct": 703,
+      "shuffled": 515,
+      "inverted": 694,
+      "flips": 469,
+      "both": 437,
+      "placebo": 176,
+      "noise": 496,
+      "confidence": 0.6671214699745178
+    }
+  },
+  "four": {
+    "present": {
+      "n": 2067,
+      "correct": 1304,
+      "shuffled": 1022,
+      "inverted": 1316,
+      "flips": 809,
+      "both": 666,
+      "placebo": 361,
+      "noise": 1040,
+      "confidence": 0.6526219248771667
+    },
+    "absent": {
+      "n": 2029,
+      "correct": 1030,
+      "shuffled": 985,
+      "inverted": 1017,
+      "flips": 0,
+      "both": 0,
+      "placebo": 392,
+      "noise": 1001,
+      "confidence": 0.6377731561660767
+    },
+    "same": {
+      "n": 1026,
+      "correct": 611,
+      "shuffled": 504,
+      "inverted": 613,
+      "flips": 347,
+      "both": 276,
+      "placebo": 187,
+      "noise": 518,
+      "confidence": 0.6514036059379578
+    },
+    "opposite": {
+      "n": 1041,
+      "correct": 693,
+      "shuffled": 518,
+      "inverted": 703,
+      "flips": 462,
+      "both": 390,
+      "placebo": 174,
+      "noise": 522,
+      "confidence": 0.653822660446167
+    }
+  },
+  "unstructured": {
+    "present": {
+      "n": 2066,
+      "correct": 1000,
+      "shuffled": 1076,
+      "inverted": 1027,
+      "flips": 408,
+      "both": 181,
+      "placebo": 415,
+      "noise": 1030,
+      "confidence": 0.6320087313652039
+    },
+    "absent": {
+      "n": 2030,
+      "correct": 1036,
+      "shuffled": 1014,
+      "inverted": 1045,
+      "flips": 0,
+      "both": 0,
+      "placebo": 422,
+      "noise": 1008,
+      "confidence": 0.6300697326660156
+    },
+    "same": {
+      "n": 1026,
+      "correct": 497,
+      "shuffled": 530,
+      "inverted": 509,
+      "flips": 201,
+      "both": 94,
+      "placebo": 203,
+      "noise": 511,
+      "confidence": 0.6250866651535034
+    },
+    "opposite": {
+      "n": 1040,
+      "correct": 503,
+      "shuffled": 546,
+      "inverted": 518,
+      "flips": 207,
+      "both": 87,
+      "placebo": 212,
+      "noise": 519,
+      "confidence": 0.638837456703186
+    }
+  },
+  "distances": [
+    4.408904552459717,
+    0.9520009160041809,
+    4.6476216316223145
+  ]
+}

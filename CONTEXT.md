@@ -78,3 +78,14 @@ The forced curriculum can hurt with extra observations. Mixed training looks pro
 ## Variable observation counts
 
 Resume with `python -u context_counts.py`. Seeds 3001–3003, same mixed bank, same episodes. Both arms compute 48 positions and 1,128 pairs per episode. Constant masks down to 32. Vary uses 16, 24, 40, 48 equally within each batch. Masked examples cannot contribute to pair summaries or candidate selection. Both average 32 observed examples, with more valid pairs on average for variable counts. Test split quartets at 60 (primary), 32 (regression), plus local and standard transfer. Training never reaches 60.
+
+Exact quartet accuracy on 2,048 paired worlds. Worst is minimum over three seeds.
+
+| Observations | Split vary | Worst | Split constant | Worst | Local vary | Local constant |
+|---|---:|---:|---:|---:|---:|---:|
+|16|2.95|2.29|3.34|2.88|2.03|2.62|
+|32|14.70|14.06|12.94|11.28|17.35|16.02|
+|48|23.03|21.88|20.17|18.16|42.46|38.20|
+|60|34.20|32.62|28.76|27.49|57.11|52.28|
+
+At 60, split selector/distractor flip rates were 60.21/29.69% variable versus 53.53/28.08% constant. Single-query accuracy was 73.39 versus 70.56%. At ordinary 32-example split the variable arm slipped from 59.45 to 58.87% overall. The effect depends on evidence and test distribution. Tests verify masked predictions match individually truncated forward passes.
