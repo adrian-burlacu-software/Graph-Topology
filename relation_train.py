@@ -47,13 +47,13 @@ def build(k):
     return Meta(k) if k=='transformer' else Relate(k)
 
 
-def train(k,s,tables,steps=2400):
+def train(k,s,tables,steps=2400,builder=build):
     folder = ROOT/f'{k}-{s}'
     if (folder/'model.pt').exists():
         return
     folder.mkdir(exist_ok=True,parents=True)
     torch.manual_seed(s)
-    m = build(k).to(DEVICE)
+    m = builder(k).to(DEVICE)
     opt = torch.optim.AdamW(m.parameters(),lr=.003)
     w,ids = draw(s,64,steps)
     x = torch.tensor(X*2-1,dtype=torch.float32,device=DEVICE)
@@ -89,4 +89,5 @@ if __name__=='__main__':
     for s in SEEDS:
         for k in ARMS:
             train(k,s,y)
+
 
