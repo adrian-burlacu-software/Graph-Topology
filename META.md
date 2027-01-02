@@ -193,3 +193,20 @@ The seven-input weights achieved 98.73% query accuracy under random 32-shot supp
 ## Final generalization check
 
 Use fresh support draws on the entire three-variable bank and 4,096 new random five-variable rules. Pair identical training seeds and compare both training widths frozen on six and seven observed inputs. Score half-grid random support, then a targeted omission with every other relevant combination represented. Reveal one label and check the remaining outputs. The larger bank has fewer repetitions per combination, so it tests a distinct limit. No further fitting on these evaluations.
+
+## Fresh demonstration and five-variable check
+
+Run `python meta_final.py --score`. Width W denotes observed bits. K denotes essential bits, hidden from the model. For K=3 evaluate all functions and placements with fresh support. For K=5 generate 4,096 new fully dependent random tables, placing them randomly within the observed bits. Same frozen weight seeds 2401–2403. Half the grid provides random demonstrations. The separate targeted trial fills half the grid while representing every essential combination except one, then reveals one example from that combination. Score both possible answers when the counterfactual function also has K essential bits. Strict requires every remaining affected query and every other matched query to be correct for both functions. Each extra uninformative control gives 50% on affected queries.
+
+| W | K | Training width | Random query | Whole world | Worst seed whole | Reveal query | Strict paired |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|6|3|6|98.46|76.49|76.26|90.90|3.01|
+|6|3|7|98.66|85.99|85.32|98.01|82.80|
+|6|5|6|74.47|0.16|0.12|70.41|1.48|
+|6|5|7|75.09|0.35|0.27|78.61|5.30|
+|7|3|6|99.65|87.26|86.47|73.81|0|
+|7|3|7|99.77|94.39|93.68|85.33|1.36|
+|7|5|6|93.89|20.87|20.46|98.36|85.05|
+|7|5|7|94.01|24.62|22.17|99.74|94.87|
+
+Adding one irrelevant training axis replicated the original effect. The weakness reappears when there are four irrelevant variables at test (W=7, K=3). Random support has many redundant examples then, but the targeted condition asks one demonstration to determine fifteen remaining variants. No increase in training width made the neural procedure unrestricted.
