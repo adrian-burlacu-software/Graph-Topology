@@ -79,3 +79,41 @@ class TestContext(unittest.TestCase):
             m.pairs = torch.triu_indices(n,n,1)
             torch.testing.assert_close(z[i:i+1],m(x[i:i+1,:n],y[i:i+1,:n],q[i:i+1]))
 
+
+    def test_alignment(self):
+        from context_cross import features,raw
+        from context_align import Align
+        from context_fuse import Fusion
+        from context_one import make
+        x,q,t,ys = make(4800,8,32)
+        x,q,y = x.cpu(),q.cpu(),ys[0].cpu()
+        m = Learned()
+        g,v,r = features(m,x,y,q)
+        torch.testing.assert_close((g.softmax(1)*v).sum(1),m(x,y,q))
+        a = Align('given')
+        f = Fusion('fuse')
+        f.net.load_state_dict(a.net.state_dict())
+        h = raw(m,x,y,q)
+        torch.testing.assert_close(a(x,q,*h),f(torch.cat([g[:,:,None],v[:,:,None],r],2)))
+        altered = y.clone()
+        altered[:,0] *= -1
+        other = raw(m,x,altered,q)
+        # Excluding the probe's own candidate, agreement must only change sign.
+        torch.testing.assert_close(h[2][:,0,1:],-other[2][:,0,1:])
+        learned = Align('discover')
+        learned(x,q,*h).sum().backward()
+        self.assertTrue(learned.matrix.grad.abs().sum()>0)
+
+    def test_twins(self):
+        from context_one import make
+        from context_stress import stress
+        for n in (32,48,60,63):
+            x,q,t,(a,b,c) = make(75000,32,n)
+            self.assertTrue(((a!=b).sum(1)==1).all())
+            self.assertTrue(((a!=c).sum(1)==1).all())
+            self.assertFalse(((a!=b)&(a!=c)).any())
+        p,q,order,ys = stress(88000,128)
+        for a,b in ys.values():
+            self.assertTrue(((a!=b).sum(1)==32).all())
+            self.assertTrue((a[np.arange(len(q)),q]!=b[np.arange(len(q)),q]).all())
+

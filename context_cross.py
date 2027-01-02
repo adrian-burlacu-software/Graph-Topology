@@ -21,7 +21,7 @@ def raw(m,x,y,q,probes=8):
     key = ((x[:,i]+x[:,j])/2+1).long()
     cand = ((x[:,None]+queries[:,:,None])/2+1).long()
     weights = (score[cand].flatten(3).flatten(1,2)@m.basis[key].flatten(2).transpose(1,2))
-    weights = weights.view(b,probes+1,n,-1).exp_().mul_(allow[None,:,None])
+    weights = weights.view(b,probes+1,n,-1).exp()*allow[None,:,None]
     summary = weights.flatten(1,2)@values
     gate,logit = m.mix(torch.cat([summary.view(b,probes+1,n,12),
                                  y[:,None,:,None].expand(-1,probes+1,-1,-1)],3)).unbind(-1)

@@ -1,0 +1,97 @@
+{
+  "48": {
+    "discover": {
+      "n": 2048,
+      "global_correct": 1460,
+      "exception": 789,
+      "both": 415,
+      "flip": 629,
+      "placebo": 641
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1443,
+      "exception": 774,
+      "both": 392,
+      "flip": 615,
+      "placebo": 619
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1090,
+      "exception": 1002,
+      "both": 82,
+      "flip": 120,
+      "placebo": 176
+    }
+  },
+  "60": {
+    "discover": {
+      "n": 2048,
+      "global_correct": 1567,
+      "exception": 996,
+      "both": 672,
+      "flip": 829,
+      "placebo": 570
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1565,
+      "exception": 996,
+      "both": 665,
+      "flip": 817,
+      "placebo": 577
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1117,
+      "exception": 1013,
+      "both": 109,
+      "flip": 136,
+      "placebo": 157
+    }
+  },
+  "63": {
+    "discover": {
+      "n": 2048,
+      "global_correct": 1626,
+      "exception": 1128,
+      "both": 827,
+      "flip": 948,
+      "placebo": 548
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1630,
+      "exception": 1143,
+      "both": 838,
+      "flip": 951,
+      "placebo": 558
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1137,
+      "exception": 1004,
+      "both": 124,
+      "flip": 155,
+      "placebo": 166
+    }
+  },
+  "matrix": [
+    [
+      4.056885719299316,
+      -3.094113826751709,
+      2.0508596897125244
+    ],
+    [
+      -2.77610445022583,
+      2.9797823429107666,
+      -3.213069200515747
+    ],
+    [
+      2.337496757507324,
+      -3.0585777759552,
+      3.649662733078003
+    ]
+  ]
+}
