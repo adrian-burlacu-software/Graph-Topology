@@ -7,3 +7,22 @@ Freeze three paired seeds after 2,400 updates of 64 episodes. Each sees the same
 Compare the prior product encoder, Transformer and an exchangeable learned distance between unordered scalar pairs. Each of three distances starts equal. The network gets pair structure, coordinate alignment and additive distance across coordinates. It must learn which pairs to treat as alike. No solver or hidden masks enter inference.
 
 Test fresh local, larger constant changes, disjoint two-bit split, swap, parity-controlled, four-way and random matchings. Report partner present and absent separately, pooled accuracy, worst seed and label interventions. Inspect the three distances. The primary comparison is learned versus product on held context families. Random matching is a negative control.
+
+## Frozen evaluation
+
+Run `python context_eval.py`, then `python context_probe.py` and `python -m unittest -q`. Evaluation asserts no duplicate or complemented table within the complete bank plus 7 × 4,096 evaluation worlds. Percentages average three seeds on the same worlds. Worst is minimum learned seed with partner. Product and Transformer columns also require partner. All includes missing partners.
+
+| Family | Learned | Worst | Product | Transformer | Learned all | Learned absent | Reset | Permuted | Merge |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local |71.61|70.80|62.79|49.03|60.88|49.63|66.67|51.49|61.07|
+| Large |69.37|68.54|84.79|49.67|59.51|49.45|56.44|51.55|77.03|
+| Split |67.32|65.82|64.18|49.82|58.96|50.26|59.23|52.51|61.53|
+| Swap |64.36|64.12|65.05|50.26|57.53|50.75|57.03|51.09|62.43|
+| Parity |65.82|63.97|62.24|49.59|58.06|50.37|63.30|51.90|59.56|
+| Four |63.12|62.40|57.18|50.01|56.91|50.52|58.88|51.05|56.40|
+| Random |50.85|50.45|50.48|49.82|50.06|49.22|50.90|50.18|50.44|
+
+Starting from 4.48, the distance between two unchanged values (-- versus ++) reached 0.93–0.98. Distances to mixed pairs ended at 3.94–4.52. Reset restores initialization. Permuted rotates the learned distances. Merge makes unchanged values effectively identical. The last three columns use frozen readouts with partner present. Merge improves large transformations while hurting local rules. Permutation nearly removes transfer. Shuffling support answers gives 49.46–50.62% across learned tests with partner.
+
+On split, changing the partner answer flips 36.97% of predictions versus 16.99% for an unrelated answer. This is partial use of context. No evidence yet that the network can isolate the selector itself. The product encoder learns its projection. The Transformer here receives the same episodes and updates but has no pair scaffold and takes longer. Its chance result is specific to this training setup.
+
