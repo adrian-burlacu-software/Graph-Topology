@@ -34,3 +34,35 @@ class MetaTests(unittest.TestCase):
             self.assertTrue(all(torch.equal(v,before[n]) for n,v in m.state_dict().items()))
             self.assertTrue(all(p.grad is None for p in m.parameters()))
 
+
+    def test_graph_no_query_access(self):
+        from meta_axis import Axis
+        from meta_cube import Cube
+        x,y,_ = episodes(families()['mux'],98)
+        for k,cls in [('axis',Axis),('tied',Axis),('cube',Cube)]:
+            model = cls(k).to(x.device).eval()
+            a,b,q = x[:9,:32],y[:9,:32],x[:9,32]
+            with torch.no_grad():
+                logits = model(a,b,q)
+                torch.testing.assert_close(logits,model(a.flip(1),b.flip(1),q))
+                idx = [2,3,4,0,1,5]
+                torch.testing.assert_close(logits,model(a[:,:,idx],b,q[:,idx]),atol=2e-5,rtol=1e-4)
+                self.assertEqual(model.all_inputs(a,b).shape,(9,64))
+
+    def test_shell_counts(self):
+        from meta_probe import shuffle
+        x,y,_ = episodes(families()['parity4'],96)
+        z = shuffle(x[:,:32],y[:,:32],x[:,32],11,True)
+        d = (x[:,:32]!=x[:,32:33]).sum(2)
+        for j in range(7):
+            self.assertTrue(torch.equal(((d==j)*z).sum(1),((d==j)*y[:,:32]).sum(1)))
+
+    def test_disjoint_orbits(self):
+        from meta_orbits import orbit,proposed
+        from meta_shift import fingerprints
+        seen = set()
+        for v in proposed().values():
+            keys = fingerprints(orbit(v))
+            self.assertFalse(seen & keys)
+            seen.update(keys)
+

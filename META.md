@@ -116,3 +116,18 @@ Expert and pooled performance is consistent with a distance shortcut. Fully shuf
 ## Coordinate-sensitive neural update plan
 
 Let a neural network infer a weight for each axis of the input cube by pooling learned embeddings of neighboring observations across the episode. Retain the same training bank and one-query schedule. Compare a matched network forced to share the mean of these weights across coordinates. Repeat both clean and shell-shuffled tests. Reserve three further candidate families, a parity-controlled conditional branch, a majority of pairwise conjunctions and exactly two active inputs out of five. Drop any family with a training or earlier test equivalent under the full orbit check. No relevant-bit labels enter training.
+
+## Coordinate-sensitive results
+
+Run `python meta_axis.py --train --score`. At each coordinate the model averages learned embeddings of endpoint observations (missing, positive or negative) across cube edges. A neural controller produces a weight for each coordinate at each of four propagation layers. The tied control has identical parameters, initialization and draws, averaging weights across axes before each propagation. Neither sees which bits matter. Each family uses 128 held functions plus their output inversions checked against full relabeling orbits. Branch chooses XOR or OR of different bit pairs according to a third pair's parity. Conjunction requires two of three pairwise ANDs. Two requires exactly two active bits among five.
+
+| 32 demonstrations | Branch | Conjunction | Two | Mean |
+|---|---:|---:|---:|---:|
+| Coordinate weights |58.55|81.97|77.24|72.58|
+| Tied |55.51|83.64|57.48|65.54|
+| Cube |53.52|82.82|64.20|66.85|
+| Experts |55.71|86.14|60.29|67.38|
+| Pooled |58.54|85.91|62.70|69.05|
+| Transformer |57.65|83.33|58.02|66.33|
+
+Coordinate-weighted accuracy averaged 64.29/66.23/72.58/79.41/81.33% at 8/16/32/48/56 demonstrations. It won all three seed comparisons against tied (worst mean 71.11%). The benefit centers on Two. Shuffling within equal distances dropped Two to 55.07%, branch to 49.85% and left conjunction near 82%. At 32 shots the model solved 0/768 entire branch episodes, 0/768 conjunction and 2/768 Two. On familiar four-input worlds it reached 94.08% and solved 41.67% entirely. On the separate noisy control it scored 49.88%. The direct selector result was weaker than tied, 74.19 versus 81.57%.
