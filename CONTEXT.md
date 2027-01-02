@@ -119,3 +119,16 @@ The variable arm got 25.72% on exceptions at 32 and 24.35% at 60. Giving more ob
 ## Context-specific convention training
 
 Resume with `python -u context_exception.py`. Seeds 3101–3103 use identical three-bit changes, base labels, input samples and variable-count budgets. One arm draws independent signs for the eight contexts defined by untouched bits. The other shares one sign everywhere. Both are trained on 32,768 worlds. Evaluate on fresh two-bit changes at 32, 60 and 63, including four unseen context coordinates. Main endpoints are exception and typical accuracy at 63. A model that simply inverts the common rule cannot pass both.
+
+Independent training stayed near chance throughout the final 200 updates (49.66–50.29%). At 63, independent / universal scored 49.15 / 26.03% on exceptions and 50.29 / 82.02% on typical cases. Removing the bias without learning a predictive strategy is a failure.
+
+Run `python context_one.py`. The two worlds in each of 4,096 pairs differ at exactly one observed answer plus the hidden target. The placebo flips an equally close neighbor outside the context. It is an input perturbation, not necessarily a valid world. Rates are percentages at 63.
+
+| Training | Global | Exception | Both right | Critical flip | Placebo flip |
+|---|---:|---:|---:|---:|---:|
+| Independent |50.84|48.84|3.98|8.28|12.75|
+| Universal |81.08|26.26|10.78|14.23|10.06|
+| Variable |82.33|23.98|11.04|15.76|14.59|
+| Constant |80.94|35.95|20.91|24.94|14.53|
+
+The variable-count improvement on split routing does not transfer to reliable use of the one decisive answer.

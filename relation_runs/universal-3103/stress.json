@@ -1,0 +1,134 @@
+{
+  "32": {
+    "global": {
+      "n": 2048,
+      "correct": 3334,
+      "both": 1313,
+      "flip": 1340
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2241,
+      "both": 599,
+      "flip": 1005
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2097,
+      "both": 555,
+      "flip": 1061
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2042,
+      "both": 530,
+      "flip": 1066
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2018,
+      "both": 505,
+      "flip": 1040
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 1009,
+      "both": 116,
+      "flip": 1271
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 3239,
+      "both": 1249,
+      "flip": 1307
+    }
+  },
+  "60": {
+    "global": {
+      "n": 2048,
+      "correct": 3420,
+      "both": 1372,
+      "flip": 1372
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2640,
+      "both": 865,
+      "flip": 1138
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2591,
+      "both": 813,
+      "flip": 1083
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2512,
+      "both": 746,
+      "flip": 1028
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2381,
+      "both": 705,
+      "flip": 1077
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 908,
+      "both": 25,
+      "flip": 1190
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 3430,
+      "both": 1382,
+      "flip": 1382
+    }
+  },
+  "63": {
+    "global": {
+      "n": 2048,
+      "correct": 3423,
+      "both": 1375,
+      "flip": 1375
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2646,
+      "both": 866,
+      "flip": 1134
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2590,
+      "both": 795,
+      "flip": 1048
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2496,
+      "both": 733,
+      "flip": 1018
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2442,
+      "both": 750,
+      "flip": 1106
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 944,
+      "both": 41,
+      "flip": 1186
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 3409,
+      "both": 1361,
+      "flip": 1361
+    }
+  }
+}
