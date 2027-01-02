@@ -52,9 +52,9 @@ def measure(model,episode,k,mode):
                 nll=float(torch.nn.functional.softplus(-p*target).mean()))
 
 
-def evaluate(kind,seed,tests,root=ROOT,builder=Meta):
+def evaluate(kind,seed,tests,root=ROOT,builder=Meta,filename='scores.json'):
     folder = root/f'{kind}-{seed}'
-    file = folder/'scores.json'
+    file = folder/filename
     if file.exists():
         return
     m = builder(kind)
@@ -76,9 +76,9 @@ def evaluate(kind,seed,tests,root=ROOT,builder=Meta):
     print(kind,seed,round(result['seconds'],2),flush=True)
 
 
-def report(root=ROOT,kinds=KINDS,seeds=SEEDS,primary=PRIMARY):
+def report(root=ROOT,kinds=KINDS,seeds=SEEDS,primary=PRIMARY,filename='scores.json'):
     for kind in kinds:
-        rows = [json.loads((root/f'{kind}-{s}'/'scores.json').read_text())['scores'] for s in seeds]
+        rows = [json.loads((root/f'{kind}-{s}'/filename).read_text())['scores'] for s in seeds]
         def avg(names,key,metric='accuracy'):
             return np.array([np.mean([r[f][str(key)][metric] for f in names]) for r in rows])*100
         print(kind,'primary',np.round(avg(primary,32),2),'curve',np.round([avg(primary,k).mean() for k in SHOTS],2))
@@ -96,4 +96,5 @@ if __name__=='__main__':
             for k in KINDS:
                 evaluate(k,s,tests)
     report()
+
 
