@@ -131,3 +131,9 @@ Run `python meta_axis.py --train --score`. At each coordinate the model averages
 | Transformer |57.65|83.33|58.02|66.33|
 
 Coordinate-weighted accuracy averaged 64.29/66.23/72.58/79.41/81.33% at 8/16/32/48/56 demonstrations. It won all three seed comparisons against tied (worst mean 71.11%). The benefit centers on Two. Shuffling within equal distances dropped Two to 55.07%, branch to 49.85% and left conjunction near 82%. At 32 shots the model solved 0/768 entire branch episodes, 0/768 conjunction and 2/768 Two. On familiar four-input worlds it reached 94.08% and solved 41.67% entirely. On the separate noisy control it scored 49.88%. The direct selector result was weaker than tied, 74.19 versus 81.57%.
+
+## Coordinate intervention and final replication plan
+
+Run `python meta_rotate.py`. Rotate weights by each nonzero offset across the six axes without changing any other computation. Two falls from 77.24 to 48.01%, branch from 58.55 to 53.20%, familiar from 94.08 to 64.25% and majority from 74.42 to 66.30%. Conjunction increases from 81.97 to 83.77% and parity5 remains high at 96.73%. Correct assignment helps selectively.
+
+Final family test fixed before evaluation. Exhaust all functions depending on exactly one, two or three of six inputs, across all placements. The training bank contains only functions of exactly four or six essential inputs, so no tested rule can be a relabeling of a training rule. Use one fresh random demonstration ordering per world, paired across all frozen models. Primary score is the fraction of complete worlds recovered at 32 shots for three-input rules. Report all fits and controls. Also test if the coordinate model can expand from six to eight total input positions without parameter changes. This is a separate structural generalization test with modified input graph and no retraining.
