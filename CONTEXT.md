@@ -136,3 +136,7 @@ The variable-count improvement on split routing does not transfer to reliable us
 ## Evidence curriculum
 
 Resume with `python -u context_order.py`. Seeds 3201–3203. Give 800 batches each with five, four and then three changed bits, yielding 16, 8 and 4 pairs per context. The control permutes these exact batches so the observation counts, labels and queries are preserved. Fresh two-bit stress suite and one-answer counterfactual. Evaluate both accuracy on exceptions and accuracy on typical queries, with paired exact and placebo specificity.
+
+The ordered arm got both answers right in 30.40% of matched pairs versus 14.44% shuffled. Critical/placebo flips were 33.61/26.96 versus 18.59/16.81%. At 63 observations, ordered versus shuffled scored 48.32/46.32% exception, 78.69/63.02% typical and 60.30/55.21% parity-4. The gain on both answers is real in this sample but the exception remains near chance.
+
+Run `python context_width.py` for fresh independent-sign transfer. At 63 examples the ordered seeds scored 70.21, 68.95, 70.46% for two changed coordinates versus shuffled 50.05, 57.37, 64.06%. At 32 the ordered scores were 50.68, 50.05, 50.15%. On five changed coordinates at 63 the ordered model fell to 54.00, 58.84, 52.64%. All three learned penalties were high (6.67–7.48). This suggests overly local comparisons. Full evidence alone cannot rescue every family.

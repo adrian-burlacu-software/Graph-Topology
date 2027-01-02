@@ -1,0 +1,134 @@
+{
+  "32": {
+    "global": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    }
+  },
+  "60": {
+    "global": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    }
+  },
+  "63": {
+    "global": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity1": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity2": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity3": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "parity4": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "exception": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    },
+    "distant": {
+      "n": 2048,
+      "correct": 2048,
+      "both": 0,
+      "flip": 0
+    }
+  }
+}
