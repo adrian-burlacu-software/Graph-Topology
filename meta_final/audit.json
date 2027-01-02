@@ -1,0 +1,530 @@
+{
+  "6-3-6": [
+    {
+      "correct": 137482,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137176,
+      "absent_right": 306,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3331,
+        18
+      ]
+    },
+    {
+      "correct": 137380,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137102,
+      "absent_right": 278,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3312,
+        13
+      ]
+    },
+    {
+      "correct": 137269,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137002,
+      "absent_right": 267,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3306,
+        25
+      ]
+    }
+  ],
+  "6-3-7": [
+    {
+      "correct": 137672,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137406,
+      "absent_right": 266,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3703,
+        17
+      ]
+    },
+    {
+      "correct": 137770,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137490,
+      "absent_right": 280,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3770,
+        24
+      ]
+    },
+    {
+      "correct": 137502,
+      "queries": 139520,
+      "covered": 138840,
+      "covered_right": 137230,
+      "absent_right": 272,
+      "missing": [
+        4275,
+        85
+      ],
+      "solved": [
+        3718,
+        16
+      ]
+    }
+  ],
+  "6-5-6": [
+    {
+      "correct": 97777,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 65725,
+      "absent_right": 32052,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct": 97308,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 65244,
+      "absent_right": 32064,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "correct": 97759,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 65615,
+      "absent_right": 32144,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "6-5-7": [
+    {
+      "correct": 98204,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 65912,
+      "absent_right": 32292,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "correct": 98485,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 66318,
+      "absent_right": 32167,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        4,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "correct": 98584,
+      "queries": 131072,
+      "covered": 66810,
+      "covered_right": 66205,
+      "absent_right": 32379,
+      "missing": [
+        0,
+        0,
+        1,
+        0,
+        25,
+        175,
+        516,
+        944,
+        1093,
+        849,
+        376,
+        99,
+        18
+      ],
+      "solved": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        7,
+        2
+      ]
+    }
+  ],
+  "7-3-6": [
+    {
+      "correct": 486575,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 486575,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        6598
+      ]
+    },
+    {
+      "correct": 486624,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 486624,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        6615
+      ]
+    },
+    {
+      "correct": 486657,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 486657,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        6760
+      ]
+    }
+  ],
+  "7-3-7": [
+    {
+      "correct": 487054,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 487054,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        7148
+      ]
+    },
+    {
+      "correct": 487305,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 487305,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        7228
+      ]
+    },
+    {
+      "correct": 487171,
+      "queries": 488320,
+      "covered": 488320,
+      "covered_right": 487171,
+      "absent_right": 0,
+      "missing": [
+        7630
+      ],
+      "solved": [
+        7230
+      ]
+    }
+  ],
+  "7-5-6": [
+    {
+      "correct": 245688,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230300,
+      "absent_right": 15388,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        372,
+        341,
+        128,
+        34,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "correct": 246284,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230700,
+      "absent_right": 15584,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        380,
+        319,
+        109,
+        26,
+        4
+      ]
+    },
+    {
+      "correct": 246425,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230987,
+      "absent_right": 15438,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        398,
+        316,
+        103,
+        25,
+        3
+      ]
+    }
+  ],
+  "7-5-7": [
+    {
+      "correct": 246115,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230528,
+      "absent_right": 15587,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        392,
+        342,
+        122,
+        48,
+        3,
+        1
+      ]
+    },
+    {
+      "correct": 246684,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230812,
+      "absent_right": 15872,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        405,
+        437,
+        181,
+        60,
+        5
+      ]
+    },
+    {
+      "correct": 246503,
+      "queries": 262144,
+      "covered": 231380,
+      "covered_right": 230944,
+      "absent_right": 15559,
+      "missing": [
+        435,
+        1188,
+        1313,
+        836,
+        258,
+        59,
+        7
+      ],
+      "solved": [
+        412,
+        404,
+        158,
+        47,
+        8
+      ]
+    }
+  ]
+}

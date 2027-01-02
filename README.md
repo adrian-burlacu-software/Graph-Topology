@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-**Latest experiment** — [Discovering command effects](DISCOVERY.md). The learner recovered command behavior from two-command answers without known read or write rules. A discrete symmetry search recombined commands even when all state labels were scrambled. Direct neural expert predictions reached 25.93% on held histories. With deterministic constraints and graph transfer the shared model reached 100% in the same finite worlds.
+**Latest experiment** — [Frozen neural rule induction](META.md). After training on four- and six-variable rules, a neural network solved every remaining input in 85.99% of all 4,360 three-variable worlds with 32 demonstrations. On random five-variable rules, accuracy was 99.00% for represented combinations and 50.23% for absent ones. No symbolic solver or test-time optimization.
+
+**Previous experiment** — [Discovering command effects](DISCOVERY.md). The learner recovered command behavior from two-command answers without known read or write rules. A discrete symmetry search recombined commands even when all state labels were scrambled. Direct neural expert predictions reached 25.93% on held histories. With deterministic constraints and graph transfer the shared model reached 100% in the same finite worlds.
 
 **Previous experiment** — [Learning control from opaque commands](ROUTING.md). On five new splits with incomplete training histories, learned experts averaged 60.56% exact recall on withheld command pairs versus 53.26% for a routed shared model. A discrete estimator inferred the routing from the same raw observations and final answers. With those routes both neural cells reached 100%. This depends on known locality and fixed symbol roles.
 

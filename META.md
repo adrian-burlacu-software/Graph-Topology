@@ -1,5 +1,13 @@
 # Frozen neural rule induction across worlds
 
+## What transferred
+
+A frozen 10,561-parameter network learned to carry an answer across changes in irrelevant input bits. Its training bank contained 32,768 worlds depending on exactly four or six variables. With 32 demonstrations and no parameter updates, it answered every remaining query in **85.99% of all 4,360 three-variable worlds** embedded in six inputs. It correctly applied a single changed demonstration to all seven affected queries in both versions of **83% of 3,579 paired worlds**. These numbers come from the last fresh-support evaluation after exploratory architecture changes.
+
+The same model solved only **0.35% of 4,096 random five-variable worlds** at that budget. No world showed every relevant combination. Query accuracy was **99.00% when the relevant combination was represented and 50.23% otherwise**. This supports neural discovery of useful invariances in a finite domain. It leaves broad rule discovery across unrelated domains unproven.
+
+The strongest model uses a supplied graph connecting inputs that differ in one bit. It learns how much to use each direction using support examples. It has no symbolic solver, no answers to queries, no relevance labels and no test-time gradient updates. The original fixed expert mixture averaged 48.30% on the initial three unseen families. Even after changes, no model won across all families. Results below are in experiment order so the initial negative findings and exploratory decisions remain visible.
+
 ## Protocol fixed before training
 
 Each world is an unknown binary function on six observed bits. The model sees demonstrations (input and answer) and a different query input. Exact means the binary answer is correct. Also measure whether every unanswered input in a world is correct. This is a minimal local rule task. It does not supply or test instruction parsing, explicit slot routing or long-chain execution. There is no symbolic solver, fitted test-time parameter, state table available to the learner, or family identifier.
@@ -210,3 +218,31 @@ Run `python meta_final.py --score`. Width W denotes observed bits. K denotes ess
 |7|5|7|94.01|24.62|22.17|99.74|94.87|
 
 Adding one irrelevant training axis replicated the original effect. The weakness reappears when there are four irrelevant variables at test (W=7, K=3). Random support has many redundant examples then, but the targeted condition asks one demonstration to determine fifteen remaining variants. No increase in training width made the neural procedure unrestricted.
+
+## Coverage audit and interpretation
+
+Run `python meta_verify.py`. Reload and reproduce every per-world random-support count in the 24 final model/width/task evaluations. Both training banks were checked to contain 16,384 rules with four essential inputs and 16,384 with six. A coordinate is essential when at least one pair of inputs differing only at that coordinate gives different outputs. Only after inference, count how many queries share the values of the hidden relevant inputs with some demonstration. This diagnostic receives the simulator truth. Neither model prediction nor training gets this information.
+
+| Observed / essential bits | Whole coverage of relevant combinations | Mean missing combinations | Queries uncovered | Accuracy covered | Accuracy uncovered |
+|---|---:|---:|---:|---:|---:|
+|6 / 3|4275/4360|0.019|0.49%|98.95%|40.10%|
+|6 / 5|0/4096|7.844|49.03%|99.00%|50.23%|
+|7 / 3|7630/7630|0|0%|99.77%|–|
+|7 / 5|435/4096|1.878|11.74%|99.73%|50.94%|
+
+Accuracy columns use the seven-input training checkpoints. Random five-input tables leave effectively unpredictable values when a relevant combination is absent. High query accuracy can therefore coexist with poor whole-world scores. Conversely, success on a represented combination means generalization to previously unseen raw inputs through irrelevant changes, not necessarily extrapolation of the underlying computation beyond demonstrated cases.
+
+### Reproducibility
+
+Use the repository Python environment with PyTorch and NumPy. The recorded GPU was an RTX 4060 Laptop GPU running PyTorch 2.11.0+cu128. Run the scripts in report order. Each training command reuses completed checkpoints. Raw per-episode counts and configuration JSON are committed. Model weights and curves remain local. The cleanest short rerun of the final result is below. Use a clean copy without the run directories to regenerate rather than overwrite existing evidence.
+
+```powershell
+python meta_replicate.py --train --score
+python meta_reveal.py --score
+python meta_seven.py --train --score
+python meta_final.py --score
+python meta_verify.py
+python -m unittest -q
+```
+
+All benchmarks are synthetic. Rule families and input geometry are deliberately chosen. The number of trials includes equivalent signed and permuted cases, not independent samples of new scientific mechanisms. Different architectures have different inference costs. Exact repetition across devices is not guaranteed.
