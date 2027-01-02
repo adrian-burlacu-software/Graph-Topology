@@ -26,3 +26,7 @@ Starting from 4.48, the distance between two unchanged values (-- versus ++) rea
 
 On split, changing the partner answer flips 36.97% of predictions versus 16.99% for an unrelated answer. This is partial use of context. No evidence yet that the network can isolate the selector itself. The product encoder learns its projection. The Transformer here receives the same episodes and updates but has no pair scaffold and takes longer. Its chance result is specific to this training setup.
 
+
+## Two comparisons
+
+Resume with `python -u context_heads.py`. Fresh paired seeds 2701–2703, fresh suite 90000. Both arms compute two summaries with identical initial distances, readout initialization and episode streams. Tied averages the parameters before use. Independent heads can diverge through distinct readout gradients. Check whether independent heads improve both large changes and contextual families over tied, and whether their learned distances separate.
