@@ -172,3 +172,5 @@ Flat initialization failed in two seeds. At 63 observations, discovered / given 
 ## Fresh replication
 
 Resume with `python -u context_replica.py`. Train new ordered backbones 3301–3303 and four matched aggregation arms with the same prior data banks. Compare learned identity initialization (+1 on the diagonal and zero otherwise), learned zero initialization, supplied product equivalent and fixed identity. Reset restores identity after fitting. Primary outcome is exact paired accuracy at 63 on fresh worlds (122000). Check 48 and 60, worst seed and learned matrices. Completed seeds are skipped.
+
+At 63 the identity / flat / supplied / fixed identity / reset totals were 1,666 / 1,766 / 1,860 / 1,617 / 1,171 successful pairs out of 6,144 seed-world trials. Identity learned the qualitative comparison in two seeds versus one flat, yet accuracy was lower. Even supplied alignment ranged from 359 to 839 of 2,048. Identity initialization does not solve the variability.

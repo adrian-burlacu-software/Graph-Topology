@@ -1,0 +1,164 @@
+{
+  "48": {
+    "identity": {
+      "n": 2048,
+      "global_correct": 1194,
+      "exception": 895,
+      "both": 213,
+      "flip": 385,
+      "placebo": 380
+    },
+    "discover": {
+      "n": 2048,
+      "global_correct": 1250,
+      "exception": 867,
+      "both": 259,
+      "flip": 449,
+      "placebo": 472
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1241,
+      "exception": 923,
+      "both": 262,
+      "flip": 408,
+      "placebo": 445
+    },
+    "static": {
+      "n": 2048,
+      "global_correct": 1148,
+      "exception": 964,
+      "both": 136,
+      "flip": 208,
+      "placebo": 217
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1238,
+      "exception": 919,
+      "both": 260,
+      "flip": 411,
+      "placebo": 389
+    }
+  },
+  "60": {
+    "identity": {
+      "n": 2048,
+      "global_correct": 1223,
+      "exception": 876,
+      "both": 208,
+      "flip": 365,
+      "placebo": 304
+    },
+    "discover": {
+      "n": 2048,
+      "global_correct": 1242,
+      "exception": 882,
+      "both": 231,
+      "flip": 386,
+      "placebo": 340
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1340,
+      "exception": 891,
+      "both": 346,
+      "flip": 509,
+      "placebo": 413
+    },
+    "static": {
+      "n": 2048,
+      "global_correct": 1238,
+      "exception": 897,
+      "both": 226,
+      "flip": 365,
+      "placebo": 313
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1256,
+      "exception": 918,
+      "both": 254,
+      "flip": 382,
+      "placebo": 313
+    }
+  },
+  "63": {
+    "identity": {
+      "n": 2048,
+      "global_correct": 1242,
+      "exception": 884,
+      "both": 225,
+      "flip": 372,
+      "placebo": 295
+    },
+    "discover": {
+      "n": 2048,
+      "global_correct": 1272,
+      "exception": 888,
+      "both": 245,
+      "flip": 378,
+      "placebo": 312
+    },
+    "given": {
+      "n": 2048,
+      "global_correct": 1386,
+      "exception": 892,
+      "both": 359,
+      "flip": 488,
+      "placebo": 396
+    },
+    "static": {
+      "n": 2048,
+      "global_correct": 1271,
+      "exception": 890,
+      "both": 249,
+      "flip": 385,
+      "placebo": 310
+    },
+    "reset": {
+      "n": 2048,
+      "global_correct": 1299,
+      "exception": 935,
+      "both": 297,
+      "flip": 408,
+      "placebo": 290
+    }
+  },
+  "matrix": {
+    "identity": [
+      [
+        -3.1977736949920654,
+        4.056330680847168,
+        -3.435802698135376
+      ],
+      [
+        1.3668466806411743,
+        -0.1365833580493927,
+        0.4649410843849182
+      ],
+      [
+        -3.40462064743042,
+        3.9517834186553955,
+        -2.6551501750946045
+      ]
+    ],
+    "discover": [
+      [
+        -4.458110809326172,
+        3.8149499893188477,
+        -3.089317560195923
+      ],
+      [
+        0.3438432216644287,
+        -0.48810875415802,
+        0.48391202092170715
+      ],
+      [
+        -3.885162830352783,
+        4.08195686340332,
+        -3.9060423374176025
+      ]
+    ]
+  }
+}
