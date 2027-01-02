@@ -50,3 +50,17 @@ Run `python meta_neutral.py --train --score`. Reuse the same 16,384 original wor
 ## Neural geometry test plan
 
 Freeze the same broader bank, draws and optimizer. Use a neural message-passing model on the six-dimensional input cube, with one node per possible input and four rounds of learned local updates. Only demonstrated labels are present. Compare with the identical model on a fixed random permutation of the graph and the prior frozen expert and Transformer. This supplies input geometry and evaluates the entire finite domain internally. It is an architectural prior with extra computation. Reserve a signed weighted threshold, majority of three pairwise differences and an irregular count rule (counts 1, 4 or 6). Average these three at 32 shots. If a family overlaps a training table or its inversion, exclude that table from scoring. No tuning on this set.
+
+## Neural geometry results
+
+Run `python meta_cube.py --train --score`. All 64 weighted, 8 differences and 128 irregular tables were disjoint from the broader training bank up to inversion. These are signed versions of three families, not 200 independent mechanisms. The cube model embeds each node's observed label and availability, then uses four residual layers combining local activations with summed neighbor messages. No unseen labels enter the graph. The loss covers only the same single sampled training query. Scrambled reassigns the 64 nodes to random positions once, retaining graph degrees, architecture and optimizer. Both models compute all nodes internally.
+
+| 32 demonstrations | Weighted | Differences | Irregular | Mean | Worst seed mean |
+|---|---:|---:|---:|---:|---:|
+| Cube |69.68|47.59|67.29|61.52|60.46|
+| Scrambled |45.35|48.46|64.71|52.84|52.52|
+| Experts |78.47|82.29|64.05|74.94|74.66|
+| Pooled |79.85|77.88|64.64|74.12|73.87|
+| Transformer |75.24|47.32|53.96|58.84|58.23|
+
+The expert mean increased from 62.16 to 78.53% between 8 and 48 demonstrations. It fell to 49.73% after label shuffling at 32. The cube fell from 64.39% at 16 to 54.33% at 48. Whole-rule success on these three families was below 1% at 32 in every arm. On the exploratory parity5 test the cube reached 99.91% query accuracy and 97.47% whole-episode success. The scrambled control reached 45.45% and 0%. A targeted check will withhold nearby demonstrations to test whether local agreement explains this result.

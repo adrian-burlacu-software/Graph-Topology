@@ -42,7 +42,11 @@ def measure(model,episode,k,mode):
     index = torch.arange(n,device=x.device).repeat_interleave(m)
     q = x[:,k:].reshape(-1,6)
     ps = []
-    for i,ids in enumerate(index.split(1024)):
+    if hasattr(model,'all_inputs'):
+        full = model.all_inputs(x[:,:k],labels)
+        ps.append(full.gather(1,model.index(x[:,k:])).flatten())
+        index = index[:0]
+    for i,ids in enumerate(index.split(1024) if index.numel() else ()):
         ps.append(model(x[ids,:k],labels[ids],q[i*1024:i*1024+len(ids)]))
     p = torch.cat(ps).reshape(n,m)
     target = -y[:,k:] if mode=='inverted' else y[:,k:]
@@ -96,5 +100,6 @@ if __name__=='__main__':
             for k in KINDS:
                 evaluate(k,s,tests)
     report()
+
 
 
