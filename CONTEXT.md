@@ -146,3 +146,7 @@ Run `python context_width.py` for fresh independent-sign transfer. At 63 example
 Run `python context_cross.py`. Each of eight support positions serves as a temporary query. Mask every evidence pair touching that position. Use a soft dot product on signed coordinate products to align its candidate predictions with those of the actual query. Add the sum of bounded prediction agreements to candidate gate logits. Roll the agreements across candidates for a cost-matched control. This explicitly introduces an alignment bias and uses extra compute. Only observed support answers are used.
 
 On 1,024 new pairs, base / aligned / rolled solved both answers in 30.27 / 33.56 / 25.07%. Alignment helped two seeds and hurt seed 3202 (299 to 275 pairs). Fixed addition is unreliable. Next fit the aggregation using only answer loss and compare to identical training with misalignment.
+
+## Learned aggregation
+
+Resume with `python -u context_fuse.py` after ordered training. Freeze the three ordered backbones, generate 24,576 additional independent-sign worlds with 3–5 changed coordinates, 63 observations, 4 passes of shuffled batches of 128. Fit a shared candidate MLP using answer loss on gate and magnitude features and three moments of probe agreement. Rolled uses identical compute and examples with the probe information shifted by one candidate. Test on 4,096 new matched two-bit exception pairs. Backbones and aggregation weights stay local.
