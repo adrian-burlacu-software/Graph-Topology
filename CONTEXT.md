@@ -162,3 +162,7 @@ All three paired seeds improved over both controls on exact twins. Exact rates w
 ## Removing observations
 
 Run `python context_partial.py`. In 2,048 new matched pairs keep all three other points from the query context plus the placebo. Drop unrelated observations with nested random subsets. No refitting. Exact fused / rolled / backbone percentages were 20.85 / 13.05 / 17.64 at 32, 21.70 / 19.11 / 21.66 at 48, 41.83 / 26.43 / 29.18 at 60 and 52.38 / 29.23 / 31.33 at 63. At 48 the fused model flipped 32.00% for critical versus 30.73% for placebo. At 60 the rates were 47.56 versus 26.61%. The dependence on near-complete evidence persists even though the local clues are always available.
+
+## Learning alignment itself
+
+Resume with `python -u context_align.py`. Use the same frozen backbones and aggregation training data. Replace the signed product similarity by a shared 3 by 3 matrix comparing unordered scalar input pairs. All nine scores start at zero. Given freezes a matrix algebraically equivalent to the supplied comparison up to a softmax offset. Reset erases the trained matrix at evaluation. Test on fresh paired worlds at 48, 60 and 63. The architecture still provides coordinate correspondence, symmetry of each pair, the probe procedure and attention.

@@ -7,7 +7,7 @@ from context_train import ROOT
 from context_one import make
 
 
-def features(m,x,y,q,probes=8):
+def raw(m,x,y,q,probes=8):
     # Evaluate query and probe candidates with one shared bank of pair values.
     b,n,_ = x.shape
     i,j = torch.triu_indices(n,n,1,device=x.device)
@@ -25,14 +25,22 @@ def features(m,x,y,q,probes=8):
     summary = weights.flatten(1,2)@values
     gate,logit = m.mix(torch.cat([summary.view(b,probes+1,n,12),
                                  y[:,None,:,None].expand(-1,probes+1,-1,-1)],3)).unbind(-1)
+    return gate[:,0],logit[:,0],(logit[:,1:]*y[:,:probes,None]/2).tanh()
+
+
+def features(m,x,y,q,probes=8):
+    gate,logit,agreement = raw(m,x,y,q,probes)
+    b,n,_ = x.shape
+    queries = torch.cat([q[:,None],x[:,:probes]],1)
+    ids = torch.arange(-1,probes,device=x.device)
     # Product features are a supplied alignment bias. No partner indices are used.
     relation = queries[:,:,None]*x[:,None]
     sim = relation[:,0]@relation[:,1:].flatten(1,2).transpose(1,2)
     valid = ids[1:,None]!=torch.arange(n,device=x.device)
     att = (sim.view(b,n,probes,n)*4).masked_fill(~valid,-torch.inf).softmax(-1)
-    agreement = (logit[:,1:]*y[:,:probes,None]/2).tanh()
+
     reliability = (att*agreement[:,None]).sum(-1)
-    return gate[:,0],logit[:,0],reliability
+    return gate,logit,reliability
 
 
 def predict(g,v,r,mode):
