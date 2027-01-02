@@ -9,7 +9,7 @@ from context_train import ROOT,DEVICE
 from relation_data import X
 
 
-def make(seed=112000,n=4096):
+def make(seed=112000,n=4096,count=63):
     p,q,order,ys = worlds(seed,n)
     rows = np.arange(n)
     idx = np.random.default_rng(seed+1).permuted(order[:,:63],axis=1)
@@ -26,6 +26,13 @@ def make(seed=112000,n=4096):
     # Flip a different single neighbor, outside the query context.
     dummy = (distance==1)&~np.take_along_axis(group,idx,1)
     placebo = np.arange(63)==dummy.argmax(1)[:,None]
+    if count!=63:
+        retain = np.take_along_axis(group,idx,1)|placebo
+        priority = np.random.default_rng(seed+2).random(idx.shape)-retain
+        chosen = np.sort(priority.argsort(1)[:,:count],1)
+        idx,support,change,placebo = [np.take_along_axis(a,chosen,1)
+                                     for a in (idx,support,change,placebo)]
+        assert change.any(1).all() and placebo.any(1).all()
     def signed(a):
         return torch.tensor(2*a-1,device=DEVICE,dtype=torch.float32)
     return signed(X[idx]),signed(X[q]),signed(left[rows,q]),[signed(support^v) for v in (0,change,placebo)]

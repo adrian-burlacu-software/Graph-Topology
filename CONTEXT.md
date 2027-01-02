@@ -158,3 +158,7 @@ Resume with `python -u context_fuse.py` after ordered training. Freeze the three
 | Rolled |76.28|47.74|28.70|33.39|23.43|
 
 All three paired seeds improved over both controls on exact twins. Exact rates were 64.65, 43.31 and 50.00%. Extra supervision and compute versus the backbone are substantial. The rolled arm shares them. Results still rely on a supplied alignment operation and nearly complete evidence.
+
+## Removing observations
+
+Run `python context_partial.py`. In 2,048 new matched pairs keep all three other points from the query context plus the placebo. Drop unrelated observations with nested random subsets. No refitting. Exact fused / rolled / backbone percentages were 20.85 / 13.05 / 17.64 at 32, 21.70 / 19.11 / 21.66 at 48, 41.83 / 26.43 / 29.18 at 60 and 52.38 / 29.23 / 31.33 at 63. At 48 the fused model flipped 32.00% for critical versus 30.73% for placebo. At 60 the rates were 47.56 versus 26.61%. The dependence on near-complete evidence persists even though the local clues are always available.
