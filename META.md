@@ -42,3 +42,11 @@ Before scoring, fix three additional unseen families for comparison. Middle test
 On the three reserved families at 32 shots, expert accuracy rose from 53.40% to 68.85% (worst seed 68.57%). Pooled rose from 56.46% to 67.10%, Transformer from 55.77% to 63.41%. The shifted expert scored 75.15% middle, 78.71% adjacent and 52.69% pairs. With shuffled support labels it scored 55.98%, unrelated 50.49% and inverted support and targets 68.87%. Shuffling preserves the class count and can help on imbalanced families. It solved only one whole adjacent episode in 384 and no whole middle or pairs episodes.
 
 On exploratory majority/parity5/selector, shifted experts scored 81.03/51.12/68.68% and the Transformer 74.76/74.96/72.47%. Selector performance dropped for both. The training modification is a bias toward both agreement and disagreement, not family-independent learning. No parity label formula was used to generate the training examples.
+
+## Matched neutral control
+
+Run `python meta_neutral.py --train --score`. Reuse the same 16,384 original worlds in the same episode positions. Replace the other half with random six-input functions without the neighbor update. Both banks average 58.28% neighbor agreement. Their distributions across worlds differ. Neutral at 32 shots scored 57.40% experts, 58.50% pooled and 59.91% Transformer on the three confirmation families. The broader correlation bank gained 11.45, 8.60 and 3.50 points respectively. Middle was the largest single gain. Increasing dimensionality alone cannot account for this difference.
+
+## Neural geometry test plan
+
+Freeze the same broader bank, draws and optimizer. Use a neural message-passing model on the six-dimensional input cube, with one node per possible input and four rounds of learned local updates. Only demonstrated labels are present. Compare with the identical model on a fixed random permutation of the graph and the prior frozen expert and Transformer. This supplies input geometry and evaluates the entire finite domain internally. It is an architectural prior with extra computation. Reserve a signed weighted threshold, majority of three pairwise differences and an irregular count rule (counts 1, 4 or 6). Average these three at 32 shots. If a family overlaps a training table or its inversion, exclude that table from scoring. No tuning on this set.
