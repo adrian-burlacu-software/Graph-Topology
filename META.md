@@ -167,3 +167,14 @@ Run `python meta_replicate.py --train --score`. Reuse the same 4,360 distinct th
 Withhold all eight inputs sharing a randomly chosen relevant combination. Ensure each of the other seven combinations has at least four demonstrations, 32 total. At evaluation the coordinate model scored 99.992% over the 24 unobserved inputs from represented combinations and 42.48% over the missing eight, versus 96.51% and 46.35% tied. For 3,622 cases the function that inverts only that missing answer still depends on all three relevant inputs. Both worlds have identical demonstrations. Testing both members gave exactly 28,976/57,952 for every frozen model, as required by indistinguishability. The single-world distribution need not be balanced conditional on the observations. No unobserved combinations are passed to the learner.
 
 Next intervention. Reveal one example of the missing combination, with the other seven queries fixed. Compare against one extra example of a represented combination, matched at 33 demonstrations. Evaluate both members of the 3,622 pairs and test whether predictions reverse correctly without changing other answers.
+
+## One-example counterfactual test
+
+Run `python meta_reveal.py --score`. Choose one of the eight hidden inputs at random. Compare adding its label with adding another represented example. Both models receive 33 examples. The paired label change should reverse the seven remaining hidden predictions and preserve the same 23 other test answers. Score both members of all 3,622 pairs, averaged over fresh seeds.
+
+| Model | Control | Reveal | Distance 1 | Distance 2 | Distance 3 | Other answers correct | All seven in both worlds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Coordinate |50|91.03|99.96|97.77|43.97|99.99|3.29|
+| Tied |50|69.64|85.08|60.33|51.25|95.39|0.42|
+
+The reveal changes 86.44% of the coordinate model's predictions on affected inputs and 0.023% elsewhere. Averages conceal a major weakness at the farthest input. In the original augmented bank every rule has at most two irrelevant axes. A follow-up will compare training those same rules with an extra randomly placed irrelevant coordinate. Hold the final 6-bit evaluation fixed. This is exploratory since the distance-three failure motivated it. No three-variable training rules will be used.
