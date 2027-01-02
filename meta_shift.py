@@ -26,7 +26,7 @@ def fingerprints(y):
     return set(np.packbits(y^y[:,:1],axis=1).view('V8').ravel().tolist())
 
 
-def augmented():
+def augmented(neutral=False):
     base = banks()[0]
     excluded = set.union(*(fingerprints(y) for y in {**families(),**confirm()}.values()))
     rng = np.random.default_rng(81552)
@@ -35,7 +35,8 @@ def augmented():
     for direction in (1,-1):
         # Random outcomes, resampled toward agreement or disagreement with neighbors.
         y = rng.integers(2,size=(20000,64),dtype=np.int8)*2-1
-        for j in rng.permutation(64):
+        order = rng.permutation(64)
+        for j in ([] if neutral else order):
             vote = y[:,edges[j]].sum(1)*direction
             y[:,j] = np.where(vote==0,y[:,j],np.sign(vote))
         y = ((y+1)//2).astype(np.int8)
@@ -75,4 +76,5 @@ if __name__=='__main__':
     if '--show' in sys.argv:
         report(BASE,ARMS,SEEDS,NEW,filename='shift.json')
         report(ROOT,ARMS,SEEDS,NEW)
+
 
