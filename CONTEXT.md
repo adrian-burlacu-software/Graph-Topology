@@ -46,3 +46,7 @@ Run `python context_selector.py`. Each of 4,096 new worlds per condition has fou
 | Transformer |50 / 50|0 / 0|0 / 0|0 / 0|
 
 Independent heads fail to improve exact quartet accuracy. They can separate similarity scales but pool all coordinate information before the nonlinear readout. Test whether retaining per-coordinate evidence improves sensitivity to the right intervention.
+
+## Coordinate evidence
+
+Run `python -u context_axis.py` to train and score seeds 2801–2803. Both arms multiply learned answer features by each support pair midpoint and align the result to the query sign. This introduces a coordinate comparison bias. Axis applies a shared nonlinear map before averaging coordinates. Pooled averages first then broadcasts for the same layer and tensor shapes. Primary endpoint is exact split quartet accuracy (93001), with standard suite 94000 to check regressions.
