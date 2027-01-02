@@ -2,6 +2,10 @@
 
 The previous random-table test left many queries unidentifiable. This test separates that information limit from failure to infer an available relation. The only learner inputs are 32 raw six-bit demonstrations, their binary labels and a query. No supplied graph, transformation labels, solver, fitted test parameters or inference-time search.
 
+## Main finding
+
+The best network scored **64.82% overall** on 12,288 previously unseen fixed-transformation worlds, averaged across three training seeds. The query’s related demonstration was present in 6,220 of them. Accuracy was **78.95% with that evidence** and **50.34% without it**. Context-dependent transformations and coordinate swaps gave about 60% even with the evidence. Initializing attention to favor close matching relations was critical. This establishes some transfer within a structural prior, without showing that a neural network can discover the comparison procedure itself.
+
 ## Protocol before training
 
 Each world pairs every input with another by changing an unknown nonempty subset of its six bits. A fresh random answer is drawn for each pair. The two members agree or disagree according to a single hidden convention chosen per world. Exclude accidental extra symmetries when constructing the banks. This ensures a unique generating relation. Use training subsets of size one through three and reserve sizes four through six. Randomize all signs and demonstration ordering. Compare a standard raw Transformer with a neural relation model. Its prior is to compare pairs of examples using a shared representation and attention. It receives no indication which comparisons matter. Ablate the representation. Use three paired seeds, fresh worlds, 32 demonstrations and a single query target per training episode.
@@ -58,3 +62,36 @@ The probe samples hidden subsets uniformly across the union of sizes 4–6, so m
 ## Additional intervention
 
 Hold fixed the query, all demonstration inputs, the partner's label and the number of positive demonstrations. Change other labels to imply the opposite convention in the same world structure. Measure correctness on both versions to distinguish inference of the convention from copying the partner or responding to label counts.
+
+## Changing the answer convention while keeping the partner fixed
+
+Run `python relation_twin.py`. Each of 2,048 new trials per family contains eight completed pairs plus sixteen singletons including the query partner. Four complete pairs initially have two positives each and four have two negatives. Change one member of each completed pair, switching from same to opposite answers. Demonstration inputs, total label counts, the partner label and the query stay fixed. All queries now require the opposite answer. This is a designed paired challenge and differs from the original uniform support distribution. Score both versions per query across three seeds.
+
+| Model | Both correct, larger fixed changes | Both, context split | Both, swap | Both, random control |
+|---|---:|---:|---:|---:|
+| Transformer |0|0|0|0|
+| Relative sigmoid |1.53|1.38|1.17|1.30|
+| Raw sigmoid |1.68|2.05|2.07|1.92|
+| Wide cosine |0.15|0.15|0.23|0.16|
+| Narrow cosine |74.15|37.79|36.96|21.96|
+| Learned channel |46.22|35.16|38.43|21.42|
+
+Pair success is sensitive to whether the network changes its prediction at all. For narrow, on larger fixed changes 74.15% were right on both and 0.88% wrong on both. For split the rates were 37.79% versus 13.33%, swap 36.96% versus 14.13%, random 21.96% versus 21.61%. A constant predictor always scores zero on both-right and both-wrong and half on individual queries. Random pairs have no reliable asymmetry. The controlled effect shows that the model uses evidence beyond a single label or the positive count.
+
+## Decision and replication
+
+A frozen neural model can infer how to use related examples without the supplied input graph, given a strong prior for pair comparison. It is not a general procedure for choosing its own representation. When the best comparison itself changes with context, performance drops sharply. Learning how to form and condition the comparison, and recognizing when the demonstrations do not support it, remain open problems. The generator and audit use the known rules solely to construct and evaluate episodes. There is no symbolic solver at inference. The family and support shape remain synthetic and fixed.
+
+Reproduce in the repository using PyTorch and NumPy. Weights and curves are local. Scripts reuse completed checkpoints and JSON. Use a fresh copy without relation_runs for an independent rerun.
+
+```powershell
+python relation_train.py
+python relation_eval.py --score
+python relation_kernel.py --train --score
+python relation_diag.py
+python relation_probe.py
+python relation_confirm.py
+python relation_twin.py
+python relation_summary.py
+python -m unittest -q
+```

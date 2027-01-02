@@ -1,0 +1,34 @@
+{
+  "far": {
+    "n": 2048,
+    "same": 1409,
+    "opposite": 1948,
+    "both": 1330,
+    "neither": 21,
+    "switched": 1351
+  },
+  "split": {
+    "n": 2048,
+    "same": 1224,
+    "opposite": 1309,
+    "both": 740,
+    "neither": 255,
+    "switched": 995
+  },
+  "swap": {
+    "n": 2048,
+    "same": 1216,
+    "opposite": 1349,
+    "both": 766,
+    "neither": 249,
+    "switched": 1015
+  },
+  "unstructured": {
+    "n": 2048,
+    "same": 1024,
+    "opposite": 1050,
+    "both": 428,
+    "neither": 402,
+    "switched": 830
+  }
+}

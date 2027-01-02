@@ -44,3 +44,30 @@ class RelationTests(unittest.TestCase):
             self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all()
                                 for p in m.parameters()))
 
+
+    def test_twin_interventions(self):
+        from relation_twin import KINDS,twins
+        for kind in KINDS:
+            x,y,z,q,t = twins(kind,70112,64)
+            self.assertTrue(torch.equal(y.sum(1),z.sum(1)))
+            self.assertTrue(((y!=z).sum(1)==8).all())
+            self.assertFalse((x==q[:,None]).all(-1).any())
+            self.assertTrue((t.abs()==1).all())
+
+    def test_checkpoint_counts(self):
+        from relation_train import ROOT,SEEDS,ARMS
+        from relation_kernel import ARMS as extra
+        import json
+        for k in (*ARMS,*extra):
+            for seed in SEEDS:
+                folder = ROOT/f'{k}-{seed}'
+                for name in ('eval','confirm'):
+                    scores = json.loads((folder/f'{name}.json').read_text())
+                    for r in scores.values():
+                        self.assertEqual(r['absent']['flips'],0)
+                        self.assertEqual(r['same']['n']+r['opposite']['n'],r['present']['n'])
+                        self.assertEqual(r['present']['n']+r['absent']['n'],4096 if name=='eval' else 2048)
+                for r in json.loads((folder/'twins.json').read_text()).values():
+                    self.assertEqual(r['both']+r['neither'],r['switched'])
+                    self.assertEqual(r['same']+r['opposite'],r['n']+r['both']-r['neither'])
+

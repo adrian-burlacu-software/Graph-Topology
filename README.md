@@ -1,6 +1,8 @@
 # Can learned state transitions replace attention?
 
-**Latest experiment** — [Frozen neural rule induction](META.md). After training on four- and six-variable rules, a neural network solved every remaining input in 85.99% of all 4,360 three-variable worlds with 32 demonstrations. On random five-variable rules, accuracy was 99.00% for represented combinations and 50.23% for absent ones. No symbolic solver or test-time optimization.
+**Latest experiment** — [Missing outcomes and hidden relationships](RELATIONS.md). Frozen neural pair attention reached 78.95% on new fixed changes when a related example was present and 50.34% when absent. It reached about 60% with the example present under new context and swap rules. Resetting the learned comparison projection showed how much the result depended on the initial similarity bias.
+
+**Previous experiment** — [Frozen neural rule induction](META.md). After training on four- and six-variable rules, a neural network solved every remaining input in 85.99% of all 4,360 three-variable worlds with 32 demonstrations. On random five-variable rules, accuracy was 99.00% for represented combinations and 50.23% for absent ones. No symbolic solver or test-time optimization.
 
 **Previous experiment** — [Discovering command effects](DISCOVERY.md). The learner recovered command behavior from two-command answers without known read or write rules. A discrete symmetry search recombined commands even when all state labels were scrambled. Direct neural expert predictions reached 25.93% on held histories. With deterministic constraints and graph transfer the shared model reached 100% in the same finite worlds.
 
