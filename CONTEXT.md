@@ -140,3 +140,9 @@ Resume with `python -u context_order.py`. Seeds 3201–3203. Give 800 batches ea
 The ordered arm got both answers right in 30.40% of matched pairs versus 14.44% shuffled. Critical/placebo flips were 33.61/26.96 versus 18.59/16.81%. At 63 observations, ordered versus shuffled scored 48.32/46.32% exception, 78.69/63.02% typical and 60.30/55.21% parity-4. The gain on both answers is real in this sample but the exception remains near chance.
 
 Run `python context_width.py` for fresh independent-sign transfer. At 63 examples the ordered seeds scored 70.21, 68.95, 70.46% for two changed coordinates versus shuffled 50.05, 57.37, 64.06%. At 32 the ordered scores were 50.68, 50.05, 50.15%. On five changed coordinates at 63 the ordered model fell to 54.00, 58.84, 52.64%. All three learned penalties were high (6.67–7.48). This suggests overly local comparisons. Full evidence alone cannot rescue every family.
+
+## Cross-context diagnostic
+
+Run `python context_cross.py`. Each of eight support positions serves as a temporary query. Mask every evidence pair touching that position. Use a soft dot product on signed coordinate products to align its candidate predictions with those of the actual query. Add the sum of bounded prediction agreements to candidate gate logits. Roll the agreements across candidates for a cost-matched control. This explicitly introduces an alignment bias and uses extra compute. Only observed support answers are used.
+
+On 1,024 new pairs, base / aligned / rolled solved both answers in 30.27 / 33.56 / 25.07%. Alignment helped two seeds and hurt seed 3202 (299 to 275 pairs). Fixed addition is unreliable. Next fit the aggregation using only answer loss and compare to identical training with misalignment.
