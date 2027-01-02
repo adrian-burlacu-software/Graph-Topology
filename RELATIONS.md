@@ -1,0 +1,9 @@
+# Can a frozen network use evidence for a genuinely missing outcome?
+
+The previous random-table test left many queries unidentifiable. This test separates that information limit from failure to infer an available relation. The only learner inputs are 32 raw six-bit demonstrations, their binary labels and a query. No supplied graph, transformation labels, solver, fitted test parameters or inference-time search.
+
+## Protocol before training
+
+Each world pairs every input with another by changing an unknown nonempty subset of its six bits. A fresh random answer is drawn for each pair. The two members agree or disagree according to a single hidden convention chosen per world. Exclude accidental extra symmetries when constructing the banks. This ensures a unique generating relation. Use training subsets of size one through three and reserve sizes four through six. Randomize all signs and demonstration ordering. Compare a standard raw Transformer with a neural relation model. Its prior is to compare pairs of examples using a shared representation and attention. It receives no indication which comparisons matter. Ablate the representation. Use three paired seeds, fresh worlds, 32 demonstrations and a single query target per training episode.
+
+Primary measure is exact binary query accuracy when the partner of a withheld query appears among uniformly drawn demonstrations. Separately report answers with absent partners, where unobserved values are random. Record performance with label pairings destroyed, on independent random tables, and with one informative demonstration label inverted. Flipping the query partner and the query together preserves the generative relationship. Preserve per-seed scores, costs and failures. Recheck a separate family of transformations after initial results. This is finite relational induction with a known input format. It cannot establish arbitrary program discovery.
