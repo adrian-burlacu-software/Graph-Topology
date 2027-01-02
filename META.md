@@ -14,3 +14,19 @@ Neural comparisons include an ordinary Transformer and GRU on raw inputs, a Tran
 
 Run `python meta_data.py` and `python -u meta_train.py`. Each bank uses random truth tables, explicitly checking dependence on all four selected coordinates and deduplicating up to output inversion. The 32,768-world bank is sampled with replacement. Each run sees slightly fewer distinct worlds. The 256,000 episodes per model have uniform randomized query and demonstration order without overlap. Initial and final learning rates are 0.003 and 0.0006. Shared seed draws fix the same world, support and query for every architecture. No early stopping. The raw Transformer has two 24-wide three-head layers with a query flag and no position encoding. The relative Transformer has the same architecture and receives coordinate equality. The raw GRU reads the query last. Pooled and expert models use per-example relative features and mean pooling. The expert head mixes four scalar predictions with a learned soft gate. It evaluates all four heads.
 
+
+## First frozen evaluation
+
+Run `python -u meta_eval.py --score`, or omit --score for saved results. Each model encountered 32,752–32,756 distinct training rules. Support sets are nested random prefixes within a test episode. Test banks have 128 familiar, 30 parity4, 192 majority, 12 parity5, 128 selector, 128 random5 and 128 noise tables. Smaller families repeat with independent random demonstrations to get at least 128 draws. This does not increase the number of distinct rules. All checkpoint tensors were compared before and after scoring.
+
+| Model | Params | Mean train s | Familiar | Majority | Parity5 | Selector | Primary mean | Worst seed primary |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Experts |10212|4.81|73.11|64.19|3.65|77.06|48.30|48.16|
+| Pooled |10217|3.81|72.57|71.32|7.87|75.26|51.48|51.37|
+| Transformer |9985|9.17|75.49|71.66|16.45|76.94|55.01|51.00|
+| Relative Transformer |9985|10.31|73.70|64.26|4.49|77.16|48.64|47.91|
+| GRU |11145|4.70|57.34|44.76|44.25|44.24|44.42|44.31|
+
+Exact binary query accuracy in percent with 32 demonstrations. No model solved every remaining input of even one test episode at 32 shots. At 8/16/32/48 demonstrations the experts scored 36.8/19.9/3.6/0.1% on five-bit parity and 59.7/66.1/77.1/87.5% on selectors. Even four-bit parity scored only 20.16% for experts. The raw Transformer primary score fell to 49.53% with shifted labels and 50.00% with unrelated labels. Inverted denotes reversing both support and target labels. No-query-answer leakage was allowed. Training seconds exclude data generation and scoring. Different seeds and GPU load affect timings.
+
+The training distribution over four-input functions always contains two irrelevant coordinates. This creates a strong preference for matching nearby demonstrations. That preference can mislead on new families. The next comparison will test a training distribution with broader local correlations, keeping the models and schedule matched. Results on the above tasks are now exploratory.
