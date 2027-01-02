@@ -99,3 +99,20 @@ Run `python meta_orbits.py` and `python meta_strict.py --train`. The audit enume
 | Teacher gate displaced |79.30|80.22|39.54|66.35|
 
 Teacher-trained gating improved over displaced in all three seeds. The effect comes from the count family, where the model remains below chance. Pooled is the best fixed component on average. This comparison does not establish a general advantage for expert control. The new gate consumes extra training and inference compute.
+
+## Does the model use more than distance?
+
+Run `python meta_probe.py --score`. Recreate strict scores exactly per episode, then shuffle labels within equal Hamming distances of each query, retaining demonstration locations, total class counts and how many labels of each class occur at each distance. This is a query-specific diagnostic, not another coherent world. At 32 shots no individual network solved an entire remaining grid on any of the three strict families.
+
+| Model | Compare original → shuffled | Both original → shuffled | Count original → shuffled |
+|---|---:|---:|---:|
+| Experts |77.86 → 77.73|79.37 → 79.38|54.66 → 54.52|
+| Pooled |79.67 → 79.59|79.20 → 79.24|55.03 → 55.04|
+| Transformer |78.74 → 69.42|78.99 → 76.29|46.36 → 48.14|
+| Cube |77.12 → 60.04|78.84 → 71.25|37.90 → 47.45|
+
+Expert and pooled performance is consistent with a distance shortcut. Fully shuffling expert comparison labels reduced accuracy to 50.53%. At 56 demonstrations (beyond the training maximum) experts reached 86.93/79.35/67.51%, but only 34.64/15.76/4.17% of episodes had all eight remaining answers correct. The cube fell to 17.77% on count.
+
+## Coordinate-sensitive neural update plan
+
+Let a neural network infer a weight for each axis of the input cube by pooling learned embeddings of neighboring observations across the episode. Retain the same training bank and one-query schedule. Compare a matched network forced to share the mean of these weights across coordinates. Repeat both clean and shell-shuffled tests. Reserve three further candidate families, a parity-controlled conditional branch, a majority of pairwise conjunctions and exactly two active inputs out of five. Drop any family with a training or earlier test equivalent under the full orbit check. No relevant-bit labels enter training.
