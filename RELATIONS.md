@@ -17,3 +17,9 @@ The Transformer consumes raw demonstration tokens and one query token. Each rela
 ## Attention diagnostic and next comparison
 
 On seed 2501, preliminary attention to support pairs that have the same coordinate agreement pattern as a query-candidate pair was near their frequency. This is a scoring diagnostic only. Test a continuous cosine similarity kernel with trainable inverse bandwidth initialized at one or 24, paired relative encoders and identical training schedule. Add a learned per-coordinate alternative that receives raw ordered scalar pairs, embeds them with a shared MLP, symmetrizes and centers the four embeddings, then concatenates them. Its initial inverse bandwidth is 24. No operation labels or grouping targets are supplied. This inductive bias deliberately favors matching similar relations. The same test families are developmental once inspected. Use new transformations for a separate confirmation.
+
+## First results and confirmation plan
+
+Across available-partner queries with previously unseen transformation sizes 4–6, mean accuracy was 49.71% Transformer, 51.55% relative and 51.51% raw. Inverting the informative label changed 0/10.14/10.98% of answers respectively. A nonpartner inversion changed 0/11.17/12.17%. The raw and relative models scored similarly after destroying label alignment. This is a failure to identify useful evidence.
+
+For confirmation, freeze all models and evaluate `python relation_confirm.py`. In split worlds an unknown context bit selects one of two disjoint two-coordinate changes. In swap worlds two coordinates exchange values and a third always flips. Independent random pairings provide a negative control. Each world has one global answer convention. Exclude every table admitting any constant bit-change relation, even accidentally. Each family has 2,048 new worlds shared across checkpoints. No new examples for training.
