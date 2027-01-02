@@ -115,3 +115,7 @@ Run `python context_stress.py`. In 2,048 new paired worlds a two-bit change leav
 | Product |87.44|57.11|57.57|56.76|57.09|12.76|87.30|
 
 The variable arm got 25.72% on exceptions at 32 and 24.35% at 60. Giving more observations does not repair this failure. At 63 the complete local pair contains relevant evidence if the model can infer which coordinates define context. A finite partial truth table alone does not uniquely specify the intended rule.
+
+## Context-specific convention training
+
+Resume with `python -u context_exception.py`. Seeds 3101–3103 use identical three-bit changes, base labels, input samples and variable-count budgets. One arm draws independent signs for the eight contexts defined by untouched bits. The other shares one sign everywhere. Both are trained on 32,768 worlds. Evaluate on fresh two-bit changes at 32, 60 and 63, including four unseen context coordinates. Main endpoints are exception and typical accuracy at 63. A model that simply inverts the common rule cannot pass both.
