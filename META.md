@@ -82,3 +82,20 @@ Run `python meta_gate.py --train --score`. Fit a 16→32→4 softmax network on 
 Mean at 32 shots was 82.16% gate, 82.21% displaced, 82.08% cube and 81.20% equal mean. The gate put 79–98% on the cube and essentially zero on pooled or expert on the three new families. This fails the learned switching test. Conditional and run3 scored 67.22% and 82.60%. Difference1 scored 96.66%, but one of its signed versions (up to output inversion) occurred in the shifted bank. Both overlapping tables were removed before evaluation, leaving 62. **Do not count difference1 as an entirely new family.** The above aggregate is descriptive only. Next require absence of the entire equivalence class under coordinate permutations, bit flips and output inversion.
 
 The three additional families for a stricter test will compare two three-bit integers, require a majority in each of two triples, or test a fixed set of counts. Evaluate only families passing the orbit screen. Fit a separate gate using demonstrations from randomly generated neural teachers, excluding overlap with the new families. Keep the four base checkpoints frozen. Compare against identical base learners, fixed averaging, original gate and displaced weights.
+
+## Strict unseen families
+
+Run `python meta_orbits.py` and `python meta_strict.py --train`. The audit enumerates all permutations and sign flips of the six inputs and deduplicates output inversions. It confirmed the single difference1 collision and zero shifted-bank overlaps for all other structured families tested. Three final families had 5,760, 640 and 64 distinct functions respectively modulo inversion. No equivalent function appeared in the shifted bank, prior test families or the new gate's training set. Fit the same controller on 4,096 random tanh and 4,096 random sine neural teachers with disjoint functions. Base models remain frozen. No teacher function is used at inference. Test 128 comparison and 128 dual-majority tables plus 64 count tables, each with its complement. Query scores weight families equally.
+
+| 32 demonstrations | Compare integers | Majority in both triples | Count in {0,1,4,5} | Mean |
+|---|---:|---:|---:|---:|
+| Cube |77.12|78.84|37.90|64.62|
+| Pooled |79.67|79.20|55.03|71.30|
+| Experts |77.86|79.37|54.66|70.63|
+| Transformer |78.74|78.99|46.36|68.03|
+| Mean probabilities |79.90|80.77|41.70|67.46|
+| First gate |77.85|79.35|37.99|65.06|
+| Teacher-trained gate |79.27|80.03|45.69|68.33|
+| Teacher gate displaced |79.30|80.22|39.54|66.35|
+
+Teacher-trained gating improved over displaced in all three seeds. The effect comes from the count family, where the model remains below chance. Pooled is the best fixed component on average. This comparison does not establish a general advantage for expert control. The new gate consumes extra training and inference compute.

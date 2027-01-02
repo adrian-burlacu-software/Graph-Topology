@@ -1,0 +1,66 @@
+{
+  "parity4": [
+    15,
+    0
+  ],
+  "majority": [
+    96,
+    0
+  ],
+  "parity5": [
+    6,
+    0
+  ],
+  "mux": [
+    2880,
+    0
+  ],
+  "middle": [
+    32,
+    0
+  ],
+  "adjacent": [
+    3840,
+    0
+  ],
+  "pairs": [
+    960,
+    0
+  ],
+  "weighted": [
+    640,
+    0
+  ],
+  "differences": [
+    60,
+    0
+  ],
+  "irregular": [
+    64,
+    0
+  ],
+  "conditional": [
+    960,
+    0
+  ],
+  "run3": [
+    3840,
+    0
+  ],
+  "difference1": [
+    32,
+    1
+  ],
+  "compare": [
+    5760,
+    0
+  ],
+  "both": [
+    640,
+    0
+  ],
+  "count": [
+    64,
+    0
+  ]
+}
