@@ -60,14 +60,14 @@ class Meta(nn.Module):
         return self.head(h[:,-1]).flatten()
 
 
-def draws(seed,steps=2000):
+def draws(seed,steps=2000,size=64):
     rng = np.random.default_rng(seed)
     worlds = rng.integers(32768,size=(steps,128))
-    ids = rng.permuted(np.broadcast_to(np.arange(64,dtype=np.int16),(steps,128,64)),axis=2)
+    ids = rng.permuted(np.broadcast_to(np.arange(size,dtype=np.int16),(steps,128,size)),axis=2)
     return worlds,ids
 
 
-def train(kind,seed,bank,root=ROOT,builder=Meta):
+def train(kind,seed,bank,root=ROOT,builder=Meta,inputs=X):
     folder = root/f'{kind}-{seed}'
     if (folder/'model.pt').exists():
         return
@@ -75,10 +75,10 @@ def train(kind,seed,bank,root=ROOT,builder=Meta):
     torch.manual_seed(seed)
     model = builder(kind).to(DEVICE)
     opt = torch.optim.AdamW(model.parameters(),lr=.003)
-    w,ids = draws(seed)
+    w,ids = draws(seed,size=len(inputs))
     answers = torch.tensor(bank[w[:,:,None],ids],device=DEVICE,dtype=torch.float32)*2-1
     ids = torch.tensor(ids,device=DEVICE,dtype=torch.int32)
-    bits = torch.tensor(X,device=DEVICE,dtype=torch.float32)*2-1
+    bits = torch.tensor(inputs,device=DEVICE,dtype=torch.float32)*2-1
     curve = []
     if DEVICE=='cuda':
         torch.cuda.synchronize()
@@ -113,4 +113,5 @@ if __name__=='__main__':
     for s in SEEDS:
         for kind in KINDS:
             train(kind,s,bank)
+
 

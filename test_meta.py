@@ -66,3 +66,32 @@ class MetaTests(unittest.TestCase):
             self.assertFalse(seen & keys)
             seen.update(keys)
 
+
+    def test_exhaustive_arity_and_hidden_twins(self):
+        from meta_arity import all_functions
+        from meta_replicate import designs
+        for k,n in ((1,12),(2,150),(3,4360)):
+            bits,worlds = all_functions(6,k)
+            self.assertEqual(len(worlds),n)
+            self.assertEqual(len(unique(worlds)),n)
+            self.assertTrue((influence(worlds).sum(1)==k).all())
+        _,y,_,order,valid,twin = designs()
+        changed = np.take_along_axis(y!=twin,order,1)
+        self.assertFalse(changed[:,:56].any())
+        self.assertTrue(changed[:,56:].all())
+        self.assertEqual(int(valid.sum()),3622)
+
+    def test_width_equivalence(self):
+        from meta_arity import Wider
+        from meta_seven import Seven
+        x,y,_ = episodes(families()['mux'],111)
+        ref = Wider('axis').to(x.device).eval()
+        seven = Seven('axis').to(x.device).eval()
+        with torch.no_grad():
+            for a,b in zip(ref.parameters(),seven.parameters()):
+                b.copy_(a)
+            a,b = x[:9,:32],y[:9,:32]
+            torch.testing.assert_close(ref.predict_all(a,b),ref.all_inputs(a,b),atol=2e-5,rtol=1e-4)
+            more = torch.cat([a,a[:,:,:1]],2)
+            torch.testing.assert_close(ref.predict_all(more,b),seven.all_inputs(more,b),atol=2e-5,rtol=1e-4)
+

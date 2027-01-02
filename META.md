@@ -178,3 +178,18 @@ Run `python meta_reveal.py --score`. Choose one of the eight hidden inputs at ra
 | Tied |50|69.64|85.08|60.33|51.25|95.39|0.42|
 
 The reveal changes 86.44% of the coordinate model's predictions on affected inputs and 0.023% elsewhere. Averages conceal a major weakness at the farthest input. In the original augmented bank every rule has at most two irrelevant axes. A follow-up will compare training those same rules with an extra randomly placed irrelevant coordinate. Hold the final 6-bit evaluation fixed. This is exploratory since the distance-three failure motivated it. No three-variable training rules will be used.
+
+## Adding one irrelevant bit during training
+
+Run `python meta_seven.py --train --score`. Expand every augmented-bank rule from six to seven inputs by inserting an irrelevant coordinate at a random position. The learned parameter shapes, example counts, seeds, initializations, shot counts and single-query objective remain fixed. Seven-input support covers a smaller fraction of the domain. Test by transferring learned weights only back to the original six-input graph with no fine-tuning. The new training rules still depend on exactly four or six variables. This intervention is exploratory.
+
+| Training width | Random 32-shot whole | One reveal, seven answers | Farthest answer | All seven in both worlds | Both worlds plus unchanged answers |
+|---|---:|---:|---:|---:|---:|
+| Six |76.79|91.03|43.97|3.29|3.29|
+| Seven |86.44|98.14|92.97|83.47|83.35|
+
+The seven-input weights achieved 98.73% query accuracy under random 32-shot support. In the paired test they retained 99.95% of the other 23 answers. All three controls without the informative label remained at 50%. The change broadens the number of irrelevant variables and changes observation density, so the role of these two factors is not separately identified.
+
+## Final generalization check
+
+Use fresh support draws on the entire three-variable bank and 4,096 new random five-variable rules. Pair identical training seeds and compare both training widths frozen on six and seven observed inputs. Score half-grid random support, then a targeted omission with every other relevant combination represented. Reveal one label and check the remaining outputs. The larger bank has fewer repetitions per combination, so it tests a distinct limit. No further fitting on these evaluations.
