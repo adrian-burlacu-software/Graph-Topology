@@ -64,3 +64,11 @@ Run `python meta_cube.py --train --score`. All 64 weighted, 8 differences and 12
 | Transformer |75.24|47.32|53.96|58.84|58.23|
 
 The expert mean increased from 62.16 to 78.53% between 8 and 48 demonstrations. It fell to 49.73% after label shuffling at 32. The cube fell from 64.39% at 16 to 54.33% at 48. Whole-rule success on these three families was below 1% at 32 in every arm. On the exploratory parity5 test the cube reached 99.91% query accuracy and 97.47% whole-episode success. The scrambled control reached 45.45% and 0%. A targeted check will withhold nearby demonstrations to test whether local agreement explains this result.
+
+## Distance stress
+
+Run `python meta_gap.py --score`. Paired 2,048 new queries per family with 32 distinct examples sampled from inputs at minimum Hamming distance one, two or three from the query. The frozen cube scored 99.92/97.85/54.25% on parity5, 85.90/42.35/24.27% on parity4 and 81.14/56.71/34.59% on selectors. Noise remained near chance. Strong parity5 under random support does not establish a transferable parity algorithm. Changing the support geometry can remove the effect.
+
+## Frozen controller plan
+
+Use the broader bank to train a small neural gating network over four frozen networks (cube, pooled, expert and Transformer). For each 32-shot episode use two disjoint halves to measure how each model predicts the other half. These are demonstrations only. Learn gate weights from cross-prediction statistics with training-world queries, then freeze. No tuning or parameter updates on test worlds. Compare with averaged probabilities, each component and a control using the gate weights from another world. Reserve three new families before scoring, a conditional AND versus three-input XOR, cyclic runs of at least three, and equality of counts between two triples. Exclude training overlaps and output inversions. Gate costs include extra forward passes.
