@@ -159,3 +159,11 @@ The wider test instantiates eight rather than six axes and normalizes neighborho
 ## Replication plan
 
 Fresh seeds 2401–2403, same broader bank, training schedule and three-variable grid with a fresh support ordering. Compare axis and tied. Withhold an entire relevant three-bit combination and sample 32 demonstrations from the other seven. Compare performance on withheld versus represented projections. Construct paired functions with opposite hidden answers but identical demonstrations to measure the information limit separately. Do not feed any ground-truth coordinates to the networks.
+
+## Independent replication and information limit
+
+Run `python meta_replicate.py --train --score`. Reuse the same 4,360 distinct three-input functions, with new model seeds and support ordering. The coordinate model attained 98.51% query and 76.79% whole-world (76.47–77.06% by seed). Tied achieved 90.65% and 25.41%. The replication establishes robustness to training and support draws on this finite family.
+
+Withhold all eight inputs sharing a randomly chosen relevant combination. Ensure each of the other seven combinations has at least four demonstrations, 32 total. At evaluation the coordinate model scored 99.992% over the 24 unobserved inputs from represented combinations and 42.48% over the missing eight, versus 96.51% and 46.35% tied. For 3,622 cases the function that inverts only that missing answer still depends on all three relevant inputs. Both worlds have identical demonstrations. Testing both members gave exactly 28,976/57,952 for every frozen model, as required by indistinguishability. The single-world distribution need not be balanced conditional on the observations. No unobserved combinations are passed to the learner.
+
+Next intervention. Reveal one example of the missing combination, with the other seven queries fixed. Compare against one extra example of a represented combination, matched at 33 demonstrations. Evaluate both members of the 3,622 pairs and test whether predictions reverse correctly without changing other answers.
