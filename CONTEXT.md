@@ -132,3 +132,7 @@ Run `python context_one.py`. The two worlds in each of 4,096 pairs differ at exa
 | Constant |80.94|35.95|20.91|24.94|14.53|
 
 The variable-count improvement on split routing does not transfer to reliable use of the one decisive answer.
+
+## Evidence curriculum
+
+Resume with `python -u context_order.py`. Seeds 3201–3203. Give 800 batches each with five, four and then three changed bits, yielding 16, 8 and 4 pairs per context. The control permutes these exact batches so the observation counts, labels and queries are preserved. Fresh two-bit stress suite and one-answer counterfactual. Evaluate both accuracy on exceptions and accuracy on typical queries, with paired exact and placebo specificity.

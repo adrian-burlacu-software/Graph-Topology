@@ -8,11 +8,11 @@ SEEDS = (3101,3102,3103)
 ARMS = ('independent','universal')
 
 
-def banks(seed=110000,n=32768):
+def banks(seed=110000,n=32768,width=3):
     rng = np.random.default_rng(seed)
     ids = np.arange(64)
     order = rng.random((n,6)).argsort(1)
-    mask = (1<<order[:,:3]).sum(1)[:,None]
+    mask = (1<<order[:,:width]).sum(1)[:,None]
     p = ids^mask
     raw = rng.integers(2,size=p.shape,dtype=np.int8)
     base = np.take_along_axis(raw,np.minimum(ids,p),1)
