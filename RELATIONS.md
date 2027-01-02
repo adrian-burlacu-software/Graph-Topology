@@ -27,3 +27,34 @@ For confirmation, freeze all models and evaluate `python relation_confirm.py`. I
 ## Follow-up diagnostic plan
 
 Run `python relation_diag.py` and `python relation_probe.py`. Measure attention mass on support pairs exhibiting a matching change pattern for the first candidate and rank of the actual query partner under the final learned gate. For an independent 1,536 worlds, ensure the partner is present at all support sizes and randomly ordered, adding only other evidence from 16 to 32 to 48. Compare trained scores to initialization and to resetting only the projection or both projection and inverse bandwidth while retaining the learned value and decision layers. Reset controls are distinct copies, never test-time optimization. The neural network is trained only at 32 shots.
+
+## Frozen neural results
+
+Run `python -u relation_kernel.py --train --score`, `python relation_diag.py`, `python relation_probe.py`, `python relation_confirm.py`, then `python relation_summary.py`. The two learned comparison models use 5,823 parameters for projected equality (wide and narrow) and 5,767 for learned channels. All 18 checkpoints used identical training worlds per seed (32,445–32,457 distinct tables seen). All 24,576 original test worlds and 6,144 confirmation worlds passed the training overlap screen up to output inversion.
+
+| Available partner | Familiar changes | Unseen 4–6 | Worst seed 4–6 | Context split | Swap | Random pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Transformer |49.78|49.71|49.13|50.18|50.67|49.97|
+| Relative sigmoid |51.38|51.55|49.57|50.47|50.80|50.38|
+| Raw sigmoid |52.06|51.51|50.61|51.37|51.76|51.14|
+| Wide cosine |50.91|50.89|49.13|50.63|51.59|50.03|
+| Narrow cosine |87.18|78.95|76.37|60.71|60.07|50.03|
+| Learned channel cosine |74.69|71.17|65.32|59.90|61.05|49.18|
+
+The primary scores are conditional. With 32 of 63 possible demonstrations, roughly half include the partner. On unseen changes 4–6 the narrow model scored 50.34% without the partner, 49.98% after label shuffling and 49.26% on independent labels. Correct answers in both members of the partner flip intervention reached 58.83%, with flips on 59.77% of informative and 19.38% of placebo interventions. The narrow model favors opposite conventions (84.34% versus 73.55%). It falls to 66.78% when all six bits change. In confirmation only 26.60% of context and swap interventions had both answers correct.
+
+## Where the benefit comes from
+
+On a separate attention audit, matching comparisons comprise 1.53% of evidence pairs. Mean mass was 1.54% raw, 2.27% relative sigmoid, 6.13% wide, 97.14% narrow and 95.78% learned channel. Top candidate matched the actual partner in only 43.48% of available cases for narrow and 38.80% for channel. This is not reliable discrete recovery.
+
+| Model | Initial | 16 | 32 | 48 | Reset projection at 32 | Reset projection and scale |
+|---|---:|---:|---:|---:|---:|---:|
+| Narrow |51.71|66.08|84.38|86.89|86.46|86.57|
+| Channel |51.17|62.80|68.60|71.40|58.44|58.90|
+| Wide |50.39|49.57|51.28|50.15|51.28|50.95|
+
+The probe samples hidden subsets uniformly across the union of sizes 4–6, so most have size four. The primary table draws equally many worlds per size. Resetting the narrow encoder did not hurt. The useful similarity structure is largely present at initialization. The trained layers that use the evidence are necessary. Learning the channel encoder helped, with no evidence it had recovered a unique abstract algorithm.
+
+## Additional intervention
+
+Hold fixed the query, all demonstration inputs, the partner's label and the number of positive demonstrations. Change other labels to imply the opposite convention in the same world structure. Measure correctness on both versions to distinguish inference of the convention from copying the partner or responding to label counts.
