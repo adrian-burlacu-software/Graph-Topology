@@ -103,3 +103,15 @@ Run `python context_sign.py`. Each of 2,048 matched worlds has one two-bit chang
 | Random |50.04|50.21|26.24|50.28|50.55|
 
 Only global sign was used in training. Above-chance marginal transfer does not establish recovery of a conditional sign rule.
+
+## Stress test
+
+Run `python context_stress.py`. In 2,048 new paired worlds a two-bit change leaves four coordinates intact, defining 16 contexts with two pairs each. In parity-4, changing any single context bit reverses the convention. In the exception test one context reverses the convention. Query either the exception or a typical point opposite it. These are deliberately conditional scores. All models see the query partner. At 63 observations they also see the other complete pair in the query context.
+
+| Model at 63 | Global | Parity 1 | Parity 2 | Parity 3 | Parity 4 | Exception | Typical |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Variable |83.56|66.18|61.94|59.56|57.77|24.00|83.44|
+| Constant |81.29|61.90|60.22|58.35|57.51|35.32|81.03|
+| Product |87.44|57.11|57.57|56.76|57.09|12.76|87.30|
+
+The variable arm got 25.72% on exceptions at 32 and 24.35% at 60. Giving more observations does not repair this failure. At 63 the complete local pair contains relevant evidence if the model can infer which coordinates define context. A finite partial truth table alone does not uniquely specify the intended rule.
