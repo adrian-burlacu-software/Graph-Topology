@@ -64,8 +64,8 @@ def train(k,s,tables,steps=2400,builder=build,sampler=draw):
     for t in range(steps):
         if t==2000:
             opt.param_groups[0]['lr'] = .0006
-        z = m(x[ids[t,:,:32]],y[t,:,:32],x[ids[t,:,32]])
-        margin = z*y[t,:,32]
+        z = m(x[ids[t,:,:-1]],y[t,:,:-1],x[ids[t,:,-1]])
+        margin = z*y[t,:,-1]
         loss = F.softplus(-margin).mean()
         opt.zero_grad(set_to_none=True)
         loss.backward()

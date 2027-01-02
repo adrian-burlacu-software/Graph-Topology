@@ -74,3 +74,7 @@ Run `python context_scale.py`. This also checks the competition bank against all
 | Mixed product |1.29|8.35|9.26|8.46|
 
 The forced curriculum can hurt with extra observations. Mixed training looks promising but uses different seeds. This motivates a matched test of exposure to variable support counts.
+
+## Variable observation counts
+
+Resume with `python -u context_counts.py`. Seeds 3001–3003, same mixed bank, same episodes. Both arms compute 48 positions and 1,128 pairs per episode. Constant masks down to 32. Vary uses 16, 24, 40, 48 equally within each batch. Masked examples cannot contribute to pair summaries or candidate selection. Both average 32 observed examples, with more valid pairs on average for variable counts. Test split quartets at 60 (primary), 32 (regression), plus local and standard transfer. Training never reaches 60.
