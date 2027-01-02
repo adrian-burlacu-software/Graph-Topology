@@ -7,7 +7,7 @@ from context_train import ROOT,DEVICE,frozen
 from relation_data import X
 
 
-def quartet(seed,n,wide=False):
+def quartet(seed,n,wide=False,count=32):
     rng = np.random.default_rng(seed)
     ids = np.arange(64)
     a,b,c,d,e,f = (1<<rng.random((n,6)).argsort(1)).T[:,:,None]
@@ -30,7 +30,8 @@ def quartet(seed,n,wide=False):
     rank[rows,qs] = 2
     rank[rows,left] -= 1
     rank[rows,right] -= 1
-    idx = rng.permuted(rank.argsort(1)[:,:32],axis=1)
+    assert 8<=count<=60
+    idx = rng.permuted(rank.argsort(1)[:,:count],axis=1)
     assert np.all(y[rows,left]==base) and np.all(y[rows,right]!=base)
     assert np.all(y[rows,qs]==(base^sign^np.array([0,1,0,1])))
     assert not (idx[:,:,None]==qs[:,None,:]).any()

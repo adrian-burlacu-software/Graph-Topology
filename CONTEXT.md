@@ -58,3 +58,19 @@ Run `python context_invariance.py` on new split quartets (96001). Axis / pooled 
 ## Competing examples
 
 Resume with `python -u context_compete.py`. Same learned distance model, seeds 2901–2903 and 32,768 single-selector worlds across arms. Identical world and query stream. Rival forces the true partner and the example that would have been relevant in the other context. Neighbor forces the partner and a uniformly chosen different one-bit neighbor. Uniform draws ordinary support. Labels are unrestricted. Only the simulator uses privileged identities to sample training examples. No special positions or metadata reach the model. Compare split quartet exact (98001) and ordinary transfer (99000). This is a within-study contrast because the bank differs from mixed training.
+
+Rival / neighbor / uniform scored 32.28 / 29.61 / 31.28% exact local, 15.31 / 15.07 / 14.57% exact split, 65.59 / 66.01 / 65.58% ordinary split with partner and 58.71 / 58.78 / 58.32% overall split. Rival did not consistently beat the distance control.
+
+## Nested evidence
+
+Run `python context_scale.py`. This also checks the competition bank against all seven ordinary evaluation sets including complements. Frozen models resize only the list of pair indices. Each row gives exact split quartet accuracy for the same 2,048 worlds with nested sets in independently shuffled order. At 60 examples only the four queries are hidden.
+
+| Training |16|32|48|60|
+|---|---:|---:|---:|---:|
+| Rival |5.08|14.91|12.91|11.80|
+| Neighbor |3.24|14.50|13.26|13.48|
+| Uniform local |5.65|13.64|15.85|19.06|
+| Mixed learned |3.34|11.74|18.78|30.08|
+| Mixed product |1.29|8.35|9.26|8.46|
+
+The forced curriculum can hurt with extra observations. Mixed training looks promising but uses different seeds. This motivates a matched test of exposure to variable support counts.

@@ -41,3 +41,26 @@ class TestContext(unittest.TestCase):
             z.sum().backward()
             self.assertTrue(torch.isfinite(a.distance.grad).all())
 
+
+    def test_curriculum(self):
+        from context_compete import sample,conditional
+        _,p,_ = conditional(12345,128,'local')
+        w,ids = sample(p,'rival',51,64,3)
+        w2,other = sample(p,'neighbor',51,64,3)
+        self.assertTrue(np.array_equal(w,w2))
+        self.assertTrue(np.array_equal(ids[:,:,32],other[:,:,32]))
+        for stream in (ids,other):
+            self.assertTrue((np.diff(np.sort(stream,axis=2),axis=2)>0).all())
+            self.assertTrue((p[w,stream[:,:,32],None]==stream[:,:,:32]).any(2).all())
+        for change in ((p^np.arange(64)).min(1),(p^np.arange(64)).max(1)):
+            self.assertTrue(((ids[:,:,32]^change[w])[:,:,None]==ids[:,:,:32]).any(2).all())
+
+    def test_nested_support(self):
+        from context_selector import quartet
+        small = quartet(50000,16,True,count=16)
+        large = quartet(50000,16,True,count=60)
+        match = (small[0][:,:,None]==large[0][:,None]).all(-1)
+        self.assertTrue(match.any(2).all())
+        torch.testing.assert_close(small[1],large[1].gather(1,match.long().argmax(2)))
+        torch.testing.assert_close(small[2],large[2])
+

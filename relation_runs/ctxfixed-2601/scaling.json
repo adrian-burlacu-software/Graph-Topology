@@ -1,0 +1,30 @@
+{
+  "16": {
+    "n": 2048,
+    "correct": 4106,
+    "exact": 26,
+    "selector": 470,
+    "dummy": 452
+  },
+  "32": {
+    "n": 2048,
+    "correct": 4420,
+    "exact": 217,
+    "selector": 1584,
+    "dummy": 1206
+  },
+  "48": {
+    "n": 2048,
+    "correct": 4686,
+    "exact": 205,
+    "selector": 956,
+    "dummy": 612
+  },
+  "60": {
+    "n": 2048,
+    "correct": 4510,
+    "exact": 124,
+    "selector": 516,
+    "dummy": 292
+  }
+}

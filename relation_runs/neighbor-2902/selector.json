@@ -1,0 +1,16 @@
+[
+  {
+    "n": 4096,
+    "correct": 12141,
+    "exact": 1229,
+    "selector": 4063,
+    "dummy": 1867
+  },
+  {
+    "n": 4096,
+    "correct": 10389,
+    "exact": 619,
+    "selector": 3495,
+    "dummy": 2815
+  }
+]
