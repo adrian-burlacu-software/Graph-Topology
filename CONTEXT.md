@@ -89,3 +89,17 @@ Exact quartet accuracy on 2,048 paired worlds. Worst is minimum over three seeds
 |60|34.20|32.62|28.76|27.49|57.11|52.28|
 
 At 60, split selector/distractor flip rates were 60.21/29.69% variable versus 53.53/28.08% constant. Single-query accuracy was 73.39 versus 70.56%. At ordinary 32-example split the variable arm slipped from 59.45 to 58.87% overall. The effect depends on evidence and test distribution. Tests verify masked predictions match individually truncated forward passes.
+
+## Changing the answer convention
+
+Run `python context_sign.py`. Each of 2,048 matched worlds has one two-bit change, a random anchor per pair, random anchor labels and paired conventions. Flip the convention everywhere in the twin while keeping anchors and observations' locations fixed. The query always has an observed partner with the same label across twins. Its correct answer always flips. The model never sees anchor identities. New families let one untouched bit, parity of two, or majority of three modulate the convention. Independent random signs are the negative control. No duplicate or complemented table across these tests and the mixed bank.
+
+| Condition | Vary 32 | Vary 60 | Both twins correct 60 | Constant 60 | Product 60 |
+|---|---:|---:|---:|---:|---:|
+| Global |80.60|83.31|66.62|81.39|87.66|
+| Single |57.30|66.18|44.16|61.85|56.35|
+| Parity |51.77|61.87|37.58|60.08|56.84|
+| Majority |54.04|61.30|37.66|58.53|51.40|
+| Random |50.04|50.21|26.24|50.28|50.55|
+
+Only global sign was used in training. Above-chance marginal transfer does not establish recovery of a conditional sign rule.
