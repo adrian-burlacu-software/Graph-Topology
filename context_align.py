@@ -12,7 +12,9 @@ class Align(Fusion):
     def __init__(self,k):
         super().__init__('fuse')
         init = torch.tensor([[0.,-8.,0.],[-8.,0.,-8.],[0.,-8.,0.]])
-        self.matrix = nn.Parameter(init if k=='given' else torch.zeros_like(init),requires_grad=k=='discover')
+        initial = {'given':init,'identity':torch.eye(3),'static':torch.eye(3)}
+        self.matrix = nn.Parameter(initial.get(k,torch.zeros_like(init)),
+                                   requires_grad=k in ('discover','identity'))
         self.register_buffer('eye',torch.eye(3))
 
     def forward(self,x,q,g,v,agree):
