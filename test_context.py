@@ -22,3 +22,22 @@ class TestContext(unittest.TestCase):
         z.sum().backward()
         self.assertTrue(torch.all(model.distance.grad.abs()>0))
 
+
+    def test_matched_controls(self):
+        from context_selector import quartet
+        from context_heads import Heads
+        from context_axis import Axis
+        x,y,q,t = (a.cpu() for a in quartet(31500,24,True))
+        self.assertTrue(torch.equal(t[:,0],-t[:,1]))
+        self.assertTrue(torch.equal(t[:,:2],t[:,2:]))
+        self.assertFalse((x[:,:,None,:]==q[:,None,:,:]).all(-1).any())
+        for factory,arms in [(Heads,('dual','tied')),(Axis,('axis','pooled'))]:
+            a,b = map(factory,arms)
+            b.load_state_dict(a.state_dict())
+            z = a(x,y,q[:,0])
+            torch.testing.assert_close(z,a(x.flip(2),y,q[:,0].flip(1)))
+            if factory==Heads:
+                torch.testing.assert_close(z,b(x,y,q[:,0]))
+            z.sum().backward()
+            self.assertTrue(torch.isfinite(a.distance.grad).all())
+

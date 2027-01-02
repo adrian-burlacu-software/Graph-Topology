@@ -50,3 +50,7 @@ Independent heads fail to improve exact quartet accuracy. They can separate simi
 ## Coordinate evidence
 
 Run `python -u context_axis.py` to train and score seeds 2801–2803. Both arms multiply learned answer features by each support pair midpoint and align the result to the query sign. This introduces a coordinate comparison bias. Axis applies a shared nonlinear map before averaging coordinates. Pooled averages first then broadcasts for the same layer and tensor shapes. Primary endpoint is exact split quartet accuracy (93001), with standard suite 94000 to check regressions.
+
+Axis versus pooled got 12.35 versus 12.14% exact on split and 18.98 versus 18.64% local. Split single-query accuracy on quartets was 60.55 versus 60.81%, with selector flips 38.61 versus 38.55% and distractor flips 31.77 versus 31.91%. Standard partner-present accuracy was 69.56 versus 69.51% split, 72.26 versus 71.32% large, 49.78 versus 49.65% random. Evidence for an advantage from preserving individual coordinates is weak.
+
+Run `python context_invariance.py` on new split quartets (96001). Axis / pooled disagreement with the original after compensating for label reversal was 8.54 / 8.97%, support reversal 2.52 / 2.42%, bit inversion 0.20 / 0.14%, coordinate reversal 0 / 0%. Averaging logits across these and identity moved exact accuracy from 13.62 / 13.79% to 13.58 / 13.96%. This five-pass diagnostic offers little benefit.
