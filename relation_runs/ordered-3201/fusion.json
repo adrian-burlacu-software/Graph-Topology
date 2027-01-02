@@ -1,0 +1,27 @@
+{
+  "fuse": {
+    "n": 4096,
+    "global_correct": 3570,
+    "exception": 3029,
+    "both": 2648,
+    "flip": 2793,
+    "placebo": 1020
+  },
+  "rolled": {
+    "n": 4096,
+    "global_correct": 2737,
+    "exception": 1817,
+    "both": 808,
+    "flip": 1158,
+    "placebo": 919
+  },
+  "base": {
+    "n": 4096,
+    "global_correct": 3203,
+    "exception": 2068,
+    "both": 1304,
+    "flip": 1433,
+    "placebo": 1122
+  },
+  "elapsed": 10.345331500051543
+}

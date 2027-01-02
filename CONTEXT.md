@@ -150,3 +150,11 @@ On 1,024 new pairs, base / aligned / rolled solved both answers in 30.27 / 33.56
 ## Learned aggregation
 
 Resume with `python -u context_fuse.py` after ordered training. Freeze the three ordered backbones, generate 24,576 additional independent-sign worlds with 3–5 changed coordinates, 63 observations, 4 passes of shuffled batches of 128. Fit a shared candidate MLP using answer loss on gate and magnitude features and three moments of probe agreement. Rolled uses identical compute and examples with the probe information shifted by one candidate. Test on 4,096 new matched two-bit exception pairs. Backbones and aggregation weights stay local.
+
+| Model | Global | Exception | Both | Critical flip | Placebo flip |
+|---|---:|---:|---:|---:|---:|
+| Backbone |78.87|48.86|31.03|34.33|26.74|
+| Learned aggregation |84.46|63.81|52.65|57.03|25.37|
+| Rolled |76.28|47.74|28.70|33.39|23.43|
+
+All three paired seeds improved over both controls on exact twins. Exact rates were 64.65, 43.31 and 50.00%. Extra supervision and compute versus the backbone are substantial. The rolled arm shares them. Results still rely on a supplied alignment operation and nearly complete evidence.
