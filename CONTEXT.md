@@ -30,3 +30,19 @@ On split, changing the partner answer flips 36.97% of predictions versus 16.99% 
 ## Two comparisons
 
 Resume with `python -u context_heads.py`. Fresh paired seeds 2701–2703, fresh suite 90000. Both arms compute two summaries with identical initial distances, readout initialization and episode streams. Tied averages the parameters before use. Independent heads can diverge through distinct readout gradients. Check whether independent heads improve both large changes and contextual families over tied, and whether their learned distances separate.
+
+Independent heads separated the unchanged-pair penalty (0.77–0.87 versus 1.73–1.80), yet the gains were small. Partner-present dual/tied scores were 73.02/72.72 local, 69.54/67.82 large, 67.32/67.29 split, 64.48/64.00 swap, 66.49/66.38 parity, 64.27/64.03 four-way and 50.72/51.19 random. Large remains well below the previous product result on a different suite.
+
+## Does changing the hidden selector change the answer?
+
+Run `python context_selector.py`. Each of 4,096 new worlds per condition has four held queries crossing a selector and a distractor. All eight competing example locations are included, with one constant label on one side and its opposite on the other. The same 32 observations serve all four queries. This deliberately changes the data distribution. The distractor is irrelevant to the answer for this quartet only. Entries show local / unseen two-bit split percentages.
+
+| Model | Accuracy | All four right | Flip on selector | Flip on distractor |
+|---|---:|---:|---:|---:|
+| Product |51.72 / 53.18|7.55 / 8.46|36.79 / 36.02|30.16 / 29.23|
+| Learned |62.79 / 60.66|15.93 / 12.43|37.35 / 37.72|24.87 / 30.77|
+| Dual |63.13 / 60.36|16.09 / 12.78|37.09 / 38.46|24.72 / 31.38|
+| Tied |63.75 / 61.52|17.01 / 13.59|38.51 / 39.23|25.57 / 31.16|
+| Transformer |50 / 50|0 / 0|0 / 0|0 / 0|
+
+Independent heads fail to improve exact quartet accuracy. They can separate similarity scales but pool all coordinate information before the nonlinear readout. Test whether retaining per-coordinate evidence improves sensitivity to the right intervention.
