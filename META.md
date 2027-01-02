@@ -137,3 +137,25 @@ Coordinate-weighted accuracy averaged 64.29/66.23/72.58/79.41/81.33% at 8/16/32/
 Run `python meta_rotate.py`. Rotate weights by each nonzero offset across the six axes without changing any other computation. Two falls from 77.24 to 48.01%, branch from 58.55 to 53.20%, familiar from 94.08 to 64.25% and majority from 74.42 to 66.30%. Conjunction increases from 81.97 to 83.77% and parity5 remains high at 96.73%. Correct assignment helps selectively.
 
 Final family test fixed before evaluation. Exhaust all functions depending on exactly one, two or three of six inputs, across all placements. The training bank contains only functions of exactly four or six essential inputs, so no tested rule can be a relabeling of a training rule. Use one fresh random demonstration ordering per world, paired across all frozen models. Primary score is the fraction of complete worlds recovered at 32 shots for three-input rules. Report all fits and controls. Also test if the coordinate model can expand from six to eight total input positions without parameter changes. This is a separate structural generalization test with modified input graph and no retraining.
+
+## Exhaustive rule-family transfer
+
+Run `python meta_arity.py --score`. At six inputs there are 12 one-variable functions, 150 two-variable functions and 4,360 three-variable functions (218 distinct fully dependent three-bit tables × 20 placements). Evaluate all of them. One randomized demonstration ordering per table, shared across models and seeds. Each test query is a different six-bit input, but it can have the same values of the hidden relevant coordinates as some demonstrations. The test therefore measures generalization across irrelevant changes, not necessarily prediction of entirely absent relevant combinations.
+
+| 32 demonstrations, three relevant inputs | Query accuracy | All 32 remaining correct | Worst seed all correct |
+|---|---:|---:|---:|
+| Coordinate weights |98.31|73.98|71.81|
+| Tied |90.76|24.32|22.23|
+| Cube |90.97|24.82|24.27|
+| Transformer |87.27|11.40|10.00|
+| Experts |79.34|2.12|1.90|
+| Pooled |77.98|2.01|1.77|
+| Original-bank GRU |60.97|0|0|
+
+Coordinate model whole-world rates at 32 shots were 88.89% for one relevant input and 89.78% for two. For three inputs, whole-world success at 16/32/48 shots was 1.74/73.98/98.65%. Models except GRU used the same augmented bank. The GRU was only trained in the original comparison.
+
+The wider test instantiates eight rather than six axes and normalizes neighborhood sums by the square root of eight, retaining learned parameters. Across all 12,208 three-variable functions at width eight, 32 demonstrations gave 83.34% query accuracy and zero perfect worlds out of 224 remaining answers. At 128 demonstrations accuracy was 99.83% with 86.03% perfect worlds versus 45.08% tied. At 192 it reached 99.60% perfect. This comparison changes the number of examples and remaining predictions. It shows transfer of the message-passing weights with a larger supplied graph.
+
+## Replication plan
+
+Fresh seeds 2401–2403, same broader bank, training schedule and three-variable grid with a fresh support ordering. Compare axis and tied. Withhold an entire relevant three-bit combination and sample 32 demonstrations from the other seven. Compare performance on withheld versus represented projections. Construct paired functions with opposite hidden answers but identical demonstrations to measure the information limit separately. Do not feed any ground-truth coordinates to the networks.
